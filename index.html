@@ -358,7 +358,7 @@ sun.position.set(-4.8, 4.7, 1.7); sun.castShadow = true;
 sun.shadow.mapSize.set(1024,1024); sun.shadow.camera.near=1; sun.shadow.camera.far=14;
 sun.shadow.camera.left=-4.2; sun.shadow.camera.right=4.2; sun.shadow.camera.top=3.8; sun.shadow.camera.bottom=-3.8;
 sun.shadow.bias=-.0005; sun.shadow.radius=2.8; scene.add(sun);
-const lampL = new THREE.PointLight(0xffc97e, 1.55, 8.6, 1.5); lampL.position.set(-2.45, 2.02, -2.92); scene.add(lampL);
+const lampL = new THREE.PointLight(0xffc97e, 1.55, 8.6, 1.5); lampL.position.set(-2.45, 2.02, -2.72); scene.add(lampL);
 const fillL = new THREE.DirectionalLight(0xfff4e4, .46); fillL.position.set(2.6, 2.9, 4.0); scene.add(fillL);
 const binRimL = new THREE.PointLight(0xffebd2, 1.35, 2.8, 1.8); binRimL.position.set(0, .88, -1.62); scene.add(binRimL);
 
@@ -367,26 +367,26 @@ const TARGETS = [
   { id:'rc', s:'floor', pos:new THREE.Vector3(0,0,-1.25) },
   { id:'rl', s:'floor', pos:new THREE.Vector3(-.76,0,-.68) },
   { id:'rr', s:'floor', pos:new THREE.Vector3(.56,0,-1.62) },
-  { id:'sf', s:'sofa', pos:new THREE.Vector3(-.76,.46,-2.38), cat:new THREE.Vector3(-.56,0,.06) },
+  { id:'sf', s:'sofa', pos:new THREE.Vector3(-.76,.46,-2.46), cat:new THREE.Vector3(-.56,0,.06) },
   { id:'pf', s:'pouf', pos:new THREE.Vector3(1.22,.42,-.78) },
-  { id:'sl', s:'shelf', pos:new THREE.Vector3(.95,.84,-2.76), cat:new THREE.Vector3(-.33,0,.05) },
-  { id:'sh', s:'shelf', pos:new THREE.Vector3(1.52,1.46,-2.76), cat:new THREE.Vector3(.35,0,.05) },
+  { id:'sl', s:'shelf', pos:new THREE.Vector3(.95,.84,-2.72), cat:new THREE.Vector3(-.33,0,.05) },
+  { id:'sh', s:'shelf', pos:new THREE.Vector3(1.52,1.46,-2.72), cat:new THREE.Vector3(.35,0,.05) },
   { id:'dk', s:'desk', pos:new THREE.Vector3(-1.58,.62,-1.04) },
 ];
 const COLLIDERS = [
   { t:'box', minX:-.78, minY:.43, minZ:1.59, maxX:.78, maxY:.50, maxZ:2.37, mat:'wood', tag:'coffee' },
-  { t:'box', minX:-2.04, minY:0, minZ:-2.94, maxX:0, maxY:.46, maxZ:-2.02, mat:'soft' },
-  { t:'box', minX:-2.04, minY:.46, minZ:-2.97, maxX:0, maxY:.98, maxZ:-2.67, mat:'sofa-back', bank:true },
-  { t:'box', minX:-2.07, minY:.35, minZ:-2.94, maxX:-1.84, maxY:.72, maxZ:-2.02, mat:'soft' },
-  { t:'box', minX:-.20, minY:.35, minZ:-2.94, maxX:.03, maxY:.72, maxZ:-2.02, mat:'soft' },
-  { t:'box', minX:.46, minY:0, minZ:-3.08, maxX:2.06, maxY:.22, maxZ:-2.52, mat:'wood' },
-  { t:'box', minX:.46, minY:.78, minZ:-3.08, maxX:2.06, maxY:.84, maxZ:-2.52, mat:'wood', bank:true },
-  { t:'box', minX:1.22, minY:1.40, minZ:-3.08, maxX:2.06, maxY:1.46, maxZ:-2.52, mat:'wood', bank:true },
-  { t:'box', minX:.46, minY:0, minZ:-3.11, maxX:2.06, maxY:.84, maxZ:-3.02, mat:'wood', bank:true },
-  { t:'box', minX:1.22, minY:.84, minZ:-3.11, maxX:2.06, maxY:1.46, maxZ:-3.02, mat:'wood', bank:true },
-  { t:'box', minX:.45, minY:0, minZ:-3.08, maxX:.51, maxY:1.56, maxZ:-2.52, mat:'wood', bank:true },
-  { t:'box', minX:1.21, minY:0, minZ:-3.08, maxX:1.27, maxY:1.46, maxZ:-2.52, mat:'wood', bank:true },
-  { t:'box', minX:2.01, minY:0, minZ:-3.08, maxX:2.07, maxY:2.18, maxZ:-2.52, mat:'wood', bank:true },
+  { t:'box', minX:-2.04, minY:0, minZ:-3.02, maxX:0, maxY:.46, maxZ:-2.10, mat:'soft' },
+  { t:'box', minX:-2.04, minY:.46, minZ:-3.05, maxX:0, maxY:.98, maxZ:-2.75, mat:'sofa-back', bank:true },
+  { t:'box', minX:-2.07, minY:.35, minZ:-3.02, maxX:-1.84, maxY:.72, maxZ:-2.10, mat:'soft' },
+  { t:'box', minX:-.20, minY:.35, minZ:-3.02, maxX:.03, maxY:.72, maxZ:-2.10, mat:'soft' },
+  { t:'box', minX:.46, minY:0, minZ:-3.04, maxX:2.06, maxY:.22, maxZ:-2.48, mat:'wood' },
+  { t:'box', minX:.46, minY:.78, minZ:-3.04, maxX:2.06, maxY:.84, maxZ:-2.48, mat:'wood', bank:true },
+  { t:'box', minX:1.22, minY:1.40, minZ:-3.04, maxX:2.06, maxY:1.46, maxZ:-2.48, mat:'wood', bank:true },
+  { t:'box', minX:.46, minY:0, minZ:-3.07, maxX:2.06, maxY:.84, maxZ:-2.98, mat:'wood', bank:true },
+  { t:'box', minX:1.22, minY:.84, minZ:-3.07, maxX:2.06, maxY:1.46, maxZ:-2.98, mat:'wood', bank:true },
+  { t:'box', minX:.45, minY:0, minZ:-3.04, maxX:.51, maxY:1.56, maxZ:-2.48, mat:'wood', bank:true },
+  { t:'box', minX:1.21, minY:0, minZ:-3.04, maxX:1.27, maxY:1.46, maxZ:-2.48, mat:'wood', bank:true },
+  { t:'box', minX:2.01, minY:0, minZ:-3.04, maxX:2.07, maxY:2.18, maxZ:-2.48, mat:'wood', bank:true },
   { t:'cyl', x:1.22, z:-.78, minY:0, maxY:.42, r:.425, mat:'soft' },
   { t:'box', minX:-2.12, minY:.55, minZ:-1.70, maxX:-1.36, maxY:.62, maxZ:-.38, mat:'wood', bank:true },
 ];
@@ -410,15 +410,15 @@ function buildRoom(roomId) {
   const bwM = new THREE.MeshStandardMaterial({ map:wallTex(th.bw,th.ao), roughness:.9 });
   const trimM = new THREE.MeshStandardMaterial({ color:0xfaf5ec, roughness:.62 });
   const addPlane=(w,h,m,x,y,z,ry=0,rx=0)=>{const o=new THREE.Mesh(new THREE.PlaneGeometry(w,h),m); o.position.set(x,y,z); o.rotation.set(rx,ry,0); o.receiveShadow=true; envGroup.add(o);};
-  addPlane(9.2,3.8,bwM,0,1.9,-3.55); addPlane(9.6,3.8,wM,-3.45,1.9,.2,Math.PI/2); addPlane(9.6,3.8,wM,3.45,1.9,.2,-Math.PI/2);
+  addPlane(9.2,3.8,bwM,0,1.9,-3.02); addPlane(8.2,3.8,wM,-3.45,1.9,1.08,Math.PI/2); addPlane(8.2,3.8,wM,3.45,1.9,1.08,-Math.PI/2);
   addPlane(9.2,9.6,new THREE.MeshStandardMaterial({color:th.ceil,emissive:th.ceil,emissiveIntensity:.4,roughness:.94}),0,3.65,.2,0,Math.PI/2);
 
   // Sculpted baseboards (battiscopa)
   const addBox=(g,a,b,c,m,x,y,z,sh=true)=>{const o=new THREE.Mesh(new THREE.BoxGeometry(a,b,c),m); o.position.set(x,y,z); o.castShadow=sh; o.receiveShadow=true; g.add(o); return o;};
-  addBox(envGroup,7.0,.13,.048,trimM,0,.065,-3.53,false);
-  addBox(envGroup,7.0,.022,.062,trimM,0,.132,-3.524,false);
-  addBox(envGroup,.048,.13,8.6,trimM,-3.43,.065,.2,false);
-  addBox(envGroup,.048,.13,8.6,trimM,3.43,.065,.2,false);
+  addBox(envGroup,7.0,.13,.048,trimM,0,.065,-3.0,false);
+  addBox(envGroup,7.0,.022,.062,trimM,0,.132,-2.994,false);
+  addBox(envGroup,.048,.13,7.6,trimM,-3.43,.065,.78,false);
+  addBox(envGroup,.048,.13,7.6,trimM,3.43,.065,.78,false);
 
   // Window
   const wg = new THREE.Group(); wg.position.set(-3.42,1.88,-1.05); wg.rotation.y=Math.PI/2;
@@ -462,7 +462,7 @@ function buildRoom(roomId) {
   envGroup.add(ct);
 
   // Bouclé Sofa
-  const sf = new THREE.Group(); sf.position.set(-1.02,0,-2.48);
+  const sf = new THREE.Group(); sf.position.set(-1.02,0,-2.56);
   const bc = boucleTex(th.sb, th.sa);
   const sM = new THREE.MeshStandardMaterial({map:bc.map,bumpMap:bc.bump,bumpScale:.016,roughness:.9});
   addBox(sf,2.02,.17,.88,sM,0,.24,0);
@@ -473,7 +473,7 @@ function buildRoom(roomId) {
   envGroup.add(sf);
 
   // Bookshelf
-  const sh = new THREE.Group(); sh.position.set(1.26,0,-2.8);
+  const sh = new THREE.Group(); sh.position.set(1.26,0,-2.76);
   [[-.78,1.56],[-.02,2.18],[.78,2.18]].forEach(([x,h])=>[-.25,.25].forEach(z=>addBox(sh,.036,h,.036,metM,x,h/2,z)));
   addBox(sh,1.56,.84,.024,walM,0,.42,-.265,false); addBox(sh,.8,.66,.024,walM,.38,1.13,-.265,false);
   addBox(sh,1.6,.045,.56,oakM,0,.2,0); addBox(sh,1.6,.045,.56,oakM,0,.82,0); addBox(sh,.84,.045,.56,oakM,.38,1.44,0);
@@ -487,18 +487,18 @@ function buildRoom(roomId) {
   addBox(dk,.76,.048,1.32,walM,0,.596,0);
   [[-.32,-.58],[.32,-.58],[-.32,.58],[.32,.58]].forEach(([x,z])=>addBox(dk,.036,.58,.036,metM,x,.29,z));
   envGroup.add(dk);
-  const flp = new THREE.Group(); flp.position.set(-2.55,0,-3.0);
+  const flp = new THREE.Group(); flp.position.set(-2.55,0,-2.78);
   addBox(flp,.03,1.85,.03,metM,0,.94,0);
   const shade = new THREE.Mesh(new THREE.CylinderGeometry(.18,.26,.34,16,1,true), new THREE.MeshStandardMaterial({color:0xfff4df,emissive:0xffc97e,emissiveIntensity:.7,side:THREE.DoubleSide}));
   shade.position.y=1.94; flp.add(shade); envGroup.add(flp);
   const pot = new THREE.Mesh(new THREE.CylinderGeometry(.2,.15,.38,12), new THREE.MeshStandardMaterial({color:0xc26946,roughness:.82}));
-  pot.position.set(2.58,.19,-2.75); pot.castShadow=true; envGroup.add(pot);
+  pot.position.set(2.58,.19,-2.7); pot.castShadow=true; envGroup.add(pot);
   const lM = new THREE.MeshStandardMaterial({color:0x3d734b,roughness:.58});
-  for (let i=0;i<8;i++) { const a=i*.78, lf=new THREE.Mesh(new THREE.SphereGeometry(.14,7,5),lM); lf.scale.set(.8,1.3,.2); lf.position.set(2.58+Math.cos(a)*.18,.68+(i%3)*.15,-2.75+Math.sin(a)*.18); lf.castShadow=true; envGroup.add(lf); }
+  for (let i=0;i<8;i++) { const a=i*.78, lf=new THREE.Mesh(new THREE.SphereGeometry(.14,7,5),lM); lf.scale.set(.8,1.3,.2); lf.position.set(2.58+Math.cos(a)*.18,.68+(i%3)*.15,-2.7+Math.sin(a)*.18); lf.castShadow=true; envGroup.add(lf); }
   // Wall art
-  addBox(envGroup,.86,1.06,.04,walM,-1.12,1.88,-3.52);
-  addBox(envGroup,.74,.94,.02,new THREE.MeshStandardMaterial({color:0xf6efe4,roughness:.85}),-1.12,1.88,-3.495,false);
-  addBox(envGroup,.36,.42,.02,new THREE.MeshStandardMaterial({color:th.pil,roughness:.8}),-1.12,1.76,-3.48,false);
+  addBox(envGroup,.86,1.06,.04,walM,-1.12,1.88,-2.99);
+  addBox(envGroup,.74,.94,.02,new THREE.MeshStandardMaterial({color:0xf6efe4,roughness:.85}),-1.12,1.88,-2.965,false);
+  addBox(envGroup,.36,.42,.02,new THREE.MeshStandardMaterial({color:th.pil,roughness:.8}),-1.12,1.76,-2.95,false);
 }
 buildRoom(save.eqRoom);
 
@@ -530,13 +530,13 @@ let binVisual = null;
 function setBinSkin(skin) {
   if (binVisual) binGroup.remove(binVisual);
   const v = new THREE.Group();
-  const bodyCol = skin==='ufficio'?0xc2cbd4:skin==='vintage'?0x9aa4ae:0x525d6c;
-  const rimCol = skin==='basket'?0xe8562a:skin==='ufficio'?0xe2e8f0:0xecc474;
-  const bm = new THREE.MeshStandardMaterial({ color:bodyCol, roughness:skin==='salotto'?.46:.36, metalness:skin==='salotto'?.34:.72, wireframe:skin==='basket', side:THREE.DoubleSide });
+  const bodyCol = skin==='ufficio'?0xc2cbd4:skin==='vintage'?0x9aa4ae:0x454d58;
+  const rimCol = skin==='basket'?0xe8562a:skin==='ufficio'?0xe2e8f0:0xe6be6c;
+  const bm = new THREE.MeshStandardMaterial({ color:bodyCol, roughness:skin==='salotto'?.52:.36, metalness:skin==='salotto'?.28:.72, wireframe:skin==='basket', side:THREE.DoubleSide });
   const cy = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt,BIN_D.rb,BIN_D.h,20,skin==='basket'?5:1,true), bm);
   cy.position.y=BIN_D.h/2; cy.castShadow=cy.receiveShadow=true; v.add(cy);
   const bt = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rb,BIN_D.rb,.024,18), new THREE.MeshStandardMaterial({color:0x22252a})); bt.position.y=.012; v.add(bt);
-  const rm = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube,10,28), new THREE.MeshStandardMaterial({color:rimCol,roughness:.26,metalness:.72})); rm.rotation.x=Math.PI/2; rm.position.y=BIN_D.h; rm.castShadow=true; v.add(rm);
+  const rm = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube,10,28), new THREE.MeshStandardMaterial({color:rimCol,roughness:.3,metalness:.65})); rm.rotation.x=Math.PI/2; rm.position.y=BIN_D.h; rm.castShadow=true; v.add(rm);
   if (skin==='basket') {
     const bd = new THREE.Mesh(new THREE.BoxGeometry(.56,.4,.024), new THREE.MeshStandardMaterial({color:0xf7f9fb,transparent:true,opacity:.9}));
     bd.position.set(0,BIN_D.h+.19,-(BIN_D.rt+.025)); bd.castShadow=true; v.add(bd);
@@ -600,8 +600,8 @@ const aimDots = Array.from({length:9},(_,i)=>{
 
 /* ==================== CCD PHYSICS & GAME STATE ==================== */
 const st = { streak:0, swStreak:0, scUsed:false, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, thrown:false, el:0 };
-const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1 };
-const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.72,f:.78}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
+const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1, stuck:0, anchor:new THREE.Vector3() };
+const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
 function surfHeight(x,z,my) {
   let hi = (x>=-1.45&&x<=1.49&&z>=-1.92&&z<=.22&&my>=.016)?.017:0;
@@ -635,7 +635,7 @@ function resolveBox(c, r, item) {
 }
 
 function stepPhysics(dt) {
-  const item=ph.item, r=item.r, steps=Math.min(16,Math.max(8,Math.ceil(ph.vel.length()*dt/Math.max(.02,r*.35)))), sdt=dt/steps;
+  const item=ph.item, r=item.r, steps=Math.min(28,Math.max(8,Math.ceil(ph.vel.length()*dt/Math.max(.02,r*.35)))), sdt=dt/steps;
   for (let s=0;s<steps;s++) {
     ph.t+=sdt;
     let g=item.g; if (item.glide&&!ph.flr&&!ph.scored) g-=Math.min(g*.45,Math.hypot(ph.vel.x,ph.vel.z)*.55);
@@ -696,9 +696,9 @@ function stepPhysics(dt) {
 
     // Floor, walls & furniture
     if (ph.pos.y<r) { ph.pos.y=r; if (ph.vel.y<0) { const onRug=ph.pos.x>=-1.45&&ph.pos.x<=1.49&&ph.pos.z>=-1.92&&ph.pos.z<=.22, mt=onRug?'soft':'wood'; const imp=-ph.vel.y; ph.vel.y=imp*item.rest*SURF[mt].b; if (ph.vel.y<.28) ph.vel.y=0; ph.vel.x*=onRug?.65:.8; ph.vel.z*=onRug?.65:.8; ph.flr=true; if (imp>.5&&ph.t-ph.sndT>.09){ph.sndT=ph.t;sfx.surf(item.id,imp,mt);} } }
-    if (ph.pos.x<-3.38+r) { ph.pos.x=-3.38+r; ph.vel.x=Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
-    if (ph.pos.x>3.38-r) { ph.pos.x=3.38-r; ph.vel.x=-Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
-    if (ph.pos.z<-3.48+r) { ph.pos.z=-3.48+r; ph.vel.z=Math.abs(ph.vel.z)*item.rest*.95; if (!ph.flr) ph.bank=true; }
+    if (ph.pos.x<-3.41+r) { ph.pos.x=-3.41+r; ph.vel.x=Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
+    if (ph.pos.x>3.41-r) { ph.pos.x=3.41-r; ph.vel.x=-Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
+    if (ph.pos.z<-3.01+r) { ph.pos.z=-3.01+r; const imp=Math.abs(ph.vel.z); ph.vel.z=imp*THREE.MathUtils.clamp(item.rest*1.55,.18,.82); if (ph.pos.y>.4&&ph.vel.y>-1.2) ph.vel.y-=imp*.16; ph.vel.x*=.9; if (!ph.flr) ph.bank=true; if (imp>.45&&ph.t-ph.sndT>.085){ph.sndT=ph.t;sfx.surf(item.id,imp,'wall');} }
     if (!ph.scored) for (const c of COLLIDERS) {
       if (c.tag==='coffee' && ph.t<.24) continue;
       if (c.t==='cyl') {
@@ -710,7 +710,11 @@ function stepPhysics(dt) {
       } else resolveBox(c,r,item);
     }
   }
-  if (!ph.scored) { if (ph.flr||ph.vel.length()<.3) ph.idle+=dt; if (ph.t>4.3||ph.idle>1.0) ph.settled=true; }
+  if (!ph.scored) {
+    if (ph.flr||ph.vel.length()<.3) ph.idle+=dt;
+    if (ph.pos.distanceTo(ph.anchor)>.1) { ph.anchor.copy(ph.pos); ph.stuck=0; } else ph.stuck+=dt;
+    if (ph.t>4.3||ph.idle>1.0||ph.stuck>1.5) ph.settled=true;
+  }
 }
 
 /* ==================== HAPTICS, CAMERA RIG & UI ==================== */
@@ -891,7 +895,8 @@ function endDrag(e) {
   drag.on=false; aimG.visible=false; $('curve-bar').classList.add('hidden'); canvas.classList.remove('dragging');
   if (!ok || modalOpen()) { st.phase='ready'; if(projMesh){projMesh.position.copy(SPAWN);updDropShadow(SPAWN);} return; }
   const it=getItem(save.eqItem);
-  Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1 });
+  Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1, stuck:0 });
+  ph.anchor.copy(ph.pos);
   ph.pos.copy(projMesh?projMesh.position:SPAWN); ph.vel.copy(v); ph.av.set(-6,sp*10,-sp*6);
   sfx.throwSnd(it.id, Math.abs(sp)); haptic(12); camKick(.004,.9); st.phase='flying';
 }
@@ -905,12 +910,12 @@ function applyQuality(snap=false) {
   const w=Math.max(1,innerWidth), h=Math.max(1,innerHeight), asp=w/h;
   const isPort = asp < 1, isMob = isPort || w < 768;
   camRig.isMob=isMob; camRig.isPort=isPort;
-  SPAWN.set(0, .59, isMob ? 1.74 : 1.96);
+  SPAWN.set(0, .59, 1.96);
   renderer.setSize(w,h,false);
   camera.aspect=asp;
   if (isPort) {
-    camRig.baseFov = THREE.MathUtils.clamp(68-(asp-.45)*14, 62, 68);
-    camRig.basePos.set(0, 1.15, 2.84); camRig.baseLook.set(0, .74, -1.5);
+    camRig.baseFov = THREE.MathUtils.clamp(THREE.MathUtils.radToDeg(2*Math.atan(2.55/(7.2*asp))), 58, 76);
+    camRig.basePos.set(0, 1.4, 4.2); camRig.baseLook.set(0, .6, -1.5);
   } else if (isMob) {
     camRig.baseFov = 62; camRig.basePos.set(0, 1.22, 3.22); camRig.baseLook.set(0, .82, -1.5);
   } else {
