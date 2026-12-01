@@ -105,6 +105,7 @@
     .cluster { display:flex; align-items:center; gap:8px; }
     .ibtn { pointer-events:auto; position:relative; width:46px; height:46px; border-radius:15px; border:1px solid var(--bdr); background:var(--surf); backdrop-filter:blur(10px); color:var(--ink); font-size:19px; box-shadow:0 4px 14px rgba(32,20,10,.14); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
     .ibtn.shop { background:var(--acc); color:#fff; border-color:rgba(255,255,255,.22); }
+    .ibtn.gift { background:linear-gradient(135deg,#f08c2e,#d95d39); color:#fff; border-color:rgba(255,244,214,.38); box-shadow:0 4px 14px rgba(217,93,57,.28); }
     .qbtn { pointer-events:auto; height:36px; padding:0 11px; border-radius:12px; border:1px solid var(--bdr); background:var(--surf); color:var(--ink); font-size:11.5px; font-weight:800; display:inline-flex; align-items:center; gap:6px; cursor:pointer; }
     .qdot { width:7px; height:7px; border-radius:50%; background:var(--sage); }
     .qbtn.fluid .qdot { background:var(--gold); }
@@ -181,46 +182,103 @@
     .shop-ssub { font-size:11px; color:var(--muted); margin-top:2px; line-height:1.25; }
     .shop-scnt { background:rgba(74,53,35,.1); color:#4a3523; font-size:10.5px; font-weight:900; padding:3px 9px; border-radius:999px; white-space:nowrap; flex-shrink:0; }
 
-    /* Box Regalo Misterioso in evidenza */
-    .gift-banner {
-      position:relative; overflow:hidden;
-      background:linear-gradient(135deg,#fff4d6 0%,#ffe0b2 55%,#ffd0a1 100%);
-      border:2px solid rgba(212,130,30,.48); border-radius:18px;
-      padding:12px 13px; margin-bottom:0;
-      display:flex; flex-direction:column; gap:9px;
-      box-shadow:0 6px 18px rgba(201,100,59,.18);
-      transition:box-shadow .22s, transform .22s;
+    /* Pagina dedicata a tutto schermo: Box Regalo Misterioso */
+    #m-gift-page.gift-page {
+      position:absolute; inset:0; z-index:54;
+      display:flex; flex-direction:column;
+      background:radial-gradient(circle at 50% 34%,#fff8e6 0%,#f8ebd2 54%,#eedac0 100%);
+      padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+      animation:shopSlideIn .2s cubic-bezier(.22,1,.36,1);
     }
-    .gift-banner.pulse { animation:giftBannerPulse .45s cubic-bezier(.22,1,.36,1); }
-    @keyframes giftBannerPulse { 0%{transform:scale(1)} 40%{transform:scale(1.025);box-shadow:0 0 0 4px rgba(224,122,50,.35),0 10px 24px rgba(201,100,59,.28)} 100%{transform:scale(1)} }
-    .gift-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
-    .gift-left { display:flex; align-items:center; gap:10px; min-width:0; }
-    .gift-ico {
-      width:44px; height:44px; border-radius:13px; flex-shrink:0;
-      background:linear-gradient(135deg,#e76f51,#f4a261); color:#fff;
-      display:flex; align-items:center; justify-content:center; font-size:24px;
-      box-shadow:0 4px 12px rgba(201,100,59,.35); animation:giftBob 2.4s ease-in-out infinite;
+    .gp-wrap { width:100%; max-width:560px; height:100%; margin:0 auto; display:flex; flex-direction:column; min-height:0; }
+    #m-gift-page .bal { margin-left:0; font-size:13.5px; padding:5px 12px; }
+    .gp-main {
+      flex:1; min-height:0; overflow-y:auto;
+      display:flex; align-items:center; justify-content:center;
+      padding:8px 4px 16px;
+      touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
     }
-    @keyframes giftBob { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-3px) rotate(3deg)} }
-    .gift-info { min-width:0; }
-    .gift-title { font-size:13.5px; font-weight:900; color:#4b2307; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
-    .gift-cnt { background:rgba(75,35,7,.12); color:#5e2d0b; font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; }
-    .gift-sub { font-size:11px; color:#6b3e1b; line-height:1.35; margin-top:2px; }
-    .gift-odds { display:flex; flex-wrap:wrap; gap:5px; align-items:center; padding-top:6px; border-top:1px dashed rgba(138,76,20,.22); }
-    .godd { font-size:9.5px; font-weight:850; padding:2px 7px; border-radius:999px; letter-spacing:.02em; }
-    .godd.comune { background:rgba(255,255,255,.72); color:#475569; }
+    .gp-hero {
+      width:100%; max-width:440px; text-align:center;
+      background:linear-gradient(180deg,rgba(255,254,250,.96) 0%,rgba(255,246,232,.95) 100%);
+      border:2px solid rgba(212,130,30,.4); border-radius:26px;
+      padding:24px 20px 20px;
+      box-shadow:0 18px 44px rgba(170,92,24,.18), inset 0 1px 0 rgba(255,255,255,.92);
+      display:flex; flex-direction:column; align-items:center; gap:13px;
+    }
+    .gp-crate-wrap {
+      position:relative; width:136px; height:136px;
+      display:flex; align-items:center; justify-content:center;
+      margin:2px 0;
+    }
+    .gp-aura {
+      position:absolute; inset:4px; border-radius:50%;
+      background:radial-gradient(circle,rgba(251,191,36,.44) 0%,rgba(231,111,81,.16) 52%,transparent 74%);
+      animation:gpAura 2.6s ease-in-out infinite;
+    }
+    @keyframes gpAura { 0%,100%{transform:scale(.94);opacity:.78} 50%{transform:scale(1.08);opacity:1} }
+    .gp-crate {
+      position:relative; width:104px; height:104px; border-radius:26px;
+      background:linear-gradient(145deg,#f6aa5e 0%,#e76f51 58%,#c4492d 100%);
+      box-shadow:0 14px 28px rgba(196,73,45,.34), inset 0 3px 0 rgba(255,244,214,.58), inset 0 -6px 0 rgba(130,36,16,.28);
+      display:flex; align-items:center; justify-content:center; font-size:56px;
+      animation:gpFloat 2.8s ease-in-out infinite;
+    }
+    @keyframes gpFloat { 0%,100%{transform:translateY(0) rotate(-2.5deg)} 50%{transform:translateY(-6px) rotate(2.5deg)} }
+    .gp-spark { position:absolute; font-size:18px; pointer-events:none; animation:gpSpark 2.2s ease-in-out infinite; }
+    .gp-spark.s1 { top:6px; right:10px; }
+    .gp-spark.s2 { bottom:10px; left:10px; animation-delay:.8s; font-size:15px; }
+    .gp-spark.s3 { top:18px; left:8px; animation-delay:1.4s; font-size:14px; }
+    @keyframes gpSpark { 0%,100%{transform:scale(.85) rotate(-8deg);opacity:.65} 50%{transform:scale(1.18) rotate(10deg);opacity:1} }
+    .gp-pills { display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:wrap; }
+    .gp-pill {
+      background:rgba(75,35,7,.09); color:#5a2b09; border:1px solid rgba(138,76,20,.2);
+      font-size:11.5px; font-weight:900; padding:4px 11px; border-radius:999px;
+    }
+    .gp-pill.cost { background:linear-gradient(135deg,#fff3d1,#fde29c); color:#7c4d04; border-color:rgba(212,147,29,.42); }
+    .gp-title { margin:0; font-size:21px; font-weight:900; color:#4b2307; letter-spacing:-.015em; }
+    .gp-sub { margin:0; font-size:13px; color:#6e4522; line-height:1.42; max-width:340px; }
+    .gp-odds-box {
+      width:100%; background:rgba(255,250,240,.92);
+      border:1.5px dashed rgba(176,108,34,.28); border-radius:16px;
+      padding:10px 12px; display:flex; flex-direction:column; gap:7px;
+    }
+    .gp-odds-lbl { font-size:10px; font-weight:900; letter-spacing:.08em; text-transform:uppercase; color:#8a5628; }
+    .gp-odds { display:flex; flex-wrap:wrap; justify-content:center; gap:6px; align-items:center; }
+    .godd { font-size:11px; font-weight:850; padding:4px 10px; border-radius:999px; letter-spacing:.02em; }
+    .godd.comune { background:rgba(255,255,255,.85); color:#475569; border:1px solid rgba(100,116,139,.18); }
     .godd.raro { background:#d7f1fc; color:#0f5a78; }
     .godd.epico { background:#f3e2ff; color:#6d28d9; }
-    .godd.leggendario { background:linear-gradient(135deg,#fef08a,#fcd34d); color:#78350f; box-shadow:0 1px 4px rgba(180,100,0,.22); }
-    .gift-btn {
-      border:none; border-radius:12px; padding:9px 12px; flex-shrink:0;
-      background:linear-gradient(135deg,#c9542b,#e07a32); color:#fff;
-      font-size:12px; font-weight:900; cursor:pointer; white-space:nowrap;
-      box-shadow:0 4px 12px rgba(201,84,43,.32); transition:transform .12s, filter .15s;
+    .godd.leggendario { background:linear-gradient(135deg,#fef08a,#fcd34d); color:#78350f; box-shadow:0 1px 5px rgba(180,100,0,.24); }
+    .gp-open-btn {
+      width:100%; border:none; border-radius:16px; padding:15px 18px;
+      background:linear-gradient(135deg,#d95d39 0%,#f08c2e 100%); color:#fff;
+      font-size:15.5px; font-weight:900; cursor:pointer;
+      box-shadow:0 8px 22px rgba(217,93,57,.36);
+      transition:transform .12s, filter .15s, box-shadow .15s;
     }
-    .gift-btn:hover:not(:disabled) { filter:brightness(1.06); }
-    .gift-btn:active:not(:disabled) { transform:scale(.95); }
-    .gift-btn:disabled { background:#dfd5c9; color:#8f7f6f; box-shadow:none; cursor:not-allowed; }
+    .gp-open-btn:hover:not(:disabled) { filter:brightness(1.06); }
+    .gp-open-btn:active:not(:disabled) { transform:scale(.97); }
+    .gp-open-btn:disabled { background:#dfd5c9; color:#8f7f6f; box-shadow:none; cursor:not-allowed; }
+    .gp-hint { font-size:11.5px; font-weight:750; color:#7c5a3c; line-height:1.35; }
+    .gp-hint.ok { color:#1f6f46; }
+
+    /* Bottone rapido e compatto nel Negozio verso la pagina Box Regalo */
+    .shop-gift-cta {
+      width:100%; border:1.5px solid rgba(212,130,30,.46); border-radius:14px;
+      background:linear-gradient(135deg,#fff5db 0%,#ffe3b8 100%);
+      color:#5a2806; padding:10px 13px; cursor:pointer;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      font-size:12.5px; font-weight:900; text-align:left;
+      box-shadow:0 4px 12px rgba(201,100,59,.14);
+      transition:transform .12s, filter .15s;
+    }
+    .shop-gift-cta:hover { filter:brightness(1.03); }
+    .shop-gift-cta:active { transform:scale(.98); }
+    .shop-gift-cta .sg-go {
+      background:linear-gradient(135deg,#c9542b,#e07a32); color:#fff;
+      font-size:11px; font-weight:900; padding:5px 10px; border-radius:999px; white-space:nowrap; flex-shrink:0;
+    }
 
     /* Cards negozio con rarità, badge fisici e stato misterioso */
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
@@ -499,13 +557,20 @@
       .controls{bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
       body.has-ad-banner .controls { bottom:8px; }
       .cluster{gap:6px}
-      .ibtn{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(252,248,242,.8)} .ibtn.shop{background:var(--acc)}
+      .ibtn{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(252,248,242,.8)} .ibtn.shop{background:var(--acc)} .ibtn.gift{background:linear-gradient(135deg,#f08c2e,#d95d39)}
       .qbtn{height:34px;padding:0 9px;border-radius:10px;font-size:10.5px;background:rgba(252,248,242,.8)}
       .hint{bottom:29%;font-size:12px} .sheet{padding:12px;border-radius:18px} .grid{gap:7px} .card{padding:8px} .tab{font-size:10.5px;padding:7px 3px}
       .shop-sec{padding:10px;border-radius:15px}
       .shop-sico{width:25px;height:25px;font-size:13.5px}
       .shop-stitle{font-size:12.5px}
       .shop-ssub{font-size:10.5px}
+      .gp-hero{padding:18px 14px 16px;border-radius:22px;gap:11px}
+      .gp-crate-wrap{width:118px;height:118px}
+      .gp-crate{width:92px;height:92px;font-size:48px;border-radius:22px}
+      .gp-title{font-size:19px}
+      .gp-sub{font-size:12px}
+      .gp-open-btn{padding:13px 14px;font-size:14.5px}
+      .shop-gift-cta{padding:9px 11px;font-size:12px}
       .info-sheet{padding:13px 13px;border-radius:18px}
       .itab{font-size:11.5px;padding:7px 4px}
       .guide-grid{grid-template-columns:1fr}
@@ -553,6 +618,7 @@
     </div>
     <div class="cluster">
       <button id="b-miss" class="ibtn" title="Missioni" aria-label="Missioni">🎯<span id="d-miss" class="ndot hidden"></span></button>
+      <button id="b-gift" class="ibtn gift" title="Box Regalo Misterioso" aria-label="Box Regalo Misterioso">🎁<span id="d-gift" class="ndot hidden"></span></button>
       <button id="b-shop" class="ibtn shop" title="Negozio" aria-label="Negozio">🛒<span id="d-shop" class="ndot hidden"></span></button>
     </div>
   </div>
@@ -565,11 +631,23 @@
         <span class="bal">🪙 <strong id="s-coins">0</strong></span>
       </div>
       <div class="tabs" role="tablist" aria-label="Categorie Negozio">
-        <button class="tab active" data-t="box" role="tab">⚡ Box &amp; Consumabili</button>
+        <button class="tab active" data-t="cons" role="tab">⚡ Consumabili</button>
         <button class="tab" data-t="balls" role="tab">🏀 Palline</button>
         <button class="tab" data-t="style" role="tab">🗑️ Cestini &amp; Stanze</button>
       </div>
       <div id="s-body" class="scontent"></div>
+    </div>
+  </div>
+
+  <!-- Pagina dedicata a tutto schermo: Box Regalo Misterioso -->
+  <div id="m-gift-page" class="gift-page hidden" role="dialog" aria-modal="true" aria-label="Box Regalo Misterioso">
+    <div class="gp-wrap">
+      <div class="shop-topbar">
+        <button id="x-gift-page" class="shop-back" aria-label="Indietro">← Gioco</button>
+        <h2 class="shop-title">🎁 Box Regalo</h2>
+        <span class="bal">🪙 <strong id="gp-coins">0</strong></span>
+      </div>
+      <div id="gp-main" class="gp-main"></div>
     </div>
   </div>
 
@@ -2761,7 +2839,7 @@ function updateBounceRings(dt) {
 
 /* ==================== PHYSICS ENGINE ==================== */
 const TIME_MODE_SEC = 60.0, TIME_SWISH_BONUS = 2.0, TIME_MISS_PENALTY = 2.5;
-const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, newClassicRec:false, runBanks:0, activeCalm:false, savedWind:null, activeWide:false, extraTimeUsedThisRun:false, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'box', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
+const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, newClassicRec:false, runBanks:0, activeCalm:false, savedWind:null, activeWide:false, extraTimeUsedThisRun:false, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'cons', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
 const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, rimAssistFx:false, bombed:false, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
@@ -3355,7 +3433,7 @@ function updHud() {
   $('h-streak').textContent=st.streak; $('h-score').textContent=st.score;
   $('h-rec-lbl').textContent = isT ? 'REC 60s' : 'RECORD';
   $('h-rec').textContent = isT ? save.bestTimeScore : save.bestScore;
-  $('h-coins').textContent=save.coins; $('s-coins').textContent=save.coins;
+  $('h-coins').textContent=save.coins; $('s-coins').textContent=save.coins; $('gp-coins').textContent=save.coins;
   $('b-mode-classic').classList.toggle('act', !isT);
   $('b-mode-classic').setAttribute('aria-selected', String(!isT));
   $('b-mode-time60').classList.toggle('act', isT);
@@ -3371,7 +3449,9 @@ function updHud() {
   $('b-audio').textContent=save.audio?'🔊':'🔇';
   $('d-miss').classList.toggle('hidden', !(save.missions.items.every(x=>x.done)&&!save.missions.claimed));
   const hasLocked = ITEMS.some(i=>!save.items.includes(i.id)) || SKINS.some(s=>!save.skins.includes(s.id));
-  const canShop = (hasLocked && save.coins>=GIFT_BOX_PRICE) || SKINS.some(s=>!save.skins.includes(s.id)&&save.coins>=s.price);
+  const canGift = hasLocked && save.coins>=GIFT_BOX_PRICE;
+  const canShop = SKINS.some(s=>!save.skins.includes(s.id)&&save.coins>=s.price);
+  $('d-gift').classList.toggle('hidden', !canGift);
   $('d-shop').classList.toggle('hidden', !canShop);
   updTimerUI();
   renderConsBar();
@@ -3862,6 +3942,105 @@ function equipBin(id) {
   bin.wob = .34;
 }
 
+let giftReturnTo = 'game';
+
+function renderGiftPage() {
+  $('gp-coins').textContent = save.coins;
+  const backBtn = $('x-gift-page');
+  if (backBtn) {
+    backBtn.textContent = giftReturnTo === 'shop' ? '← Torna al Negozio' : '← Gioco';
+    backBtn.setAttribute('aria-label', giftReturnTo === 'shop' ? 'Torna al Negozio' : 'Torna al gioco');
+  }
+  const main = $('gp-main');
+  if (!main) return;
+  main.innerHTML = '';
+
+  const lockedItems = ITEMS.filter(i => !save.items.includes(i.id));
+  const lockedSkinsCount = SKINS.filter(s => !save.skins.includes(s.id)).length;
+  const canAfford = save.coins >= GIFT_BOX_PRICE;
+  const missingCoins = Math.max(0, GIFT_BOX_PRICE - save.coins);
+
+  const subTxt = lockedItems.length > 0
+    ? 'Estrae 1 pallina misteriosa a rarità pesate senza mai doppioni e la equipaggia subito!'
+    : lockedSkinsCount > 0
+      ? 'Tutte le 8 palline svelate! Ora il Box sblocca 1 cestino 3D misterioso con perk!'
+      : `Collezione completa! Ogni apertura assegna +${GIFT_BOX_BONUS} 🪙 bonus fedeltà.`;
+
+  const hero = document.createElement('div');
+  hero.className = 'gp-hero';
+
+  let oddsHtml = '';
+  if (lockedItems.length > 0) {
+    const odds = calcDropOdds(lockedItems);
+    oddsHtml = `
+      <div class="gp-odds-box">
+        <div class="gp-odds-lbl">Probabilità di estrazione</div>
+        <div class="gp-odds">${odds.map(o => `<span class="godd ${o.rarity}">${o.label} ${o.pct}%</span>`).join('')}</div>
+      </div>`;
+  } else if (lockedSkinsCount > 0) {
+    oddsHtml = `
+      <div class="gp-odds-box">
+        <div class="gp-odds-lbl">Premio Garantito</div>
+        <div class="gp-odds"><span class="godd epico">🗑️ Cestino 3D Misterioso (${save.skins.length}/${SKINS.length})</span></div>
+      </div>`;
+  } else {
+    oddsHtml = `
+      <div class="gp-odds-box">
+        <div class="gp-odds-lbl">Collezione Completa</div>
+        <div class="gp-odds"><span class="godd leggendario">👑 Tutte le palline e i cestini sbloccati · +${GIFT_BOX_BONUS} 🪙</span></div>
+      </div>`;
+  }
+
+  hero.innerHTML = `
+    <div class="gp-crate-wrap" aria-hidden="true">
+      <div class="gp-aura"></div>
+      <div class="gp-crate">🎁</div>
+      <span class="gp-spark s1">✨</span>
+      <span class="gp-spark s2">⭐</span>
+      <span class="gp-spark s3">✨</span>
+    </div>
+    <div class="gp-pills">
+      <span class="gp-pill">🏀 Palline: ${save.items.length}/${ITEMS.length}</span>
+      <span class="gp-pill cost">🪙 ${GIFT_BOX_PRICE} crediti</span>
+    </div>
+    <h3 class="gp-title">Box Regalo Misterioso</h3>
+    <p class="gp-sub">${subTxt}</p>
+    ${oddsHtml}`;
+
+  const openBtn = document.createElement('button');
+  openBtn.id = 'b-gp-open';
+  openBtn.className = 'gp-open-btn';
+  openBtn.textContent = `🎁 Apri Box Regalo · ${GIFT_BOX_PRICE} 🪙`;
+  openBtn.disabled = giftBusy || !canAfford;
+  openBtn.onclick = openGiftBox;
+  hero.appendChild(openBtn);
+
+  const hint = document.createElement('div');
+  hint.className = 'gp-hint' + (canAfford ? ' ok' : '');
+  hint.textContent = canAfford
+    ? '✓ Nessun doppione · Equipaggiamento automatico alla vincita'
+    : `Ti mancano ${missingCoins} 🪙 — fai canestro o completa le missioni giornaliere!`;
+  hero.appendChild(hint);
+
+  main.appendChild(hero);
+}
+
+function openGiftPage(from = 'game') {
+  giftReturnTo = from === 'shop' ? 'shop' : 'game';
+  renderGiftPage();
+  $('gp-main').scrollTop = 0;
+  $('m-gift-page').classList.remove('hidden');
+  renderConsBar();
+}
+
+function closeGiftPage() {
+  $('m-gift-page').classList.add('hidden');
+  if (giftReturnTo === 'shop' && !$('m-shop').classList.contains('hidden')) {
+    renderShop();
+  }
+  renderConsBar();
+}
+
 function openGiftBox() {
   if (giftBusy || save.coins < GIFT_BOX_PRICE) return;
   giftBusy = true;
@@ -3870,6 +4049,7 @@ function openGiftBox() {
   persist();
   updHud();
   renderShop();
+  renderGiftPage();
 
   const modal = $('m-gift'), sheet = modal.querySelector('.sheet'), head = $('gift-head'), stage = $('gift-stage'), okBtn = $('b-gift-ok');
   if (sheet) sheet.classList.remove('gift-epico', 'gift-leggendario');
@@ -3943,16 +4123,17 @@ function openGiftBox() {
     advanceMissions({ type:'giftbox' });
     sfx.giftReveal(revealRarity);
     haptic(revealRarity === 'leggendario' ? [35, 30, 35, 30, 60] : revealRarity === 'epico' ? [26, 30, 42] : [24, 35, 36]);
+    giftBusy = false;
     persist();
     updHud();
     renderShop();
+    renderGiftPage();
     okBtn.classList.remove('hidden');
-    giftBusy = false;
   }, 1050);
 }
 
-function renderShop(pulseGift = false) {
-  if (!['box', 'balls', 'style'].includes(st.tab)) st.tab = 'box';
+function renderShop() {
+  if (!['cons', 'balls', 'style'].includes(st.tab)) st.tab = 'cons';
   $('s-coins').textContent = save.coins;
   document.querySelectorAll('.tab').forEach(b => {
     const act = b.dataset.t === st.tab;
@@ -3976,6 +4157,16 @@ function renderShop(pulseGift = false) {
         ${badge ? `<span class="shop-scnt">${badge}</span>` : ''}
       </div>`;
     return sec;
+  };
+
+  const mkGiftCta = () => {
+    const btn = document.createElement('button');
+    btn.className = 'shop-gift-cta';
+    btn.innerHTML = `
+      <span>🎁 Vai alla Pagina Box Regalo (${GIFT_BOX_PRICE} 🪙) · <strong>${save.items.length}/${ITEMS.length}</strong></span>
+      <span class="sg-go">Apri →</span>`;
+    btn.onclick = () => { sfx.init(); sfx.click(false); haptic(10); openGiftPage('shop'); };
+    return btn;
   };
 
   const mkCard = ({ key, emoji, name, desc, rarity='comune', tags=[], owned, eq, price=0, boxOnly=false, mystery=false, mysteryTitle='Oggetto Misterioso', mysteryTag='✨ Potere Segreto', mysteryClue='', eqLabel='✓ Equipaggiato', onEq, onBuy, onLocked }) => {
@@ -4021,46 +4212,8 @@ function renderShop(pulseGift = false) {
     return d;
   };
 
-  if (st.tab === 'box') {
-    // BLOCCO 1: Box Regalo Misterioso (300 crediti)
-    const lockedItems = ITEMS.filter(i => !save.items.includes(i.id));
-    const lockedSkinsCount = SKINS.filter(s => !save.skins.includes(s.id)).length;
-    const subTxt = lockedItems.length > 0
-      ? 'Estrae 1 pallina misteriosa a rarità pesate senza mai doppioni!'
-      : lockedSkinsCount > 0
-        ? 'Tutte le 8 palline svelate! Sblocca 1 cestino 3D misterioso!'
-        : `Collezione completa! Ottieni +${GIFT_BOX_BONUS} 🪙 bonus istantaneo.`;
-
-    const gb = document.createElement('div');
-    gb.className = 'gift-banner' + (pulseGift ? ' pulse' : '');
-    const grow = document.createElement('div');
-    grow.className = 'gift-row';
-    grow.innerHTML = `
-      <div class="gift-left">
-        <div class="gift-ico">🎁</div>
-        <div class="gift-info">
-          <div class="gift-title">Box Regalo Misterioso <span class="gift-cnt">${save.items.length}/${ITEMS.length}</span></div>
-          <div class="gift-sub">${subTxt}</div>
-        </div>
-      </div>`;
-    const gbtn = document.createElement('button');
-    gbtn.className = 'gift-btn';
-    gbtn.textContent = `Apri · ${GIFT_BOX_PRICE} 🪙`;
-    gbtn.disabled = giftBusy || save.coins < GIFT_BOX_PRICE;
-    gbtn.onclick = openGiftBox;
-    grow.appendChild(gbtn);
-    gb.appendChild(grow);
-
-    if (lockedItems.length > 0) {
-      const odds = calcDropOdds(lockedItems);
-      const oddsEl = document.createElement('div');
-      oddsEl.className = 'gift-odds';
-      oddsEl.innerHTML = odds.map(o => `<span class="godd ${o.rarity}">${o.label} ${o.pct}%</span>`).join('');
-      gb.appendChild(oddsEl);
-    }
-    body.appendChild(gb);
-
-    // BLOCCO 2: Consumabili Tattici (4 oggetti)
+  if (st.tab === 'cons') {
+    // Consumabili Tattici (4 oggetti)
     const totCons = Object.values(save.cons).reduce((a, b) => a + b, 0);
     const secCons = mkSection('⚡', 'Consumabili Tattici', 'Attivali al volo in partita dalla barra rapida in alto', `Posseduti: ${totCons}`);
     const cg = document.createElement('div'); cg.className = 'grid';
@@ -4098,9 +4251,13 @@ function renderShop(pulseGift = false) {
     });
     secCons.appendChild(cg);
     body.appendChild(secCons);
+    body.appendChild(mkGiftCta());
   } else if (st.tab === 'balls') {
     const ownedItems = ITEMS.filter(i => save.items.includes(i.id));
     const lockedItems = ITEMS.filter(i => !save.items.includes(i.id));
+
+    // Bottone rapido alla pagina dedicata Box Regalo
+    body.appendChild(mkGiftCta());
 
     // BLOCCO A: Palline Sbloccate
     const secOwned = mkSection('🏀', 'Palline Sbloccate', 'Tocca per equipaggiare subito con fisica e potere attivo', `${ownedItems.length}/${ITEMS.length}`);
@@ -4122,7 +4279,7 @@ function renderShop(pulseGift = false) {
 
     // BLOCCO B: Palline Misteriose da Sbloccare
     if (lockedItems.length > 0) {
-      const secMys = mkSection('❓', 'Palline Misteriose da Sbloccare', `Si svelano aprendo il Box Regalo Misterioso (${GIFT_BOX_PRICE} 🪙)`, `${lockedItems.length} nascoste`);
+      const secMys = mkSection('❓', 'Palline Misteriose da Sbloccare', `Si svelano nella pagina dedicata Box Regalo (${GIFT_BOX_PRICE} 🪙)`, `${lockedItems.length} nascoste`);
       const gMys = document.createElement('div'); gMys.className = 'grid';
       lockedItems.forEach(i => gMys.appendChild(mkCard({
         key: 'item:' + i.id,
@@ -4138,12 +4295,7 @@ function renderShop(pulseGift = false) {
         mysteryTitle: 'Pallina Misteriosa',
         mysteryTag: '✨ Potere Segreto',
         mysteryClue: i.clue || 'Apri il Box Regalo per scoprire aspetto e potere segreto!',
-        onLocked: () => {
-          st.tab = 'box';
-          renderShop(true);
-          body.scrollTo({ top: 0, behavior: 'smooth' });
-          showToast(`🎁 Apri il Box Regalo (${GIFT_BOX_PRICE} 🪙) per svelare questa pallina ${RARITY_LABEL[i.rarity]}!`);
-        },
+        onLocked: () => { openGiftPage('shop'); },
       })));
       secMys.appendChild(gMys);
       body.appendChild(secMys);
@@ -4223,7 +4375,9 @@ function renderMiss() {
 }
 $('b-shop').onclick=()=>{ sfx.init(); sfx.click(); renderShop(); $('s-body').scrollTop=0; $('m-shop').classList.remove('hidden'); renderConsBar(); };
 $('x-shop').onclick=()=>{ sfx.click(false); $('m-shop').classList.add('hidden'); renderConsBar(); };
-$('b-gift-ok').onclick=()=>{ sfx.click(false); $('m-gift').classList.add('hidden'); renderConsBar(); };
+$('b-gift').onclick=()=>{ sfx.init(); sfx.click(); openGiftPage('game'); };
+$('x-gift-page').onclick=()=>{ sfx.click(false); closeGiftPage(); };
+$('b-gift-ok').onclick=()=>{ sfx.click(false); $('m-gift').classList.add('hidden'); renderGiftPage(); renderConsBar(); };
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ sfx.init(); sfx.click(false); st.tab=b.dataset.t; renderShop(); $('s-body').scrollTop=0; });
 $('b-miss').onclick=()=>{ sfx.init(); sfx.click(); renderMiss(); $('m-miss').classList.remove('hidden'); renderConsBar(); };
 $('x-miss').onclick=()=>{ $('m-miss').classList.add('hidden'); renderConsBar(); };
@@ -4329,7 +4483,7 @@ function drawFingerTrail() {
 // One-Handed Thumb Swipe, Curve Spin & Fast Skip (200ms debounce)
 const SKIP_DEBOUNCE = 200;
 const drag = { on:false, id:null, sx:0, sy:0, tr:[], vel:new THREE.Vector3(), spin:0, ok:false };
-const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-timeover').classList.contains('hidden')||!$('m-info').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
+const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift-page').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-timeover').classList.contains('hidden')||!$('m-info').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
 
 const INFO_TITLES = { guide:'🛋️ Guida — Divano Basket', faq:'❓ Domande Frequenti', legal:'⚖️ Note Legali & Info' };
 function setLegalSub(sub='privacy') {
@@ -4365,7 +4519,8 @@ document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click
 addEventListener('keydown', e => {
   if (e.key !== 'Escape') return;
   if (!$('m-info').classList.contains('hidden')) closeInfo();
-  else if (!$('m-shop').classList.contains('hidden') && $('m-gift').classList.contains('hidden')) $('m-shop').classList.add('hidden');
+  else if (!$('m-gift-page').classList.contains('hidden') && $('m-gift').classList.contains('hidden')) closeGiftPage();
+  else if (!$('m-shop').classList.contains('hidden') && $('m-gift').classList.contains('hidden')) { $('m-shop').classList.add('hidden'); renderConsBar(); }
 });
 function syncInfoHash() {
   if (location.hash === '#guida') openInfo('guide');
@@ -4380,7 +4535,7 @@ syncInfoHash();
 // Blocco totale dello scroll touch su iOS Safari / Android Chrome durante il gioco (consente lo scroll solo dentro i modali aperti)
 document.addEventListener('touchmove', e => {
   if (!modalOpen()) { e.preventDefault(); return; }
-  const tgt = e.target && e.target.closest ? e.target.closest('.scontent, .info-body') : null;
+  const tgt = e.target && e.target.closest ? e.target.closest('.scontent, .info-body, .gp-main') : null;
   if (!tgt) e.preventDefault();
 }, { passive: false });
 
