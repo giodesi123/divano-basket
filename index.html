@@ -72,40 +72,101 @@
     .fmsg.mult { font-size:18px; color:#ffd39b; }
     .fmsg.miss { font-size:18px; color:#ffebe0; }
     @keyframes frise { 0%{opacity:0;transform:translate(-50%,-20%) scale(.75)} 20%{opacity:1;transform:translate(-50%,-60%) scale(1.06)} 100%{opacity:0;transform:translate(-50%,-145%) scale(.96)} }
-    .backdrop { position:absolute; inset:0; background:rgba(24,17,11,.5); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:14px; z-index:50; }
-    .sheet { width:100%; max-width:460px; max-height:calc(100% - max(24px,env(safe-area-inset-top)) - 16px); display:flex; flex-direction:column; background:var(--solid); border:1px solid var(--bdr); border-radius:22px; padding:16px; box-shadow:0 18px 48px rgba(24,15,8,.3); }
+    .backdrop { position:absolute; inset:0; background:rgba(24,17,11,.54); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); display:flex; align-items:center; justify-content:center; padding:14px; z-index:50; animation:fadeIn .16s ease-out; }
+    @keyframes fadeIn { from{opacity:0} to{opacity:1} }
+    .sheet { width:100%; max-width:480px; max-height:calc(100% - max(24px,env(safe-area-inset-top)) - 16px); display:flex; flex-direction:column; background:linear-gradient(180deg,#fffdf9 0%,#f8f1e6 100%); border:1px solid var(--bdr); border-radius:24px; padding:16px; box-shadow:0 22px 54px rgba(24,15,8,.34); animation:sheetIn .2s cubic-bezier(.22,1,.36,1); }
+    @keyframes sheetIn { from{opacity:0;transform:translateY(14px) scale(.97)} to{opacity:1;transform:none} }
     .sheet.sm { max-width:380px; text-align:center; }
     .mhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
-    .mhead h2 { margin:0; font-size:19px; font-weight:800; }
-    .bal { background:rgba(212,147,29,.15); color:#7c5008; font-size:13px; font-weight:700; padding:4px 10px; border-radius:999px; margin-left:8px; }
-    .xbtn { width:34px; height:34px; border-radius:10px; border:1px solid var(--bdr); background:rgba(74,53,35,.07); font-size:16px; font-weight:800; cursor:pointer; }
-    .tabs { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; background:rgba(74,53,35,.07); padding:4px; border-radius:12px; margin-bottom:12px; }
-    .tab { border:none; background:transparent; color:var(--muted); font-size:12px; font-weight:800; padding:7px 4px; border-radius:9px; cursor:pointer; }
-    .tab.active { background:#fff; color:var(--ink); box-shadow:0 2px 6px rgba(32,20,10,.08); }
-    .scontent { overflow-y:auto; }
-    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
-    .card { background:#fff; border:1.5px solid var(--bdr); border-radius:15px; padding:10px; display:flex; flex-direction:column; justify-content:space-between; gap:7px; }
-    .card.eq { border-color:var(--sage); background:#f4fbf7; }
-    .card.locked { opacity:.92; }
+    .mhead h2 { margin:0; font-size:19px; font-weight:900; letter-spacing:-.01em; }
+    .bal { background:linear-gradient(135deg,#fff3d1,#fde29c); border:1px solid rgba(212,147,29,.35); color:#7c4d04; font-size:13px; font-weight:800; padding:4px 11px; border-radius:999px; margin-left:8px; box-shadow:0 2px 6px rgba(212,147,29,.18); }
+    .xbtn { width:34px; height:34px; border-radius:11px; border:1px solid var(--bdr); background:rgba(74,53,35,.07); font-size:16px; font-weight:800; cursor:pointer; transition:transform .12s, background .15s; }
+    .xbtn:active { transform:scale(.92); background:rgba(74,53,35,.15); }
+    .tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; background:rgba(74,53,35,.08); padding:4px; border-radius:14px; margin-bottom:12px; }
+    .tab { border:none; background:transparent; color:var(--muted); font-size:12.5px; font-weight:800; padding:9px 6px; border-radius:10px; cursor:pointer; transition:all .16s ease; }
+    .tab.active { background:#fff; color:var(--ink); box-shadow:0 3px 10px rgba(32,20,10,.1); }
+    .scontent { overflow-y:auto; padding:2px 2px 4px; }
+
+    /* Box Regalo Misterioso in evidenza */
+    .gift-banner {
+      position:relative; overflow:hidden;
+      background:linear-gradient(135deg,#fff4d6 0%,#ffe0b2 55%,#ffd0a1 100%);
+      border:2px solid rgba(212,130,30,.48); border-radius:18px;
+      padding:12px 13px; margin-bottom:12px;
+      display:flex; align-items:center; justify-content:space-between; gap:10px;
+      box-shadow:0 6px 18px rgba(201,100,59,.18);
+    }
+    .gift-left { display:flex; align-items:center; gap:10px; min-width:0; }
+    .gift-ico {
+      width:44px; height:44px; border-radius:13px; flex-shrink:0;
+      background:linear-gradient(135deg,#e76f51,#f4a261); color:#fff;
+      display:flex; align-items:center; justify-content:center; font-size:24px;
+      box-shadow:0 4px 12px rgba(201,100,59,.35); animation:giftBob 2.4s ease-in-out infinite;
+    }
+    @keyframes giftBob { 0%,100%{transform:translateY(0) rotate(-3deg)} 50%{transform:translateY(-3px) rotate(3deg)} }
+    .gift-info { min-width:0; }
+    .gift-title { font-size:13.5px; font-weight:900; color:#4b2307; display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+    .gift-cnt { background:rgba(75,35,7,.12); color:#5e2d0b; font-size:10px; font-weight:800; padding:2px 7px; border-radius:999px; }
+    .gift-sub { font-size:11px; color:#6b3e1b; line-height:1.35; margin-top:2px; }
+    .gift-btn {
+      border:none; border-radius:12px; padding:9px 12px; flex-shrink:0;
+      background:linear-gradient(135deg,#c9542b,#e07a32); color:#fff;
+      font-size:12px; font-weight:900; cursor:pointer; white-space:nowrap;
+      box-shadow:0 4px 12px rgba(201,84,43,.32); transition:transform .12s, filter .15s;
+    }
+    .gift-btn:hover:not(:disabled) { filter:brightness(1.06); }
+    .gift-btn:active:not(:disabled) { transform:scale(.95); }
+    .gift-btn:disabled { background:#dfd5c9; color:#8f7f6f; box-shadow:none; cursor:not-allowed; }
+
+    /* Cards negozio con rarità e badge fisici */
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .card {
+      position:relative; background:#fff; border:1.5px solid var(--bdr); border-radius:16px;
+      padding:10px; display:flex; flex-direction:column; justify-content:space-between; gap:7px;
+      box-shadow:0 3px 10px rgba(36,24,12,.06);
+      transition:transform .16s cubic-bezier(.22,1,.36,1), box-shadow .16s, border-color .16s;
+    }
+    .card:hover { transform:translateY(-1px); box-shadow:0 6px 16px rgba(36,24,12,.1); }
+    .card.pop-in { animation:cardPop .34s cubic-bezier(.22,1,.36,1); }
+    @keyframes cardPop { 0%{transform:scale(.93)} 55%{transform:scale(1.04)} 100%{transform:scale(1)} }
+    .card.r-comune { border-top:3.5px solid #94a3b8; }
+    .card.r-raro { border-top:3.5px solid #2b8cb0; }
+    .card.r-epico { border-top:3.5px solid #d96b27; }
+    .card.r-leggendario { border-top:3.5px solid #d4931d; background:linear-gradient(180deg,#fffdf6 0%,#fff 45%); }
+    .card.eq { border-color:var(--sage); border-top-color:var(--sage); background:linear-gradient(180deg,#eefaf3 0%,#ffffff 65%); box-shadow:0 4px 14px rgba(56,117,85,.16); }
+    .card.locked { opacity:.94; }
     .ctop { display:flex; align-items:center; gap:8px; }
-    .em { width:34px; height:34px; border-radius:10px; background:#f5eee4; display:inline-flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
-    .cname { font-size:13px; font-weight:800; line-height:1.15; }
-    .cdesc { font-size:11px; color:var(--muted); line-height:1.3; }
+    .em { width:38px; height:38px; border-radius:12px; background:#f5eee4; display:inline-flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; box-shadow:inset 0 -2px 0 rgba(0,0,0,.06); }
+    .card.r-raro .em { background:#e6f4fa; }
+    .card.r-epico .em { background:#fdeee2; }
+    .card.r-leggendario .em { background:#fff3cf; }
+    .card.eq .em { background:#d7f2e3; }
+    .cmeta { min-width:0; display:flex; flex-direction:column; gap:2px; }
+    .cname { font-size:12.8px; font-weight:850; line-height:1.15; color:var(--ink); }
+    .rtag { display:inline-block; width:fit-content; font-size:9px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:1.5px 6px; border-radius:999px; }
+    .rtag.comune { background:#edf1f5; color:#475569; }
+    .rtag.raro { background:#dff2fa; color:#186480; }
+    .rtag.epico { background:#fde7d6; color:#a84612; }
+    .rtag.leggendario { background:#fef0c3; color:#8a5a00; }
+    .cdesc { font-size:11px; color:var(--muted); line-height:1.32; }
+    .tags { display:flex; flex-wrap:wrap; gap:4px; }
+    .stag { font-size:9.5px; font-weight:800; padding:2px 6px; border-radius:6px; background:#f4ede2; color:#4f3e2e; }
+    .stag.b { background:#ffe8d6; color:#9a3b14; }
+    .stag.w { background:#dff3f9; color:#185f78; }
+    .stag.g { background:#e3f5ea; color:#216443; }
+    .stag.p { background:#f3e8ff; color:#6b21a8; }
     .rprog { height:6px; border-radius:999px; background:rgba(60,40,20,.12); overflow:hidden; margin:2px 0; }
     .rprog > div { height:100%; background:linear-gradient(90deg,#f4a261,#e76f51); border-radius:999px; }
     .rmiss { font-size:11px; font-weight:700; color:var(--muted); }
-    .abtn { width:100%; border:none; border-radius:10px; padding:8px; font-size:12px; font-weight:800; cursor:pointer; }
-    .abtn.buy { background:var(--acc); color:#fff; }
-    .abtn.buy:disabled { background:#e5ddd3; color:#938474; cursor:not-allowed; }
+    .abtn { width:100%; border:none; border-radius:10px; padding:8px; font-size:12px; font-weight:850; cursor:pointer; transition:transform .1s, filter .15s; }
+    .abtn:active:not(:disabled) { transform:scale(.96); }
+    .abtn.buy { background:linear-gradient(135deg,var(--acc),#d97845); color:#fff; box-shadow:0 3px 8px rgba(201,100,59,.24); }
+    .abtn.buy:disabled { background:#e5ddd3; color:#938474; box-shadow:none; cursor:not-allowed; }
     .abtn.eq { background:#2e241c; color:#fff; }
     .abtn.done { background:var(--sage); color:#fff; cursor:default; }
     .abtn.lock { background:rgba(60,40,20,.1); color:var(--muted); cursor:default; }
-    .urow { background:#fff; border:1.5px solid var(--bdr); border-radius:14px; padding:10px; display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:8px; }
-    .urow.act { border-color:var(--gold); background:#fffcf4; }
-    .pips { display:flex; gap:4px; margin-top:4px; }
-    .pip { width:13px; height:5px; border-radius:99px; background:#e5ddd2; }
-    .pip.on { background:var(--gold); }
-    .seclbl { font-size:11px; font-weight:800; text-transform:uppercase; color:var(--muted); margin:10px 0 6px; }
+    .seclbl { font-size:11px; font-weight:850; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin:12px 0 7px; display:flex; align-items:center; justify-content:space-between; }
+    .seclbl:first-child { margin-top:2px; }
     .mrow { background:#fff; border:1.5px solid var(--bdr); border-radius:13px; padding:9px 11px; margin-bottom:8px; text-align:left; }
     .mrow.done { border-color:var(--sage); background:#f4fbf7; }
     .mbar { height:6px; border-radius:99px; background:#eae2d7; overflow:hidden; margin-top:5px; }
@@ -113,6 +174,17 @@
     .mrow.done .mfill { background:var(--sage); }
     .chest { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff7e6; border:1.5px solid rgba(212,147,29,.35); border-radius:14px; padding:10px 12px; text-align:left; }
     .linkbtn { border:none; background:none; color:var(--muted); font-size:12.5px; font-weight:700; padding:8px; cursor:pointer; margin-top:4px; }
+
+    /* Modale Apertura Box Regalo */
+    .gift-stage { position:relative; padding:14px 6px 8px; min-height:175px; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+    .gift-crate { font-size:74px; line-height:1; filter:drop-shadow(0 10px 18px rgba(201,100,59,.35)); }
+    .gift-crate.shaking { animation:giftShake .24s ease-in-out infinite; }
+    @keyframes giftShake { 0%{transform:rotate(0) scale(1)} 25%{transform:rotate(-11deg) scale(1.08)} 75%{transform:rotate(11deg) scale(1.08)} 100%{transform:rotate(0) scale(1)} }
+    .gift-reveal { animation:giftPop .44s cubic-bezier(.22,1.25,.36,1); display:flex; flex-direction:column; align-items:center; gap:7px; }
+    @keyframes giftPop { 0%{opacity:0;transform:scale(.45) rotate(-8deg)} 65%{opacity:1;transform:scale(1.08) rotate(2deg)} 100%{opacity:1;transform:scale(1) rotate(0)} }
+    .gift-reward-ico { width:78px; height:78px; border-radius:22px; background:linear-gradient(135deg,#fff3d1,#ffd699); border:2.5px solid rgba(212,147,29,.55); display:flex; align-items:center; justify-content:center; font-size:44px; box-shadow:0 10px 26px rgba(212,147,29,.3); }
+    .gift-sparkles { font-size:18px; letter-spacing:8px; margin-bottom:2px; animation:sparkle .9s ease-in-out infinite alternate; }
+    @keyframes sparkle { from{opacity:.65;transform:scale(.95)} to{opacity:1;transform:scale(1.08)} }
 
     /* ==================== GOOGLE ADMOB BANNER & TEST REWARDED OVERLAY ==================== */
     #admob-banner-slot {
@@ -336,7 +408,6 @@
   </header>
 
   <div class="sub-hud">
-    <div id="boost-bar" class="chip hidden"></div>
     <div id="curve-bar" class="chip curve hidden"></div>
   </div>
   <div id="toast" class="toast hidden"></div>
@@ -357,13 +428,24 @@
 
   <div id="m-shop" class="backdrop hidden">
     <div class="sheet">
-      <div class="mhead"><div class="row"><h2>Negozio</h2><span class="bal">🪙 <strong id="s-coins">0</strong></span></div><button id="x-shop" class="xbtn">✕</button></div>
+      <div class="mhead"><div class="row"><h2>🛒 Negozio</h2><span class="bal">🪙 <strong id="s-coins">0</strong></span></div><button id="x-shop" class="xbtn" aria-label="Chiudi negozio">✕</button></div>
       <div class="tabs">
-        <button class="tab active" data-t="items">Oggetti</button>
-        <button class="tab" data-t="upgrades">Potenziamenti</button>
-        <button class="tab" data-t="style">Cestini &amp; Stanze</button>
+        <button class="tab active" data-t="items">🏀 Palline &amp; Oggetti</button>
+        <button class="tab" data-t="style">🗑️ Cestini &amp; Stanze</button>
       </div>
       <div id="s-body" class="scontent"></div>
+    </div>
+  </div>
+
+  <!-- Modale Apertura Box Regalo Misterioso -->
+  <div id="m-gift" class="backdrop hidden" style="z-index:60">
+    <div class="sheet sm">
+      <div class="lbl" style="color:var(--acc);margin-bottom:4px">🎁 BOX REGALO MISTERIOSO</div>
+      <h2 id="gift-head" style="margin:0 0 6px">Apertura in corso...</h2>
+      <div id="gift-stage" class="gift-stage">
+        <div class="gift-crate shaking">🎁</div>
+      </div>
+      <button id="b-gift-ok" class="abtn buy hidden" style="padding:11px;font-size:13.5px;margin-top:8px">Fantastico!</button>
     </div>
   </div>
 
@@ -393,7 +475,7 @@
     <div class="info-hero">
       <div>
         <h1>🛋️ Divano Basket — Guida al Gioco</h1>
-        <p>Tutto quello che devi sapere per padroneggiare il lancio 3D dal divano, sfruttare il vento, inanellare serie da record e sbloccare tutte le stanze.</p>
+        <p>Tutto quello che devi sapere per padroneggiare il lancio 3D dal divano, sfruttare il vento, inanellare serie da record e sbloccare tutte le palline, i cestini e le stanze.</p>
       </div>
       <a href="#app" class="back-play">↑ Torna al Gioco</a>
     </div>
@@ -404,7 +486,7 @@
         <strong>Divano Basket</strong> è un gioco arcade 3D gratuito giocabile direttamente dal browser su smartphone, tablet e PC senza scaricare nulla. L'obiettivo riprende una delle sfide domestiche più iconiche di sempre: fare canestro nel cestino direttamente dal divano, calcolando parabola, distanza, vento del ventilatore ed eventuali rimbalzi su muri e mobili.
       </p>
       <p>
-        Man mano che accumuli canestri puoi esplorare <strong>tre ambienti 3D caratterizzati</strong> — il <em>Salotto</em> iniziale, l'<em>Ufficio</em> e il <em>Bagno</em> — e sperimentare quattro oggetti con fisica distinta: la classica <strong>Palla di carta</strong>, il <strong>Calzino arrotolato</strong> (pesante e stabile nel vento), la <strong>Lattina accartocciata</strong> (perfetta per rimbalzi metallici) e l'<strong>Aeroplanino di carta</strong> (capace di planare con lanci morbidi).
+        Man mano che accumuli canestri puoi esplorare <strong>tre ambienti 3D caratterizzati</strong> — il <em>Salotto</em> iniziale, l'<em>Ufficio</em> e il <em>Bagno</em> — scegliere tra <strong>5 cestini 3D unici</strong> e lanciare <strong>7 palline e oggetti con fisica dedicata</strong>: <strong>Palla di carta</strong>, <strong>Calzino arrotolato</strong>, <strong>Bottiglietta di Plastica Vuota</strong>, <strong>Lattina accartocciata</strong>, <strong>Mini Palla da Tennis</strong>, <strong>Mini Palla da Basket</strong> e <strong>Aeroplanino di carta</strong>.
       </p>
     </article>
 
@@ -475,9 +557,9 @@
       <p><strong>Consigli rapidi per battere il tuo record:</strong></p>
       <ul class="tip-list">
         <li><strong>Punta a Solo Rete (20 pt base) e Sponda (30 pt base):</strong> valgono fino al triplo di un canestro normale (10 pt) e moltiplicati per x4 o x5 fanno esplodere il record.</li>
-        <li><strong>Scegli l'oggetto giusto:</strong> quando il vento supera 1.8, il <em>Calzino arrotolato</em> subisce il 75% di deviazione in meno rispetto alla carta.</li>
-        <li><strong>Sfrutta i potenziamenti nel Negozio:</strong> <em>Cestino XL</em>, <em>Calamita Rimbalzo</em> e <em>Cercatore Monete</em> restano attivi fino al canestro successivo e sono utilissimi durante le serie alte.</li>
-        <li><strong>Completa le 3 Missioni Giornaliere:</strong> apri il Baule Giornaliero da <strong>+100 monete</strong> per sbloccare più velocemente oggetti e skin come il <em>Mini-Canestro</em> con tabellone.</li>
+        <li><strong>Scegli la pallina giusta per la situazione:</strong> il <em>Calzino</em> resta stabile nel vento forte, la <em>Mini Palla da Basket</em> è perfetta per le sponde controllate, mentre la <em>Mini Palla da Tennis</em> e la <em>Bottiglietta</em> offrono sfide ad alto rimbalzo!</li>
+        <li><strong>Apri il Box Regalo da 250 monete:</strong> nel Negozio puoi tentare la fortuna con la Cassa Misteriosa per sbloccare una pallina non ancora posseduta a prezzo vantaggioso, oppure acquistare direttamente quella che preferisci.</li>
+        <li><strong>Completa le 3 Missioni Giornaliere:</strong> apri il Baule Giornaliero da <strong>+100 monete</strong> per sbloccare più velocemente nuove palline e il <em>Mini-Canestro</em> con tabellone.</li>
       </ul>
     </article>
 
@@ -498,7 +580,7 @@
         </details>
         <details class="faq-item">
           <summary>Quali modalità, oggetti e ambienti posso sbloccare gratuitamente?</summary>
-          <p>Puoi sbloccare tutti gli oggetti (Calzino, Lattina, Aeroplanino), le skin dei cestini (Rete Ufficio, Mini-Canestro, Bidone Vintage) e le nuove stanze (Ufficio e Bagno) giocando gratuitamente: le monete si ottengono ad ogni canestro, con i bonus combo e completando le missioni giornaliere.</p>
+          <p>Puoi sbloccare tutte le 7 palline/oggetti (direttamente o tramite il Box Regalo da 250 monete), i 5 cestini 3D (Salotto Moderno, Rete Ufficio, Cestino Bagno, Mini-Canestro, Bidone Vintage) e le 3 stanze giocando gratuitamente con le monete ottenute ad ogni canestro e dalle missioni giornaliere.</p>
         </details>
       </div>
     </article>
@@ -673,23 +755,23 @@ function getActiveAdIds() {
 /* ==================== DATA & STORAGE ==================== */
 const KEY = 'paper_toss_salotto_standalone_v2';
 const ROOM_UNLOCKS = { salotto:0, ufficio:30, bagno:75 };
+const GIFT_BOX_PRICE = 250;
+const GIFT_BOX_BONUS = 120;
 const ITEMS = [
-  { id:'paper', name:'Palla di carta', emoji:'📄', price:0, trait:'Bilanciata, sensibile al vento', r:.082, g:9.8, wind:1.0, rest:.38, drag:.14, pwr:1.0, glide:false },
-  { id:'sock', name:'Calzino arrotolato', emoji:'🧦', price:150, trait:'Pesante, poco vento, quasi zero rimbalzo', r:.088, g:11.4, wind:.25, rest:.08, drag:.08, pwr:.97, glide:false },
-  { id:'can', name:'Lattina accartocciata', emoji:'🥫', price:350, trait:'Rimbalza molto sui bordi, suono metallico', r:.084, g:10.3, wind:.55, rest:.74, drag:.10, pwr:1.02, glide:false },
-  { id:'plane', name:'Aeroplanino di carta', emoji:'✈️', price:600, trait:'Plana leggero, molto vento, tiri delicati', r:.078, g:4.9, wind:1.85, rest:.20, drag:.26, pwr:.78, glide:true },
-];
-const UPGRADES = [
-  { id:'xl', name:'Cestino XL', emoji:'📐', costs:[35,55,80,110,145], desc:'+3% diametro/lv (dura fino al canestro)' },
-  { id:'magnet', name:'Calamita Rimbalzo', emoji:'🧲', costs:[45,70,95,130,165], desc:'Attira dentro dal bordo (fino al canestro)' },
-  { id:'coins', name:'Cercatore Monete', emoji:'💰', costs:[40,65,95,130,170], desc:'+20% monete base/lv (fino al canestro)' },
+  { id:'paper', name:'Palla di carta', emoji:'📄', price:0, rarity:'comune', tags:[['Peso: Medio',''],['Vento: Medio','w'],['Rimbalzo: Base','']], trait:'Bilanciata e sensibile al vento: il grande classico dal divano.', r:.082, g:9.8, wind:1.0, rest:.38, drag:.14, pwr:1.0, glide:false },
+  { id:'sock', name:'Calzino arrotolato', emoji:'🧦', price:150, rarity:'comune', tags:[['Peso: Alto','g'],['Vento: Basso','g'],['Rimbalzo: Minimo','']], trait:'Pesante e stabile nel vento forte, quasi zero rimbalzo.', r:.088, g:11.4, wind:.25, rest:.08, drag:.08, pwr:.97, glide:false },
+  { id:'bottle', name:'Bottiglietta Vuota', emoji:'🧴', price:260, rarity:'raro', tags:[['Vento: Alto','w'],['Rimbalzo: Irregolare','p'],['Peso: Leggero','']], trait:'Plastica traslucida leggera: sente molto le correnti e rimbalza in modo imprevedibile.', r:.080, g:8.2, wind:1.55, rest:.52, drag:.20, pwr:.94, glide:false, wobble:.85 },
+  { id:'can', name:'Lattina accartocciata', emoji:'🥫', price:350, rarity:'raro', tags:[['Rimbalzo: Alto','b'],['Peso: Medio',''],['Suono: Metallo','p']], trait:'Rimbalza con forza sui bordi e sulle pareti con suono metallico.', r:.084, g:10.3, wind:.55, rest:.74, drag:.10, pwr:1.02, glide:false },
+  { id:'tennis', name:'Mini Palla da Tennis', emoji:'🎾', price:420, rarity:'epico', tags:[['Rimbalzo: Elastico','b'],['Vento: Vivace','w'],['Peso: Leggero','']], trait:'Leggera e super elastica: rimbalzo altissimo e reattivo al vento.', r:.079, g:9.0, wind:1.25, rest:.82, drag:.15, pwr:1.04, glide:false },
+  { id:'basket', name:'Mini Palla da Basket', emoji:'🏀', price:520, rarity:'epico', tags:[['Sponda: Pro','b'],['Rimbalzo: Controllato','g'],['Vento: Basso','g']], trait:'Rimbalzo vivace e preciso sui bordi e pareti: regina dei tiri di sponda!', r:.092, g:10.1, wind:.42, rest:.72, drag:.09, pwr:1.03, glide:false, bankBoost:1.12 },
+  { id:'plane', name:'Aeroplanino di carta', emoji:'✈️', price:600, rarity:'leggendario', tags:[['Planata: Attiva','p'],['Vento: Estremo','w'],['Tiro: Delicato','']], trait:'Plana leggero nell\'aria: richiede lanci morbidi ma regala traiettorie spettacolari.', r:.078, g:4.9, wind:1.85, rest:.20, drag:.26, pwr:.78, glide:true },
 ];
 const SKINS = [
-  { id:'salotto', name:'Salotto Moderno', emoji:'🗑️', price:0, desc:'Antracite opaco con bordo ottone' },
-  { id:'ufficio', name:'Rete Ufficio', emoji:'🕸️', price:180, desc:'Secchiello in rete metallica cromata' },
-  { id:'bagno', name:'Cestino Bagno', emoji:'🪣', price:0, hidden:true, desc:'Bianco lucido con bordo cromato' },
-  { id:'basket', name:'Mini-Canestro', emoji:'🏀', price:320, desc:'Con tabellone: ottimo per tiri di sponda!' },
-  { id:'vintage', name:'Bidone Vintage', emoji:'🛢️', price:450, desc:'Metallo zincato ondulato retrò' },
+  { id:'salotto', name:'Salotto Moderno', emoji:'🗑️', price:0, rarity:'comune', desc:'Conico antracite con doghe verticali e bordo in ottone spazzolato' },
+  { id:'ufficio', name:'Rete Ufficio', emoji:'🕸️', price:180, rarity:'raro', desc:'Cilindrico a rete metallica traforata, anello rinforzato e base piena' },
+  { id:'bagno', name:'Cestino Bagno', emoji:'🪣', price:220, rarity:'raro', desc:'Compatto bianco lucido con pedale, maniglia cromata e fascia decorativa' },
+  { id:'basket', name:'Mini-Canestro', emoji:'🏀', price:320, rarity:'epico', desc:'Supporto da muro con tabellone trasparente, ferro rosso e retina intrecciata' },
+  { id:'vintage', name:'Bidone Vintage', emoji:'🛢️', price:450, rarity:'leggendario', desc:'Metallo zincato ondulato con manici laterali e coperchio appoggiato di lato' },
 ];
 const ROOMS = [
   { id:'salotto', name:'Salotto', emoji:'🛋️', req:0, binSkin:'salotto', desc:'Parquet caldo, divano petrolio e muro per le sponde' },
@@ -706,26 +788,31 @@ function makeMissions(d) {
   ]};
 }
 function loadSave() {
-  const def = { bestStreak:0, bestScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', up:{xl:0,magnet:0,coins:0}, missions:makeMissions(todayKey()), audio:true, qual:'high' };
+  const def = { bestStreak:0, bestScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey()), audio:true, qual:'high' };
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem('paper_toss_salotto_standalone_v1');
     if (!raw) return def;
     const p = JSON.parse(raw);
     const totalBasketsMade = Math.max(0, Math.floor(Number(p.totalBasketsMade ?? p.total ?? 0) || 0));
+    const validItemIds = new Set(ITEMS.map(x => x.id));
+    const items = Array.from(new Set(['paper', ...(Array.isArray(p.items)?p.items.filter(id=>validItemIds.has(id)):[])]));
     const skins = Array.from(new Set(['salotto', ...(Array.isArray(p.skins)?p.skins:[])]));
     const rooms = ['salotto'];
     if (totalBasketsMade >= ROOM_UNLOCKS.ufficio) { rooms.push('ufficio'); if (!skins.includes('ufficio')) skins.push('ufficio'); }
     if (totalBasketsMade >= ROOM_UNLOCKS.bagno) { rooms.push('bagno'); if (!skins.includes('bagno')) skins.push('bagno'); }
     const m = (p.missions && p.missions.date === todayKey()) ? p.missions : makeMissions(todayKey());
-    return {
+    const out = {
       ...def, ...p, totalBasketsMade,
       bestStreak: Math.max(0, Math.floor(Number(p.bestStreak ?? p.best ?? 0) || 0)),
       bestScore: Math.max(0, Math.floor(Number(p.bestScore ?? 0) || 0)),
       lifetimePoints: Math.max(0, Math.floor(Number(p.lifetimePoints ?? 0) || 0)),
+      items, eqItem: items.includes(p.eqItem)?p.eqItem:'paper',
       skins, eqSkin: skins.includes(p.eqSkin)?p.eqSkin:'salotto',
       rooms, eqRoom: rooms.includes(p.eqRoom)?p.eqRoom:'salotto',
-      up:{...def.up,...(p.up||{})}, missions:m,
+      missions:m,
     };
+    delete out.up;
+    return out;
   } catch { return def; }
 }
 const save = loadSave();
@@ -795,13 +882,34 @@ const sfx = {
   },
   throwSnd(id,spin=0) { this.burst(id==='plane'?.24:.13, 1450+spin*500, 420, .14, 1.3); },
   canMetal(k) { [1120,1780,2560].forEach((f,i)=>this.tone(f,f*.95,.16-i*.03,.08*k,'triangle')); },
-  rim(id,sp) { const k=Math.min(1,Math.max(.2,sp/6)); if (id==='can') return this.canMetal(k); if (id==='sock') return this.tone(135,62,.09,.18*k,'sine'); this.tone(420,175,.07,.16*k,'triangle'); this.burst(.06,1900,800,.08*k); },
-  surf(id,sp,mat) { const k=Math.min(1,Math.max(.18,sp/7.5)); if (mat==='soft') return this.tone(105,46,.085,.15*k,'sine'); if (id==='can') return this.canMetal(k); this.tone(mat==='wall'?340:260,115,.065,.11*k,'triangle'); },
+  plasticPop(k) { this.tone(680,310,.07,.13*k,'triangle'); this.burst(.045,2400,1100,.09*k,2.0); },
+  basketThump(k) { this.tone(215,92,.11,.22*k,'sine'); this.tone(430,220,.05,.09*k,'triangle'); },
+  tennisPop(k) { this.tone(360,210,.075,.16*k,'sine'); this.burst(.04,1600,900,.06*k,1.6); },
+  rim(id,sp) {
+    const k=Math.min(1,Math.max(.2,sp/6));
+    if (id==='can') return this.canMetal(k);
+    if (id==='bottle') return this.plasticPop(k);
+    if (id==='basket') return this.basketThump(k);
+    if (id==='tennis') return this.tennisPop(k);
+    if (id==='sock') return this.tone(135,62,.09,.18*k,'sine');
+    this.tone(420,175,.07,.16*k,'triangle'); this.burst(.06,1900,800,.08*k);
+  },
+  surf(id,sp,mat) {
+    const k=Math.min(1,Math.max(.18,sp/7.5));
+    if (mat==='soft') return this.tone(105,46,.085,.15*k,'sine');
+    if (id==='can') return this.canMetal(k);
+    if (id==='bottle') return this.plasticPop(k);
+    if (id==='basket') return this.basketThump(k);
+    if (id==='tennis') return this.tennisPop(k);
+    this.tone(mat==='wall'?340:260,115,.065,.11*k,'triangle');
+  },
   score(swish,bank) {
     if (bank) { this.tone(587,587,.12,.14,'triangle',0); this.tone(784,784,.14,.14,'triangle',.06); this.tone(1175,1175,.28,.16,'triangle',.13); }
     else if (swish) { this.burst(.16,3200,900,.14); [523,659,784,1047].forEach((f,i)=>this.tone(f,f,.2,.11,'triangle',i*.055)); }
     else { this.tone(494,494,.12,.11,'triangle',0); this.tone(659,659,.2,.12,'triangle',.07); }
   },
+  giftShake() { [0,.18,.36,.54,.72,.88].forEach((dl,i)=>this.tone(240+i*42,190+i*30,.08,.09,'triangle',dl)); },
+  giftReveal() { this.burst(.18,3600,1200,.14); [523,659,784,1047,1318].forEach((f,i)=>this.tone(f,f,.26,.13,'triangle',i*.06)); },
   skip() { this.tone(520,230,.08,.07,'triangle',0); this.tone(340,190,.065,.05,'sine',.04); },
   roomUnlock() { [523,659,784,1047].forEach((f,i)=>this.tone(f,f,.16,.1,'triangle',i*.08)); },
   meow() { this.tone(540,780,.18,.13,'sawtooth',0); this.tone(780,450,.22,.1,'sawtooth',.18); },
@@ -940,10 +1048,120 @@ function whiteboardTex() {
 }
 function meshBinTex() {
   const c=mkCanvas(256,256), ctx=c.getContext('2d');
-  ctx.fillStyle='#c4cdd6'; ctx.fillRect(0,0,256,256);
-  ctx.strokeStyle='#4e5864'; ctx.lineWidth=3;
-  for (let i=-256;i<512;i+=14) { ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+256,256); ctx.stroke(); ctx.beginPath(); ctx.moveTo(i+256,0); ctx.lineTo(i,256); ctx.stroke(); }
-  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3,1.5); t.colorSpace=THREE.SRGBColorSpace; return t;
+  ctx.clearRect(0,0,256,256);
+  ctx.strokeStyle='#b8c4d0'; ctx.lineWidth=4.5;
+  for (let i=-256;i<512;i+=18) {
+    ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+256,256); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i+256,0); ctx.lineTo(i,256); ctx.stroke();
+  }
+  ctx.strokeStyle='#4e5a66'; ctx.lineWidth=1.4;
+  for (let i=-256;i<512;i+=18) {
+    ctx.beginPath(); ctx.moveTo(i+1,0); ctx.lineTo(i+257,256); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i+257,0); ctx.lineTo(i+1,256); ctx.stroke();
+  }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(3.5,1.8); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function basketNetTex() {
+  const c=mkCanvas(256,256), ctx=c.getContext('2d');
+  ctx.clearRect(0,0,256,256);
+  ctx.strokeStyle='#f8fafc'; ctx.lineWidth=6;
+  for (let i=-256;i<512;i+=32) {
+    ctx.beginPath(); ctx.moveTo(i,0); ctx.lineTo(i+256,256); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(i+256,0); ctx.lineTo(i,256); ctx.stroke();
+  }
+  // Nodi della retina
+  ctx.fillStyle='#ffffff';
+  for (let y=0;y<=256;y+=16) for (let x=0;x<=256;x+=16) {
+    if (((x+y)/16)%2===0) { ctx.beginPath(); ctx.arc(x,y,4.2,0,Math.PI*2); ctx.fill(); }
+  }
+  const t=new THREE.CanvasTexture(c); t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2.5,1.4); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function backboardTex() {
+  const c=mkCanvas(512,360), ctx=c.getContext('2d');
+  ctx.fillStyle='rgba(246,250,255,0.68)'; ctx.fillRect(0,0,512,360);
+  // Riflesso diagonale plexiglass
+  ctx.fillStyle='rgba(255,255,255,0.34)';
+  ctx.beginPath(); ctx.moveTo(40,0); ctx.lineTo(155,0); ctx.lineTo(50,360); ctx.lineTo(-40,360); ctx.closePath(); ctx.fill();
+  // Cornice esterna rossa
+  ctx.strokeStyle='#d93829'; ctx.lineWidth=16; ctx.strokeRect(14,14,484,332);
+  // Riquadro tiro centrale
+  ctx.lineWidth=12; ctx.strokeRect(172,158,168,128);
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; return t;
+}
+function galvanizedTex() {
+  const c=mkCanvas(256,256), b=mkCanvas(256,256), ctx=c.getContext('2d'), btx=b.getContext('2d');
+  ctx.fillStyle='#96a0a9'; ctx.fillRect(0,0,256,256); btx.fillStyle='#808080'; btx.fillRect(0,0,256,256);
+  // Effetto metallo zincato vissuto + leggere macchie di usura
+  for (let i=0;i<420;i++) {
+    const x=hash2(i,3.1)*256, y=hash2(i,8.7)*256, sz=5+hash2(i,1.9)*18;
+    const v=Math.round(132+hash2(i,5.2)*46);
+    ctx.fillStyle=`rgba(${v},${v+5},${v+10},.38)`; ctx.fillRect(x,y,sz,sz*.7);
+    btx.fillStyle=`rgb(${v},${v},${v})`; btx.fillRect(x,y,sz,sz*.7);
+  }
+  for (let y=0;y<256;y+=24) {
+    ctx.fillStyle='rgba(40,46,52,.22)'; ctx.fillRect(0,y,256,4);
+    ctx.fillStyle='rgba(255,255,255,.18)'; ctx.fillRect(0,y+4,256,3);
+    btx.fillStyle='#3c3c3c'; btx.fillRect(0,y,256,4);
+    btx.fillStyle='#d4d4d4'; btx.fillRect(0,y+4,256,4);
+  }
+  // Leggeri segni retrò
+  ctx.fillStyle='rgba(110,72,42,.18)'; ctx.fillRect(0,224,256,32);
+  const map=new THREE.CanvasTexture(c), bump=new THREE.CanvasTexture(b);
+  [map,bump].forEach(t=>{ t.wrapS=t.wrapT=THREE.RepeatWrapping; t.repeat.set(2,1); });
+  map.colorSpace=THREE.SRGBColorSpace; return { map, bump };
+}
+let _bballCache=null, _tennisCache=null;
+function basketballTex() {
+  if (_bballCache) return _bballCache;
+  const c=mkCanvas(512,256), b=mkCanvas(512,256), ctx=c.getContext('2d'), btx=b.getContext('2d');
+  ctx.fillStyle='#df6119'; ctx.fillRect(0,0,512,256); btx.fillStyle='#969696'; btx.fillRect(0,0,512,256);
+  // Grana ruvida gomma basket
+  for (let i=0;i<2200;i++) {
+    const x=hash2(i,2.1)*512, y=hash2(i,6.3)*256;
+    ctx.fillStyle=i%2?'rgba(90,32,6,.14)':'rgba(255,175,110,.13)'; ctx.fillRect(x,y,2,2);
+    btx.fillStyle=i%2?'#6b6b6b':'#c8c8c8'; btx.fillRect(x,y,2,2);
+  }
+  const drawSeams = (g, col, w) => {
+    g.strokeStyle=col; g.lineWidth=w; g.lineCap='round';
+    // Equatore e meridiani
+    g.beginPath(); g.moveTo(0,128); g.lineTo(512,128); g.stroke();
+    [128,384].forEach(mx=>{ g.beginPath(); g.moveTo(mx,0); g.lineTo(mx,256); g.stroke(); });
+    // Scanalature curve tipiche della palla da basket
+    g.beginPath(); g.moveTo(0,128); g.bezierCurveTo(64,18,192,18,256,128); g.stroke();
+    g.beginPath(); g.moveTo(0,128); g.bezierCurveTo(64,238,192,238,256,128); g.stroke();
+    g.beginPath(); g.moveTo(256,128); g.bezierCurveTo(320,18,448,18,512,128); g.stroke();
+    g.beginPath(); g.moveTo(256,128); g.bezierCurveTo(320,238,448,238,512,128); g.stroke();
+  };
+  drawSeams(ctx, '#241a15', 7);
+  drawSeams(btx, '#202020', 8);
+  const map=new THREE.CanvasTexture(c), bump=new THREE.CanvasTexture(b);
+  map.colorSpace=THREE.SRGBColorSpace;
+  _bballCache = { map, bump };
+  return _bballCache;
+}
+function tennisBallTex() {
+  if (_tennisCache) return _tennisCache;
+  const c=mkCanvas(512,256), ctx=c.getContext('2d');
+  ctx.fillStyle='#c9ef2b'; ctx.fillRect(0,0,512,256);
+  // Feltro soffice giallo-verde fluo
+  for (let i=0;i<2600;i++) {
+    const x=hash2(i,4.7)*512, y=hash2(i,9.1)*256;
+    ctx.fillStyle=i%2?'rgba(140,175,18,.22)':'rgba(242,255,140,.26)'; ctx.fillRect(x,y,2,2);
+  }
+  // Linea curva bianca classica della palla da tennis
+  ctx.strokeStyle='#f9fbf2'; ctx.lineWidth=11; ctx.lineCap='round';
+  ctx.beginPath();
+  for (let x=0;x<=512;x+=4) {
+    const t=(x/512)*Math.PI*2;
+    const y=128 + Math.sin(t*2)*68;
+    if (x===0) ctx.moveTo(x,y); else ctx.lineTo(x,y);
+  }
+  ctx.stroke();
+  ctx.strokeStyle='rgba(120,145,25,.35)'; ctx.lineWidth=2;
+  ctx.stroke();
+  const map=new THREE.CanvasTexture(c); map.colorSpace=THREE.SRGBColorSpace;
+  _tennisCache = map;
+  return map;
 }
 
 /* ==================== SCENE, LIGHTS & 3 CHARACTERIZED ROOMS ==================== */
@@ -1360,32 +1578,174 @@ let binVis = null;
 function setBinSkin(skin) {
   if (binVis) binGroup.remove(binVis);
   const g = new THREE.Group();
+  const darkBase = new THREE.MeshStandardMaterial({color:0x23262b,roughness:.7});
+
   if (skin === 'bagno') {
-    const outer = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt,BIN_D.rb,BIN_D.h,22,1,true), new THREE.MeshStandardMaterial({color:0xf7faf9,roughness:.18,metalness:.12}));
+    // Cestino Bagno: compatto cilindrico bianco lucido con fascia decorativa, pedale, maniglia cromata e coperchio posteriore aperto
+    const rTop = BIN_D.rt * .98, rBot = BIN_D.rb * 1.12;
+    const whiteM = new THREE.MeshStandardMaterial({color:0xfafdfd,roughness:.14,metalness:.1});
+    const innerM = new THREE.MeshStandardMaterial({color:0x364348,roughness:.85,side:THREE.BackSide});
+    const chrM = new THREE.MeshStandardMaterial({color:0xe4ecf2,roughness:.18,metalness:.68});
+    const sageM = new THREE.MeshStandardMaterial({color:0x528b7e,roughness:.32,metalness:.12});
+
+    const outer = new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBot,BIN_D.h,26,1,true), whiteM);
     outer.position.y=BIN_D.h/2; outer.castShadow=outer.receiveShadow=true; g.add(outer);
-    const inner = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt-.008,BIN_D.rb-.008,BIN_D.h-.01,18,1,true), new THREE.MeshStandardMaterial({color:0x3b484d,roughness:.85,side:THREE.BackSide}));
+    const inner = new THREE.Mesh(new THREE.CylinderGeometry(rTop-.008,rBot-.008,BIN_D.h-.01,20,1,true), innerM);
     inner.position.y=BIN_D.h/2; g.add(inner);
-    const chr = new THREE.MeshStandardMaterial({color:0xe2e8f0,roughness:.2,metalness:.42});
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube*1.05,10,26), chr); rim.rotation.x=Math.PI/2; rim.position.y=BIN_D.h; g.add(rim);
-    const sr = BIN_D.rb + (BIN_D.rt - BIN_D.rb)*.22 + .003;
-    const str = new THREE.Mesh(new THREE.TorusGeometry(sr,.006,6,24), new THREE.MeshStandardMaterial({color:0x5c8f83,roughness:.35})); str.rotation.x=Math.PI/2; str.position.y=BIN_D.h*.22; g.add(str);
-    addBox(g,.085,.016,.055,chr,0,.028,BIN_D.rb+.02,false);
-  } else {
-    const isUff = skin==='ufficio';
-    const bodyMat = isUff
-      ? new THREE.MeshStandardMaterial({map:meshBinTex(),color:0xdce4ec,roughness:.34,metalness:.36,side:THREE.DoubleSide})
-      : new THREE.MeshStandardMaterial({color:skin==='vintage'?0x9aa4ae:0x454d58,roughness:.44,metalness:.36,wireframe:skin==='basket',side:THREE.DoubleSide});
-    const body = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt,BIN_D.rb,BIN_D.h,20,skin==='basket'?4:1,true), bodyMat);
-    body.position.y=BIN_D.h/2; body.castShadow=body.receiveShadow=true; g.add(body);
-    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube,10,26), new THREE.MeshStandardMaterial({color:skin==='basket'?0xe8562a:isUff?0xe8eef4:0xe6be6c,roughness:.24,metalness:.45}));
+    // Colletto e bordo superiore cromato lucido
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube*1.08,12,28), chrM);
     rim.rotation.x=Math.PI/2; rim.position.y=BIN_D.h; rim.castShadow=true; g.add(rim);
-    if (skin==='basket') {
-      const bb=addBox(g,.56,.4,.024,new THREE.MeshStandardMaterial({color:0xf7f9fb,roughness:.2,transparent:true,opacity:.92}),0,BIN_D.h+.19,-(BIN_D.rt+.025));
-      addBox(bb,.24,.17,.01,new THREE.MeshBasicMaterial({color:0xd93829,wireframe:true}),0,-.02,.015,false);
+    const collar = new THREE.Mesh(new THREE.CylinderGeometry(rTop+.003,rTop+.001,.04,24,1,true), chrM);
+    collar.position.y=BIN_D.h-.022; g.add(collar);
+    // Doppia fascia decorativa salvia
+    const sr1 = rBot + (rTop - rBot)*.24 + .004;
+    const band1 = new THREE.Mesh(new THREE.TorusGeometry(sr1,.008,8,26), sageM);
+    band1.rotation.x=Math.PI/2; band1.position.y=BIN_D.h*.24; g.add(band1);
+    const sr2 = rBot + (rTop - rBot)*.74 + .004;
+    const band2 = new THREE.Mesh(new THREE.TorusGeometry(sr2,.005,8,26), sageM);
+    band2.rotation.x=Math.PI/2; band2.position.y=BIN_D.h*.74; g.add(band2);
+    // Pedale cromato frontale + cerniera + coperchio posteriore ribaltato indietro
+    addBox(g,.10,.02,.068,chrM,0,.026,rBot+.024,true);
+    addBox(g,.035,.045,.03,chrM,0,BIN_D.h-.01,-(BIN_D.rt+.015),false);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt*.92,BIN_D.rt*.94,.018,22), whiteM);
+    lid.rotation.x = Math.PI*.45; lid.position.set(0,BIN_D.h+.17,-(BIN_D.rt+.06)); lid.castShadow=true; g.add(lid);
+    const lidRim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt*.93,.007,8,22), chrM);
+    lidRim.rotation.x = Math.PI*.95; lidRim.position.set(0,BIN_D.h+.17,-(BIN_D.rt+.06)); g.add(lidRim);
+    // Maniglia cromata ad arco sul fianco
+    const bail = new THREE.Mesh(new THREE.TorusGeometry(rTop*.92,.007,8,20,Math.PI), chrM);
+    bail.rotation.set(.42,0,0); bail.position.set(0,BIN_D.h*.76,0); g.add(bail);
+    const bot = new THREE.Mesh(new THREE.CylinderGeometry(rBot,rBot,.026,22), chrM);
+    bot.position.y=.013; g.add(bot);
+
+  } else if (skin === 'ufficio') {
+    // Rete Ufficio: cilindrico svasato a rete metallica traforata, 4 montanti, anello doppio rinforzato e base piena
+    const steelM = new THREE.MeshStandardMaterial({color:0x606c7a,roughness:.32,metalness:.62});
+    const chromeM = new THREE.MeshStandardMaterial({color:0xe2e8f0,roughness:.2,metalness:.72});
+    const meshM = new THREE.MeshStandardMaterial({map:meshBinTex(),color:0xdde5ee,roughness:.34,metalness:.55,transparent:true,alphaTest:.3,side:THREE.DoubleSide});
+    // Base piena in acciaio spazzolato (22% inferiore)
+    const baseH = BIN_D.h * .22;
+    const rMid = BIN_D.rb + (BIN_D.rt - BIN_D.rb)*.22;
+    const baseCup = new THREE.Mesh(new THREE.CylinderGeometry(rMid,BIN_D.rb,baseH,24), steelM);
+    baseCup.position.y = baseH/2; baseCup.castShadow=baseCup.receiveShadow=true; g.add(baseCup);
+    // Corpo superiore in vera rete metallica trasparente
+    const netH = BIN_D.h - baseH;
+    const netBody = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt,rMid,netH,26,1,true), meshM);
+    netBody.position.y = baseH + netH/2; netBody.castShadow=true; g.add(netBody);
+    // Doppio anello superiore rinforzato
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube*1.05,12,28), chromeM);
+    rim.rotation.x=Math.PI/2; rim.position.y=BIN_D.h; rim.castShadow=true; g.add(rim);
+    const subRim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt-.006,.007,8,26), steelM);
+    subRim.rotation.x=Math.PI/2; subRim.position.y=BIN_D.h-.032; g.add(subRim);
+    // 4 costole/montanti verticali cromati lungo la pendenza
+    const slope = Math.atan2(BIN_D.rt - BIN_D.rb, BIN_D.h);
+    const strutLen = Math.hypot(BIN_D.rt - BIN_D.rb, BIN_D.h);
+    for (let i=0;i<4;i++) {
+      const a = i*Math.PI/2 + Math.PI/4;
+      const piv = new THREE.Group(); piv.rotation.y = a;
+      const st = new THREE.Mesh(new THREE.CylinderGeometry(.006,.006,strutLen,6), chromeM);
+      st.position.set(0, BIN_D.h/2, (BIN_D.rb+BIN_D.rt)/2);
+      st.rotation.x = slope;
+      piv.add(st); g.add(piv);
     }
+
+  } else if (skin === 'basket') {
+    // Mini-Canestro: supporto posteriore con staffa, tabellone trasparente/bianco con riquadro rosso, ferro rosso e retina intrecciata
+    const rimM = new THREE.MeshStandardMaterial({color:0xe84a22,roughness:.24,metalness:.48});
+    const postM = new THREE.MeshStandardMaterial({color:0x2b323c,roughness:.38,metalness:.65});
+    const netM = new THREE.MeshStandardMaterial({map:basketNetTex(),color:0xffffff,roughness:.75,transparent:true,alphaTest:.32,side:THREE.DoubleSide});
+    const bbM = new THREE.MeshStandardMaterial({map:backboardTex(),transparent:true,opacity:.94,roughness:.16,metalness:.12,side:THREE.DoubleSide});
+
+    // Retina aperta a maglia bianca
+    const net = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt*.97,BIN_D.rb*.86,BIN_D.h*.94,22,1,true), netM);
+    net.position.y = BIN_D.h*.52; net.castShadow=true; g.add(net);
+    // Base scura leggera + anello inferiore della retina
+    const bot = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rb*.86,BIN_D.rb*.86,.016,18), new THREE.MeshStandardMaterial({color:0x1e2228,transparent:true,opacity:.72}));
+    bot.position.y=.008; g.add(bot);
+    // Ferro arancio-rosso classico + piastra di aggancio
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube*1.08,12,28), rimM);
+    rim.rotation.x=Math.PI/2; rim.position.y=BIN_D.h; rim.castShadow=true; g.add(rim);
+    addBox(g,.11,.055,.04,rimM,0,BIN_D.h-.008,-(BIN_D.rt+.012),true);
+    // Tabellone trasparente con cornice e riquadro rosso
+    const bbZ = -(BIN_D.rt + .035);
+    const bb = new THREE.Mesh(new THREE.BoxGeometry(.60,.42,.022), bbM);
+    bb.position.set(0, BIN_D.h + .20, bbZ); bb.castShadow=true; bb.receiveShadow=true; g.add(bb);
+    // Supporto metallico posteriore (palo + piede stabile + bracci a V)
+    const poleZ = bbZ - .045;
+    addBox(g,.052,BIN_D.h + .34,.052,postM,0,(BIN_D.h+.34)/2,poleZ,true);
+    addBox(g,.38,.026,.20,postM,0,.013,poleZ+.04,true);
+    addBox(g,.32,.034,.032,postM,0,BIN_D.h+.22,bbZ-.022,false);
+
+  } else if (skin === 'vintage') {
+    // Bidone Vintage: metallo zincato ondulato retrò con costolature orizzontali, manici rivettati e coperchio appoggiato di lato
+    const gz = galvanizedTex();
+    const zincM = new THREE.MeshStandardMaterial({map:gz.map,bumpMap:gz.bump,bumpScale:.018,roughness:.44,metalness:.58,side:THREE.DoubleSide});
+    const darkMet = new THREE.MeshStandardMaterial({color:0x606b75,roughness:.38,metalness:.66});
+    const rTop = BIN_D.rt, rBot = BIN_D.rb * 1.05;
+
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(rTop,rBot,BIN_D.h,24,1,true), zincM);
+    body.position.y=BIN_D.h/2; body.castShadow=body.receiveShadow=true; g.add(body);
+    // 5 nervature orizzontali ondulate in rilievo
+    for (let i=1;i<=5;i++) {
+      const f = i/6, ry = BIN_D.h * f, rr = rBot + (rTop - rBot)*f + .004;
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(rr,.0085,8,24), darkMet);
+      rib.rotation.x=Math.PI/2; rib.position.y=ry; g.add(rib);
+    }
+    // Bordo arrotolato rinforzato
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(rTop,BIN_D.tube*1.12,12,26), darkMet);
+    rim.rotation.x=Math.PI/2; rim.position.y=BIN_D.h; rim.castShadow=true; g.add(rim);
+    // Manici laterali rivettati (destra e sinistra)
+    [-1,1].forEach(side => {
+      const rx = rBot + (rTop - rBot)*.74;
+      const hdl = new THREE.Mesh(new THREE.TorusGeometry(.046,.009,8,14,Math.PI), darkMet);
+      hdl.position.set(side*(rx+.004), BIN_D.h*.74, 0);
+      hdl.rotation.set(0, 0, -side * Math.PI/2);
+      hdl.castShadow=true; g.add(hdl);
+      addBox(g,.016,.095,.055,darkMet,side*rx,BIN_D.h*.74,0,false);
+    });
+    // Coperchio retrò in metallo zincato appoggiato obliquamente di lato
+    const lidG = new THREE.Group();
+    const lidDisc = new THREE.Mesh(new THREE.CylinderGeometry(rTop*.92,rTop*1.02,.038,22), zincM);
+    lidDisc.castShadow=true; lidG.add(lidDisc);
+    const lidRim = new THREE.Mesh(new THREE.TorusGeometry(rTop*1.02,.009,8,22), darkMet);
+    lidRim.rotation.x=Math.PI/2; lidRim.position.y=-.015; lidG.add(lidRim);
+    const lidHdl = new THREE.Mesh(new THREE.TorusGeometry(.045,.009,8,12,Math.PI), darkMet);
+    lidHdl.position.y=.022; lidG.add(lidHdl);
+    lidG.position.set(rTop+.09, rTop*.78, -.03);
+    lidG.rotation.set(.12, -.25, -1.18);
+    g.add(lidG);
+    const bot = new THREE.Mesh(new THREE.CylinderGeometry(rBot,rBot,.026,20), darkMet);
+    bot.position.y=.013; g.add(bot);
+
+  } else {
+    // Salotto Moderno (default): conico antracite opaco con 16 doghe verticali scultoree e bordo in ottone spazzolato
+    const bodyM = new THREE.MeshStandardMaterial({color:0x39404a,roughness:.52,metalness:.26,side:THREE.DoubleSide});
+    const ribM = new THREE.MeshStandardMaterial({color:0x2b313a,roughness:.44,metalness:.34});
+    const brassM = new THREE.MeshStandardMaterial({color:0xdcb35c,roughness:.26,metalness:.72});
+
+    const body = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rt,BIN_D.rb,BIN_D.h,24,1,true), bodyM);
+    body.position.y=BIN_D.h/2; body.castShadow=body.receiveShadow=true; g.add(body);
+    // 16 doghe/costolature verticali lungo il profilo conico
+    const slope = Math.atan2(BIN_D.rt - BIN_D.rb, BIN_D.h);
+    const ribLen = Math.hypot(BIN_D.rt - BIN_D.rb, BIN_D.h) - .02;
+    const midR = (BIN_D.rb + BIN_D.rt)/2 + .004;
+    for (let i=0;i<16;i++) {
+      const a = (i/16)*Math.PI*2;
+      const piv = new THREE.Group(); piv.rotation.y = a;
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(.016, ribLen, .012), ribM);
+      slat.position.set(0, BIN_D.h/2, midR);
+      slat.rotation.x = slope;
+      slat.castShadow=true;
+      piv.add(slat); g.add(piv);
+    }
+    // Bordo superiore + anello inferiore in ottone spazzolato
+    const rim = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rt,BIN_D.tube*1.05,12,28), brassM);
+    rim.rotation.x=Math.PI/2; rim.position.y=BIN_D.h; rim.castShadow=true; g.add(rim);
+    const footBrass = new THREE.Mesh(new THREE.TorusGeometry(BIN_D.rb+.003,.0075,8,24), brassM);
+    footBrass.rotation.x=Math.PI/2; footBrass.position.y=.018; g.add(footBrass);
+    const bot = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rb,BIN_D.rb,.024,20), darkBase);
+    bot.position.y=.012; g.add(bot);
   }
-  const bot = new THREE.Mesh(new THREE.CylinderGeometry(BIN_D.rb,BIN_D.rb,.024,18), new THREE.MeshStandardMaterial({color:0x23262b}));
-  bot.position.y=.012; g.add(bot);
+
   binVis=g; binGroup.add(g);
 }
 setBinSkin(save.eqSkin);
@@ -1408,6 +1768,38 @@ function makeProjMesh(id) {
     g.computeVertexNormals();
     const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({color:0xfbf8f2,roughness:.75,side:THREE.DoubleSide})); m.castShadow=true; return m;
   }
+  if (id==='basket') {
+    const bt = basketballTex();
+    const m = new THREE.Mesh(new THREE.SphereGeometry(.092,22,16), new THREE.MeshStandardMaterial({map:bt.map,bumpMap:bt.bump,bumpScale:.012,roughness:.62,metalness:.04}));
+    m.castShadow=true; return m;
+  }
+  if (id==='tennis') {
+    const m = new THREE.Mesh(new THREE.SphereGeometry(.079,20,14), new THREE.MeshStandardMaterial({map:tennisBallTex(),roughness:.92,metalness:.02}));
+    m.castShadow=true; return m;
+  }
+  if (id==='bottle') {
+    const g = new THREE.Group();
+    const pet = new THREE.MeshStandardMaterial({color:0xa6dcff,transparent:true,opacity:.72,roughness:.15,metalness:.10});
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(.040,.041,.042,14), pet); base.position.y=-.056; base.castShadow=true; g.add(base);
+    // Corpo centrale leggermente ammaccato
+    const mid = new THREE.Mesh(new THREE.CylinderGeometry(.038,.039,.074,14), pet); mid.scale.set(1.06,1,.80); mid.position.y=.001; mid.castShadow=true; g.add(mid);
+    [-.022,.020].forEach(y=>{
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(.0385,.0026,6,16), pet);
+      rib.rotation.x=Math.PI/2; rib.scale.set(1.06,.80,1); rib.position.y=y; g.add(rib);
+    });
+    // Etichetta azzurro-bianca avvolgente
+    const lbl = new THREE.Mesh(new THREE.CylinderGeometry(.0402,.0402,.032,14,1,true), new THREE.MeshStandardMaterial({color:0xf4faff,roughness:.45,side:THREE.DoubleSide}));
+    lbl.scale.set(1.06,1,.81); lbl.position.y=-.002; lbl.castShadow=true; g.add(lbl);
+    const stripe = new THREE.Mesh(new THREE.CylinderGeometry(.0406,.0406,.009,14,1,true), new THREE.MeshStandardMaterial({color:0x228be6,roughness:.4,side:THREE.DoubleSide}));
+    stripe.scale.set(1.06,1,.81); stripe.position.y=-.002; g.add(stripe);
+    // Spalla conica, collo e tappo blu
+    const sh = new THREE.Mesh(new THREE.CylinderGeometry(.016,.039,.034,14), pet); sh.position.y=.054; sh.castShadow=true; g.add(sh);
+    const neck = new THREE.Mesh(new THREE.CylinderGeometry(.0155,.0155,.012,12), pet); neck.position.y=.076; g.add(neck);
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(.0185,.0185,.018,12), new THREE.MeshStandardMaterial({color:0x1971c2,roughness:.35,metalness:.06}));
+    cap.position.y=.090; cap.castShadow=true; g.add(cap);
+    g.rotation.z=.34;
+    return g;
+  }
   if (id==='can') { const m=new THREE.Mesh(new THREE.CylinderGeometry(.045,.05,.14,12), new THREE.MeshStandardMaterial({color:0xc9352b,roughness:.28,metalness:.5,flatShading:true})); m.rotation.z=.45; m.castShadow=true; return m; }
   if (id==='sock') { const m=new THREE.Mesh(new THREE.DodecahedronGeometry(.088,1), new THREE.MeshStandardMaterial({color:0x3b5875,roughness:.96,flatShading:true})); m.scale.set(1.06,.9,.98); m.castShadow=true; return m; }
   const g=new THREE.IcosahedronGeometry(.082,2), pos=g.attributes.position;
@@ -1420,8 +1812,14 @@ const dropSh = new THREE.Mesh(new THREE.PlaneGeometry(.28,.28), new THREE.MeshBa
 dropSh.rotation.x=-Math.PI/2; scene.add(dropSh);
 const SPAWN = LAYOUT.spawn.clone();
 let projMesh = null, popT = 1;
-function spawnProj() { if (projMesh) scene.remove(projMesh); projMesh=makeProjMesh(save.eqItem); projMesh.position.copy(SPAWN); scene.add(projMesh); popT=0; }
-spawnProj();
+function spawnProj() {
+  if (projMesh) scene.remove(projMesh);
+  projMesh = makeProjMesh(save.eqItem);
+  projMesh.position.copy(SPAWN);
+  scene.add(projMesh);
+  popT = 0;
+  updDropShadow(SPAWN);
+}
 
 const aimG = new THREE.Group(); aimG.visible=false; scene.add(aimG);
 const aimColA = new THREE.Color(0xfff5dc), aimColB = new THREE.Color(0x6ee7ff), aimColF = new THREE.Color(0xff9b3d), aimTmp = new THREE.Color();
@@ -1478,10 +1876,13 @@ function surfHeight(x,z,my) {
 }
 function updDropShadow(p) {
   const sy = surfHeight(p.x,p.z,p.y), h = Math.max(0,p.y-sy);
+  const rScale = ((ph.on && ph.item ? ph.item.r : getItem(save.eqItem).r) || .082) / .082;
   dropSh.position.set(p.x,sy+.007,p.z);
-  dropSh.scale.setScalar(THREE.MathUtils.clamp(1.06-h*.36,.34,1.1));
+  dropSh.scale.setScalar(THREE.MathUtils.clamp((1.06-h*.36)*rScale,.32,1.24));
   dropSh.material.opacity = THREE.MathUtils.clamp(.76-h*.28,.14,.76);
 }
+spawnProj();
+
 function resolveBox(c, r, item) {
   const cx=THREE.MathUtils.clamp(ph.pos.x,c.minX,c.maxX), cy=THREE.MathUtils.clamp(ph.pos.y,c.minY,c.maxY), cz=THREE.MathUtils.clamp(ph.pos.z,c.minZ,c.maxZ);
   const dx=ph.pos.x-cx, dy=ph.pos.y-cy, dz=ph.pos.z-cz, d2=dx*dx+dy*dy+dz*dz;
@@ -1491,9 +1892,15 @@ function resolveBox(c, r, item) {
   ph.pos.set(cx+nx*(r+.002), cy+ny*(r+.002), cz+nz*(r+.002));
   const vn=ph.vel.x*nx+ph.vel.y*ny+ph.vel.z*nz;
   if (vn<0) {
-    const sp=SURF[c.mat]||SURF.wood, b=item.rest*sp.b;
+    const sp=SURF[c.mat]||SURF.wood;
+    const boost=(c.bank && item.bankBoost)?item.bankBoost:1;
+    const b=Math.min(.92, item.rest*sp.b*boost);
     ph.vel.x-=(1+b)*vn*nx; ph.vel.y-=(1+b)*vn*ny; ph.vel.z-=(1+b)*vn*nz;
     ph.vel.multiplyScalar(c.mat==='soft'?.68:.88);
+    if (item.wobble && -vn>.42) {
+      ph.vel.x+=(Math.random()-.5)*item.wobble*.55;
+      ph.av.set((Math.random()-.5)*14,(Math.random()-.5)*14,(Math.random()-.5)*14);
+    }
     if (c.bank && !ph.flr) ph.bank=true;
     if (ny>.65 && (c.mat==='soft'||Math.abs(ph.vel.y)<.35)) { if (Math.abs(ph.vel.y)<.35) ph.vel.y=0; ph.flr=true; }
     if (-vn>.48 && ph.t-ph.sndT>.085) { ph.sndT=ph.t; sfx.surf(item.id,-vn,c.mat); }
@@ -1507,15 +1914,11 @@ function stepPhysics(dt) {
     ph.t+=sdt;
     let g=item.g; if (item.glide&&!ph.flr&&!ph.scored) g-=Math.min(g*.45,Math.hypot(ph.vel.x,ph.vel.z)*.55);
     ph.vel.y-=g*sdt;
-    if (!ph.scored&&!ph.flr&&st.wSpd>.01) ph.vel.x+=st.wDir*st.wSpd*1.18*item.wind*sdt;
-    if (!ph.scored&&!ph.flr&&Math.abs(ph.spin)>.03) { ph.vel.x+=ph.spin*Math.max(0,-ph.vel.z)*.62*sdt; ph.spin*=Math.max(0,1-.55*sdt); }
-    if (!ph.scored&&save.up.magnet>0&&!bin.anim.on) {
-      const rt=BIN_D.rt*bin.rs, dx=bin.pos.x-ph.pos.x, dz=bin.pos.z-ph.pos.z, hd=Math.hypot(dx,dz);
-      if (Math.abs(ph.pos.y-(bin.pos.y+BIN_D.h))<.24&&hd>.03&&hd<rt*1.48&&ph.vel.y<1.2) {
-        const str=(1.5+save.up.magnet*1.25)*(1-hd/(rt*1.55));
-        ph.vel.x+=(dx/hd)*str*sdt; ph.vel.z+=(dz/hd)*str*sdt;
-      }
+    if (!ph.scored&&!ph.flr&&st.wSpd>.01) {
+      ph.vel.x+=st.wDir*st.wSpd*1.18*item.wind*sdt;
+      if (item.wobble) ph.vel.x+=Math.sin(ph.t*11)*item.wobble*.18*sdt;
     }
+    if (!ph.scored&&!ph.flr&&Math.abs(ph.spin)>.03) { ph.vel.x+=ph.spin*Math.max(0,-ph.vel.z)*.62*sdt; ph.spin*=Math.max(0,1-.55*sdt); }
     ph.vel.multiplyScalar(Math.max(0,1-item.drag*sdt));
     ph.prevZ = ph.pos.z;
     ph.pos.addScaledVector(ph.vel,sdt);
@@ -1531,7 +1934,7 @@ function stepPhysics(dt) {
 
     if (!bin.anim.on) {
       const rt=BIN_D.rt*bin.rs, rb=BIN_D.rb*bin.rs, bx=bin.pos.x, by=bin.pos.y, bz=bin.pos.z, ly=ph.pos.y-by;
-      if (save.eqSkin==='basket') resolveBox({minX:bx-.28*bin.rs,maxX:bx+.28*bin.rs,minY:by+BIN_D.h-.02,maxY:by+BIN_D.h+.4,minZ:bz-rt-.045,maxZ:bz-rt-.008,mat:'backboard',bank:true},r,item);
+      if (save.eqSkin==='basket') resolveBox({minX:bx-.30*bin.rs,maxX:bx+.30*bin.rs,minY:by+BIN_D.h-.02,maxY:by+BIN_D.h+.41,minZ:bz-rt-.05,maxZ:bz-rt-.008,mat:'backboard',bank:true},r,item);
       const dx=ph.pos.x-bx, dz=ph.pos.z-bz, hd=Math.hypot(dx,dz);
       if (ly<=BIN_D.h+r*.65 && ly>=BIN_D.h-.14 && hd<rt-BIN_D.tube*.3 && ph.vel.y<.25) ph.topIn=true;
       if (ly>BIN_D.h-.16 && ly<BIN_D.h+.18) {
@@ -1541,7 +1944,16 @@ function stepPhysics(dt) {
           const nx=vx/(d||1), ny=vy/(d||1), nz=vz/(d||1);
           ph.pos.set(cx+nx*(r+BIN_D.tube+.002),cy+ny*(r+BIN_D.tube+.002),cz+nz*(r+BIN_D.tube+.002));
           const vn=ph.vel.x*nx+ph.vel.y*ny+ph.vel.z*nz;
-          if (vn<0) { ph.vel.x-=(1+item.rest)*vn*nx; ph.vel.y-=(1+item.rest)*vn*ny; ph.vel.z-=(1+item.rest)*vn*nz; ph.vel.multiplyScalar(.92); ph.rim=true; bin.wob=.4; if (-vn>.35&&ph.t-ph.sndT>.07){ph.sndT=ph.t;sfx.rim(item.id,-vn);camKick(Math.min(.022,.006-vn*.004),-.75);haptic(Math.min(28,12+Math.round(-vn*4)));} }
+          if (vn<0) {
+            ph.vel.x-=(1+item.rest)*vn*nx; ph.vel.y-=(1+item.rest)*vn*ny; ph.vel.z-=(1+item.rest)*vn*nz;
+            ph.vel.multiplyScalar(.92);
+            if (item.wobble && -vn>.35) {
+              ph.vel.x+=(Math.random()-.5)*item.wobble*.5;
+              ph.av.set((Math.random()-.5)*15,(Math.random()-.5)*15,(Math.random()-.5)*15);
+            }
+            ph.rim=true; bin.wob=.4;
+            if (-vn>.35&&ph.t-ph.sndT>.07){ph.sndT=ph.t;sfx.rim(item.id,-vn);camKick(Math.min(.022,.006-vn*.004),-.75);haptic(Math.min(28,12+Math.round(-vn*4)));}
+          }
         }
       }
       if (ly>=0 && ly<=BIN_D.h-.015) {
@@ -1560,14 +1972,30 @@ function stepPhysics(dt) {
       }
     }
 
-    if (ph.pos.y<r) { ph.pos.y=r; if (ph.vel.y<0) { const onR=onRugAt(ph.pos.x,ph.pos.z), mt=onR?'soft':'wood', imp=-ph.vel.y; ph.vel.y=imp*item.rest*SURF[mt].b; if (ph.vel.y<.28) ph.vel.y=0; ph.vel.x*=onR?.65:.8; ph.vel.z*=onR?.65:.8; ph.flr=true; if (imp>.5&&ph.t-ph.sndT>.09){ph.sndT=ph.t;sfx.surf(item.id,imp,mt);} } }
-    if (ph.pos.x<bnd.minX+r) { ph.pos.x=bnd.minX+r; ph.vel.x=Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
-    if (ph.pos.x>bnd.maxX-r) { ph.pos.x=bnd.maxX-r; ph.vel.x=-Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
+    if (ph.pos.y<r) {
+      ph.pos.y=r;
+      if (ph.vel.y<0) {
+        const onR=onRugAt(ph.pos.x,ph.pos.z), mt=onR?'soft':'wood', imp=-ph.vel.y;
+        ph.vel.y=imp*item.rest*SURF[mt].b;
+        if (ph.vel.y<.28) ph.vel.y=0;
+        ph.vel.x*=onR?.65:.8; ph.vel.z*=onR?.65:.8;
+        if (item.wobble && imp>.45) {
+          ph.vel.x+=(Math.random()-.5)*item.wobble*.65;
+          ph.vel.z+=(Math.random()-.5)*item.wobble*.45;
+          ph.av.set((Math.random()-.5)*14,(Math.random()-.5)*14,(Math.random()-.5)*14);
+        }
+        ph.flr=true;
+        if (imp>.5&&ph.t-ph.sndT>.09){ph.sndT=ph.t;sfx.surf(item.id,imp,mt);}
+      }
+    }
+    const bb = item.bankBoost || 1;
+    if (ph.pos.x<bnd.minX+r) { ph.pos.x=bnd.minX+r; ph.vel.x=Math.abs(ph.vel.x)*Math.min(.92,item.rest*.95*bb); if (!ph.flr) ph.bank=true; }
+    if (ph.pos.x>bnd.maxX-r) { ph.pos.x=bnd.maxX-r; ph.vel.x=-Math.abs(ph.vel.x)*Math.min(.92,item.rest*.95*bb); if (!ph.flr) ph.bank=true; }
     const wz = bnd.minZ + r;
     if (ph.pos.z<wz || (ph.prevZ>=wz && ph.pos.z<wz)) {
       ph.pos.z=wz;
       if (ph.vel.z<0) {
-        const imp=-ph.vel.z; ph.vel.z=imp*THREE.MathUtils.clamp(item.rest*1.55,.18,.82);
+        const imp=-ph.vel.z; ph.vel.z=imp*THREE.MathUtils.clamp(item.rest*1.55*bb,.18,.86);
         if (ph.pos.y>.4&&ph.vel.y>-1.2) ph.vel.y-=imp*.16; ph.vel.x*=.9;
         if (!ph.flr) ph.bank=true;
         if (imp>.45&&ph.t-ph.sndT>.085) { ph.sndT=ph.t; sfx.surf(item.id,imp,'wall'); }
@@ -1601,7 +2029,7 @@ function camKick(sh=.012, fk=0) { camRig.shake=Math.min(.032,Math.max(camRig.sha
 function floatMsg(txt,cls='') { const d=document.createElement('div'); d.className='fmsg '+cls; d.textContent=txt; $('float').appendChild(d); setTimeout(()=>d.remove(),1300); }
 let tmr=null;
 function showToast(txt) { clearTimeout(tmr); if (!txt){$('toast').classList.add('hidden');return;} $('toast').textContent=txt; $('toast').classList.remove('hidden'); tmr=setTimeout(()=>$('toast').classList.add('hidden'),2600); }
-function syncBinScale() { bin.rs = (1 + (save.up.xl||0)*.03) * st.diffScale; }
+function syncBinScale() { bin.rs = st.diffScale; }
 
 /* ==================== GOOGLE ADMOB MANAGER (NATIVE CAPACITOR / WEBVIEW / BROWSER TEST) ==================== */
 const admob = {
@@ -1897,11 +2325,11 @@ function updHud() {
   const wb=$('h-wbox');
   if (st.wSpd>.05) { wb.className='pill wind on'; $('h-warr').textContent=st.wDir>0?'→':'←'; $('h-wval').textContent=st.wSpd.toFixed(1); }
   else { wb.className='pill wind off'; $('h-warr').textContent='•'; $('h-wval').textContent='Calmo'; }
-  const b=[]; if (save.up.xl) b.push('📐 XL Lv.'+save.up.xl); if (save.up.magnet) b.push('🧲 Lv.'+save.up.magnet); if (save.up.coins) b.push('💰 Lv.'+save.up.coins);
-  $('boost-bar').textContent=b.join(' · '); $('boost-bar').classList.toggle('hidden',!b.length);
   $('b-audio').textContent=save.audio?'🔊':'🔇';
   $('d-miss').classList.toggle('hidden', !(save.missions.items.every(x=>x.done)&&!save.missions.claimed));
-  $('d-shop').classList.toggle('hidden', !ITEMS.some(i=>!save.items.includes(i.id)&&save.coins>=i.price));
+  const hasLocked = ITEMS.some(i=>!save.items.includes(i.id)) || SKINS.some(s=>!save.skins.includes(s.id));
+  const canShop = (hasLocked && save.coins>=GIFT_BOX_PRICE) || ITEMS.some(i=>!save.items.includes(i.id)&&save.coins>=i.price) || SKINS.some(s=>!save.skins.includes(s.id)&&save.coins>=s.price);
+  $('d-shop').classList.toggle('hidden', !canShop);
 }
 
 function applyDiffToTarget(tg) {
@@ -1942,9 +2370,8 @@ function onScore(swish, bank) {
   if (newRec) save.bestScore = st.score;
   const baseCoins = bank?30:swish?25:10;
   const combo = st.streak>=2 ? Math.min(20, (st.streak-1)*2) : 0;
-  const earned = Math.round(baseCoins*(1+(save.up.coins||0)*.2))*mult + combo;
+  const earned = baseCoins * mult + combo;
   save.coins += earned;
-  save.up={xl:0,magnet:0,coins:0}; syncBinScale();
   st.specialNext = swish || bank;
   ROOMS.forEach(r=>{
     if (r.req>0 && save.totalBasketsMade>=r.req && !save.rooms.includes(r.id)) {
@@ -2025,62 +2452,238 @@ function restoreStreakAfterReward() {
   resetReady();
 }
 
-// Shop & Missions modals
+// Shop, Gift Box & Missions modals
+const RARITY_LABEL = { comune:'Comune', raro:'Raro', epico:'Epico', leggendario:'Leggendario' };
+let lastPopId = null, giftBusy = false, giftTimer = null;
+
+function equipBall(id) {
+  save.eqItem = id;
+  lastPopId = 'item:' + id;
+  if (st.phase === 'ready' || st.phase === 'aiming') spawnProj();
+  else if (projMesh && !ph.on) spawnProj();
+}
+function equipBin(id) {
+  save.eqSkin = id;
+  lastPopId = 'skin:' + id;
+  setBinSkin(id);
+  bin.wob = .34;
+}
+
+function openGiftBox() {
+  if (giftBusy || save.coins < GIFT_BOX_PRICE) return;
+  giftBusy = true;
+  sfx.init();
+  save.coins -= GIFT_BOX_PRICE;
+  persist();
+  updHud();
+  renderShop();
+
+  const modal = $('m-gift'), head = $('gift-head'), stage = $('gift-stage'), okBtn = $('b-gift-ok');
+  head.textContent = 'Apertura Box Regalo...';
+  stage.innerHTML = '<div class="gift-crate shaking">🎁</div><div class="cdesc" style="margin-top:10px;font-weight:700">Scoprendo il tuo premio misterioso...</div>';
+  okBtn.classList.add('hidden');
+  modal.classList.remove('hidden');
+  sfx.giftShake();
+  haptic([16, 40, 16, 40, 22]);
+
+  clearTimeout(giftTimer);
+  giftTimer = setTimeout(() => {
+    const lockedItems = ITEMS.filter(i => !save.items.includes(i.id));
+    const lockedSkins = SKINS.filter(s => !save.skins.includes(s.id));
+
+    if (lockedItems.length > 0) {
+      const won = lockedItems[Math.floor(Math.random() * lockedItems.length)];
+      save.items.push(won.id);
+      equipBall(won.id);
+      head.textContent = 'Nuova Pallina Sbloccata!';
+      const tagHtml = (won.tags || []).map(([t, c]) => `<span class="stag ${c}">${t}</span>`).join('');
+      stage.innerHTML = `
+        <div class="gift-reveal">
+          <div class="gift-sparkles">✨ ⭐ ✨</div>
+          <div class="gift-reward-ico">${won.emoji}</div>
+          <span class="rtag ${won.rarity}">${RARITY_LABEL[won.rarity] || won.rarity}</span>
+          <strong style="font-size:17px;color:var(--ink)">${won.name}</strong>
+          <div class="tags" style="justify-content:center">${tagHtml}</div>
+          <div class="cdesc" style="max-width:270px">${won.trait}</div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--sage);margin-top:2px">✓ Equipaggiata subito e salvata!</div>
+        </div>`;
+      okBtn.textContent = 'Fantastico! Provala subito';
+    } else if (lockedSkins.length > 0) {
+      const won = lockedSkins[Math.floor(Math.random() * lockedSkins.length)];
+      save.skins.push(won.id);
+      equipBin(won.id);
+      head.textContent = 'Nuovo Cestino 3D Sbloccato!';
+      stage.innerHTML = `
+        <div class="gift-reveal">
+          <div class="gift-sparkles">✨ 🏆 ✨</div>
+          <div class="gift-reward-ico">${won.emoji}</div>
+          <span class="rtag ${won.rarity}">${RARITY_LABEL[won.rarity] || won.rarity}</span>
+          <strong style="font-size:17px;color:var(--ink)">${won.name}</strong>
+          <div class="cdesc" style="max-width:270px">${won.desc}</div>
+          <div style="font-size:11.5px;font-weight:800;color:var(--sage);margin-top:2px">✓ Cestino applicato alla stanza!</div>
+        </div>`;
+      okBtn.textContent = 'Fantastico!';
+    } else {
+      save.coins += GIFT_BOX_BONUS;
+      head.textContent = 'Collezione Completa!';
+      stage.innerHTML = `
+        <div class="gift-reveal">
+          <div class="gift-sparkles">✨ 🪙 ✨</div>
+          <div class="gift-reward-ico">🪙</div>
+          <span class="rtag leggendario">Bonus Collezionista</span>
+          <strong style="font-size:18px;color:var(--ink)">+${GIFT_BOX_BONUS} Monete Bonus!</strong>
+          <div class="cdesc" style="max-width:270px">Possiedi già tutte le palline e tutti i cestini 3D del gioco: ecco un rimborso premio!</div>
+        </div>`;
+      okBtn.textContent = 'Ottimo!';
+    }
+
+    sfx.giftReveal();
+    haptic([24, 35, 36]);
+    persist();
+    updHud();
+    renderShop();
+    okBtn.classList.remove('hidden');
+    giftBusy = false;
+  }, 1050);
+}
+
 function renderShop() {
-  $('s-coins').textContent=save.coins;
-  document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.t===st.tab));
-  const body=$('s-body'); body.innerHTML='';
-  const mkCard=(em,nm,ds,owned,eq,pr,onEq,onBuy)=>{
-    const d=document.createElement('div'); d.className='card'+(eq?' eq':'');
-    d.innerHTML=`<div class="ctop"><span class="em">${em}</span><span class="cname">${nm}</span></div><div class="cdesc">${ds}</div>`;
-    const b=document.createElement('button'); b.className='abtn '+(eq?'done':owned?'eq':'buy');
-    b.textContent=eq?'Equipaggiato':owned?'Seleziona':`${pr} 🪙`; b.disabled=eq||(!owned&&save.coins<pr);
-    b.onclick=()=>{ sfx.init(); sfx.click(!owned); (owned?onEq:onBuy)(); persist(); updHud(); renderShop(); };
-    d.appendChild(b); return d;
+  if (st.tab !== 'items' && st.tab !== 'style') st.tab = 'items';
+  $('s-coins').textContent = save.coins;
+  document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.t === st.tab));
+  const body = $('s-body'); body.innerHTML = '';
+
+  const mkCard = ({ key, emoji, name, desc, rarity='comune', tags=[], owned, eq, price, eqLabel='✓ Equipaggiato', onEq, onBuy }) => {
+    const d = document.createElement('div');
+    d.className = `card r-${rarity}` + (eq ? ' eq' : '') + (owned ? '' : ' locked') + (lastPopId === key ? ' pop-in' : '');
+    const tagsHtml = tags.length ? `<div class="tags">${tags.map(([t, c]) => `<span class="stag ${c}">${t}</span>`).join('')}</div>` : '';
+    d.innerHTML = `
+      <div>
+        <div class="ctop">
+          <span class="em">${emoji}</span>
+          <div class="cmeta">
+            <span class="cname">${name}</span>
+            <span class="rtag ${rarity}">${RARITY_LABEL[rarity] || rarity}</span>
+          </div>
+        </div>
+      </div>
+      ${tagsHtml}
+      <div class="cdesc">${desc}</div>`;
+    const b = document.createElement('button');
+    b.className = 'abtn ' + (eq ? 'done' : owned ? 'eq' : 'buy');
+    b.textContent = eq ? eqLabel : owned ? 'Seleziona' : `Sblocca · ${price} 🪙`;
+    b.disabled = eq || (!owned && save.coins < price);
+    b.onclick = () => {
+      sfx.init(); sfx.click(!owned); haptic(owned ? 10 : 18);
+      (owned ? onEq : onBuy)();
+      persist(); updHud(); renderShop();
+    };
+    d.appendChild(b);
+    return d;
   };
-  if (st.tab==='items') {
-    const g=document.createElement('div'); g.className='grid';
-    ITEMS.forEach(i=>g.appendChild(mkCard(i.emoji,i.name,i.trait,save.items.includes(i.id),save.eqItem===i.id,i.price,()=>{save.eqItem=i.id;if(st.phase==='ready')spawnProj();},()=>{save.coins-=i.price;save.items.push(i.id);save.eqItem=i.id;if(st.phase==='ready')spawnProj();})));
+
+  if (st.tab === 'items') {
+    const lockedItemsCount = ITEMS.filter(i => !save.items.includes(i.id)).length;
+    const lockedSkinsCount = SKINS.filter(s => !save.skins.includes(s.id)).length;
+    const subTxt = lockedItemsCount > 0
+      ? 'Sblocca subito 1 pallina casuale non ancora posseduta!'
+      : lockedSkinsCount > 0
+        ? 'Tutte le palline sbloccate! Trova 1 cestino 3D casuale!'
+        : `Collezione completa! Ottieni +${GIFT_BOX_BONUS} 🪙 bonus istantaneo.`;
+
+    const gb = document.createElement('div');
+    gb.className = 'gift-banner';
+    gb.innerHTML = `
+      <div class="gift-left">
+        <div class="gift-ico">🎁</div>
+        <div class="gift-info">
+          <div class="gift-title">Box Regalo Misterioso <span class="gift-cnt">${save.items.length}/${ITEMS.length}</span></div>
+          <div class="gift-sub">${subTxt}</div>
+        </div>
+      </div>`;
+    const gbtn = document.createElement('button');
+    gbtn.className = 'gift-btn';
+    gbtn.textContent = `Apri · ${GIFT_BOX_PRICE} 🪙`;
+    gbtn.disabled = giftBusy || save.coins < GIFT_BOX_PRICE;
+    gbtn.onclick = openGiftBox;
+    gb.appendChild(gbtn);
+    body.appendChild(gb);
+
+    const lbl = document.createElement('div');
+    lbl.className = 'seclbl';
+    lbl.innerHTML = `<span>Palline &amp; Oggetti · Selezione libera</span><span>${save.items.length}/${ITEMS.length}</span>`;
+    body.appendChild(lbl);
+
+    const g = document.createElement('div'); g.className = 'grid';
+    ITEMS.forEach(i => g.appendChild(mkCard({
+      key: 'item:' + i.id,
+      emoji: i.emoji,
+      name: i.name,
+      desc: i.trait,
+      rarity: i.rarity,
+      tags: i.tags,
+      owned: save.items.includes(i.id),
+      eq: save.eqItem === i.id,
+      price: i.price,
+      eqLabel: '✓ Equipaggiata',
+      onEq: () => { equipBall(i.id); showToast(`${i.emoji} ${i.name} equipaggiata`); },
+      onBuy: () => { save.coins -= i.price; save.items.push(i.id); equipBall(i.id); showToast(`🎉 ${i.emoji} ${i.name} sbloccata!`); },
+    })));
     body.appendChild(g);
-  } else if (st.tab==='upgrades') {
-    UPGRADES.forEach(u=>{
-      const lv=save.up[u.id]||0, max=lv>=5, cost=max?0:u.costs[lv];
-      const r=document.createElement('div'); r.className='urow'+(lv?' act':'');
-      r.innerHTML=`<div class="ctop"><span class="em">${u.emoji}</span><div><div class="cname">${u.name}${lv?` (Lv.${lv})`:''}</div><div class="cdesc">${u.desc}</div><div class="pips">${[0,1,2,3,4].map(k=>`<span class="pip${k<lv?' on':''}"></span>`).join('')}</div></div></div>`;
-      const b=document.createElement('button'); b.className='abtn '+(max?'done':'buy'); b.style.cssText='width:auto;min-width:84px';
-      b.textContent=max?'MAX':`Lv.${lv+1} · ${cost} 🪙`; b.disabled=max||save.coins<cost;
-      b.onclick=()=>{ sfx.init(); sfx.click(true); save.coins-=cost; save.up[u.id]=lv+1; syncBinScale(); persist(); updHud(); renderShop(); };
-      r.appendChild(b); body.appendChild(r);
-    });
   } else {
-    const l0=document.createElement('div'); l0.className='seclbl'; l0.textContent=`Stanze · ${save.totalBasketsMade} canestri totali`; body.appendChild(l0);
-    const g0=document.createElement('div'); g0.className='grid';
-    ROOMS.forEach(r=>{
-      const owned=save.rooms.includes(r.id), eq=save.eqRoom===r.id, miss=Math.max(0,r.req-save.totalBasketsMade);
-      const pct=r.req>0?Math.min(100,Math.round(save.totalBasketsMade/r.req*100)):100;
-      const d=document.createElement('div'); d.className='card'+(eq?' eq':'')+(owned?'':' locked');
-      d.innerHTML=`<div class="ctop"><span class="em">${r.emoji}</span><span class="cname">${r.name}</span></div><div class="cdesc">${r.desc}</div>` +
-        (owned?'':`<div class="rprog"><div style="width:${pct}%"></div></div><div class="rmiss">🏀 ${save.totalBasketsMade}/${r.req} · Mancano ${miss}</div>`);
-      const b=document.createElement('button');
-      b.className='abtn '+(eq?'done':owned?'eq':'lock');
-      b.textContent=eq?'Attiva':owned?'Entra':`🔒 ${r.req} canestri`; b.disabled=eq||!owned;
-      if (owned&&!eq) b.onclick=()=>{
-        sfx.init(); sfx.click(false); save.eqRoom=r.id;
-        if (['salotto','ufficio','bagno'].includes(save.eqSkin)) { save.eqSkin=r.binSkin; if (!save.skins.includes(r.binSkin)) save.skins.push(r.binSkin); setBinSkin(r.binSkin); }
-        buildRoom(r.id); SPAWN.copy(LAYOUT.spawn); fan.position.set(-LAYOUT.fanX,0,LAYOUT.fanZ);
-        st.tIdx=0; bin.target=TARGETS[0]; bin.pos.copy(TARGETS[0].pos); bin.anim.on=false;
+    const l1 = document.createElement('div');
+    l1.className = 'seclbl';
+    l1.innerHTML = `<span>Cestini 3D · Forme &amp; Strutture Uniche</span><span>${save.skins.length}/${SKINS.length}</span>`;
+    body.appendChild(l1);
+
+    const g1 = document.createElement('div'); g1.className = 'grid';
+    SKINS.forEach(s => g1.appendChild(mkCard({
+      key: 'skin:' + s.id,
+      emoji: s.emoji,
+      name: s.name,
+      desc: s.desc,
+      rarity: s.rarity,
+      owned: save.skins.includes(s.id),
+      eq: save.eqSkin === s.id,
+      price: s.price,
+      eqLabel: '✓ In uso',
+      onEq: () => { equipBin(s.id); showToast(`${s.emoji} ${s.name} attivo`); },
+      onBuy: () => { save.coins -= s.price; save.skins.push(s.id); equipBin(s.id); showToast(`🎉 ${s.emoji} ${s.name} sbloccato!`); },
+    })));
+    body.appendChild(g1);
+
+    const l0 = document.createElement('div');
+    l0.className = 'seclbl';
+    l0.innerHTML = `<span>Stanze 3D</span><span>${save.totalBasketsMade} canestri</span>`;
+    body.appendChild(l0);
+
+    const g0 = document.createElement('div'); g0.className = 'grid';
+    ROOMS.forEach(r => {
+      const owned = save.rooms.includes(r.id), eq = save.eqRoom === r.id, miss = Math.max(0, r.req - save.totalBasketsMade);
+      const pct = r.req > 0 ? Math.min(100, Math.round(save.totalBasketsMade / r.req * 100)) : 100;
+      const d = document.createElement('div'); d.className = 'card r-comune' + (eq ? ' eq' : '') + (owned ? '' : ' locked');
+      d.innerHTML = `
+        <div class="ctop"><span class="em">${r.emoji}</span><div class="cmeta"><span class="cname">${r.name}</span><span class="rtag ${owned?'raro':'comune'}">${owned?'Sbloccata':'Da sbloccare'}</span></div></div>
+        <div class="cdesc">${r.desc}</div>` +
+        (owned ? '' : `<div class="rprog"><div style="width:${pct}%"></div></div><div class="rmiss">🏀 ${save.totalBasketsMade}/${r.req} · Mancano ${miss}</div>`);
+      const b = document.createElement('button');
+      b.className = 'abtn ' + (eq ? 'done' : owned ? 'eq' : 'lock');
+      b.textContent = eq ? '✓ Stanza attiva' : owned ? 'Entra' : `🔒 ${r.req} canestri`; b.disabled = eq || !owned;
+      if (owned && !eq) b.onclick = () => {
+        sfx.init(); sfx.click(false); save.eqRoom = r.id;
+        if (['salotto','ufficio','bagno'].includes(save.eqSkin)) { save.eqSkin = r.binSkin; if (!save.skins.includes(r.binSkin)) save.skins.push(r.binSkin); setBinSkin(r.binSkin); }
+        buildRoom(r.id); SPAWN.copy(LAYOUT.spawn); fan.position.set(-LAYOUT.fanX, 0, LAYOUT.fanZ);
+        st.tIdx = 0; bin.target = TARGETS[0]; bin.pos.copy(TARGETS[0].pos); bin.anim.on = false;
         applyDiffToTarget(TARGETS[0]); configObstacles(TARGETS[0]); applyQuality(true); trailClear(); resetReady();
         persist(); updHud(); renderShop();
       };
       d.appendChild(b); g0.appendChild(d);
     });
     body.appendChild(g0);
-    const l1=document.createElement('div'); l1.className='seclbl'; l1.textContent='Skin dei Cestini'; body.appendChild(l1);
-    const g1=document.createElement('div'); g1.className='grid';
-    SKINS.filter(s=>!s.hidden||save.skins.includes(s.id)).forEach(s=>g1.appendChild(mkCard(s.emoji,s.name,s.desc,save.skins.includes(s.id),save.eqSkin===s.id,s.price,()=>{save.eqSkin=s.id;setBinSkin(s.id);},()=>{save.coins-=s.price;save.skins.push(s.id);save.eqSkin=s.id;setBinSkin(s.id);})));
-    body.appendChild(g1);
   }
+  lastPopId = null;
 }
+
 function renderMiss() {
   const l=$('miss-list'); l.innerHTML='';
   save.missions.items.forEach(m=>{
@@ -2093,9 +2696,12 @@ function renderMiss() {
 }
 $('b-shop').onclick=()=>{ sfx.init(); sfx.click(); renderShop(); $('m-shop').classList.remove('hidden'); };
 $('x-shop').onclick=()=>$('m-shop').classList.add('hidden');
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ st.tab=b.dataset.t; renderShop(); });
+$('m-shop').addEventListener('click', e => { if (e.target === $('m-shop')) $('m-shop').classList.add('hidden'); });
+$('b-gift-ok').onclick=()=>{ sfx.click(false); $('m-gift').classList.add('hidden'); };
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ sfx.init(); sfx.click(false); st.tab=b.dataset.t; renderShop(); });
 $('b-miss').onclick=()=>{ sfx.init(); sfx.click(); renderMiss(); $('m-miss').classList.remove('hidden'); };
 $('x-miss').onclick=()=>$('m-miss').classList.add('hidden');
+$('m-miss').addEventListener('click', e => { if (e.target === $('m-miss')) $('m-miss').classList.add('hidden'); });
 $('b-chest').onclick=()=>{ save.missions.claimed=true; save.coins+=100; persist(); sfx.score(true,false); updHud(); renderMiss(); floatMsg('BAULE +100 🪙','swish'); };
 $('b-audio').onclick=()=>{ sfx.init(); save.audio=!save.audio; sfx.setWind(st.wSpd); persist(); updHud(); };
 $('b-qual').onclick=()=>{ save.qual=save.qual==='high'?'fluid':'high'; persist(); applyQuality(false); };
@@ -2185,7 +2791,7 @@ function drawFingerTrail() {
 // One-Handed Thumb Swipe, Curve Spin & Fast Skip (200ms debounce)
 const SKIP_DEBOUNCE = 200;
 const drag = { on:false, id:null, sx:0, sy:0, tr:[], vel:new THREE.Vector3(), spin:0, ok:false };
-const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-legal').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
+const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-legal').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
 
 const LEGAL_TITLES = { privacy:'Privacy Policy', cookie:'Cookie Policy', about:'Chi siamo' };
 function openLegal(tab='privacy') {
