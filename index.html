@@ -63,6 +63,18 @@
     .chip { background:rgba(34,25,18,.8); color:#ffe7a8; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
     .chip.curve { background:rgba(43,123,148,.92); color:#fff; }
     .toast { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 98px); left:50%; transform:translateX(-50%); background:rgba(30,22,16,.84); color:#fdf8f0; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; pointer-events:none; z-index:18; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
+    .rec-share {
+      position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 132px); left:50%; transform:translateX(-50%);
+      display:inline-flex; align-items:center; gap:8px;
+      background:linear-gradient(135deg,#fff6db,#ffe29e); color:#5a2e04;
+      border:1.5px solid rgba(212,147,29,.65); border-radius:999px;
+      padding:6px 13px; font-size:12px; font-weight:900; cursor:pointer;
+      box-shadow:0 6px 20px rgba(212,147,29,.34); z-index:28; white-space:nowrap;
+      animation:recPop .32s cubic-bezier(.22,1.25,.36,1); transition:transform .12s;
+    }
+    .rec-share:active { transform:translateX(-50%) scale(.95); }
+    .rec-share span { background:linear-gradient(135deg,#1d7a8a,#2aa198); color:#fff; padding:3px 9px; border-radius:999px; font-size:11px; font-weight:900; }
+    @keyframes recPop { from{opacity:0;transform:translate(-50%,-10px) scale(.88)} to{opacity:1;transform:translate(-50%,0) scale(1)} }
     .hint { position:absolute; left:50%; bottom:20%; transform:translateX(-50%); color:#fffbf5; text-shadow:0 2px 10px rgba(24,14,6,.65); font-size:12.5px; font-weight:700; pointer-events:none; z-index:15; text-align:center; transition:opacity .25s; }
     .hint.fade { opacity:0; }
     .controls { position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:flex; justify-content:space-between; align-items:center; pointer-events:none; z-index:25; }
@@ -223,6 +235,8 @@
     .abtn:active:not(:disabled) { transform:scale(.96); }
     .abtn.buy { background:linear-gradient(135deg,var(--acc),#d97845); color:#fff; box-shadow:0 3px 8px rgba(201,100,59,.24); }
     .abtn.buy:disabled { background:#e5ddd3; color:#938474; box-shadow:none; cursor:not-allowed; }
+    .abtn.share { background:linear-gradient(135deg,#1d7a8a,#2aa198); color:#fff; box-shadow:0 3px 10px rgba(29,122,138,.28); }
+    .abtn.share:hover { filter:brightness(1.06); }
     .abtn.eq { background:#2e241c; color:#fff; }
     .abtn.done { background:var(--sage); color:#fff; cursor:default; }
     .abtn.lock { background:rgba(60,40,20,.1); color:var(--muted); cursor:default; }
@@ -474,6 +488,7 @@
     <div id="curve-bar" class="chip curve hidden"></div>
   </div>
   <div id="toast" class="toast hidden"></div>
+  <button id="rec-share-bar" class="rec-share hidden" aria-label="Condividi nuovo record">🏆 Nuovo Record! <span>📤 Condividi</span></button>
   <div id="float"></div>
   <div id="hint" class="hint">↑<br/>Trascina in alto (o curva per l'effetto)</div>
 
@@ -531,6 +546,7 @@
       <h2 id="sc-title" style="margin:0 0 6px">Mantieni la tua Serie!</h2>
       <p id="sc-txt" class="cdesc" style="font-size:13.5px;margin:0 0 14px"></p>
       <button id="b-sc-ok" class="abtn buy" style="padding:11px;font-size:13.5px">🎬 Guarda video per mantenere la serie</button>
+      <button id="b-sc-share" class="abtn share hidden" style="padding:10px;font-size:13px;margin-top:8px">📤 Condividi Nuovo Record</button>
       <button id="b-sc-no" class="linkbtn">Ricomincia da 0</button>
     </div>
   </div>
@@ -547,6 +563,7 @@
         <div class="to-box"><strong id="to-baskets">0</strong><span>Canestri</span></div>
         <div class="to-box"><strong id="to-swish">0</strong><span>Solo Rete (+2s)</span></div>
       </div>
+      <button id="b-to-share" class="abtn share" style="padding:11px;font-size:13.5px;margin-bottom:8px">📤 Condividi Record</button>
       <button id="b-to-replay" class="abtn buy" style="padding:11px;font-size:13.5px">🔄 Rigioca 60s</button>
       <button id="b-to-classic" class="linkbtn">🛋️ Torna alla Classica</button>
     </div>
@@ -945,15 +962,39 @@ const ROOMS = [
 ];
 const SC_TITLES = { salotto:'Allungati sul Divano!', ufficio:'Allungati sulla Sedia!', bagno:'Sporgiti dal Water!', cucina:'Allungati dal Tavolo!', balcone:'Sporgiti dal Balcone!' };
 const todayKey = () => new Date().toISOString().slice(0,10);
-function makeMissions(d) {
-  return { date:d, claimed:false, items:[
+function makeMissions(d, ownedItems = ['paper'], ownedRooms = ['salotto'], ownedSkins = ['salotto']) {
+  const validItems = ownedItems.length ? ownedItems : ['paper'];
+  const validRooms = ownedRooms.length ? ownedRooms : ['salotto'];
+  const pickItemId = validItems[Math.floor(Math.random() * validItems.length)];
+  const pickRoomId = validRooms[Math.floor(Math.random() * validRooms.length)];
+  const itObj = ITEMS.find(x => x.id === pickItemId) || ITEMS[0];
+  const rmObj = ROOMS.find(x => x.id === pickRoomId) || ROOMS[0];
+  const hasLockedShop = validItems.length < ITEMS.length || ownedSkins.length < SKINS.length;
+
+  const pool = [
     { id:'sw2', title:'Fai 2 Solo Rete di fila', target:2, p:0, done:false },
     { id:'bk1', title:'Segna 1 Tiro di Sponda', target:1, p:0, done:false },
     { id:'wn3', title:'Fai 3 canestri con vento ≥ 1.8', target:3, p:0, done:false },
-  ]};
+    { id:'crv2', title:'Segna 2 canestri con effetto curva', target:2, p:0, done:false },
+    { id:'t80', title:'Totalizza almeno 80 punti in Sfida 60s', target:1, p:0, done:false },
+    { id:'tb5', title:'Segna 5 canestri in Sfida 60s', target:5, p:0, done:false },
+    { id:'str4', title:'Raggiungi una serie di 4 canestri di fila', target:4, p:0, done:false },
+    { id:'item_use', title:`Segna 3 canestri con ${itObj.emoji} ${itObj.name}`, itemId:itObj.id, target:3, p:0, done:false },
+    { id:'room_use', title:`Segna 3 canestri nella stanza ${rmObj.emoji} ${rmObj.name}`, roomId:rmObj.id, target:3, p:0, done:false },
+    { id:'bk2', title:'Fai 2 Tiri di Sponda nella stessa partita', target:2, p:0, done:false },
+    { id:'pts120', title:'Accumula 120 punti totali oggi', target:120, p:0, done:false },
+  ];
+  if (hasLockedShop) pool.push({ id:'box1', title:'Apri 1 Box Regalo nel Negozio', target:1, p:0, done:false });
+
+  // Estrazione casuale di 3 missioni distinte (Fisher-Yates)
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  return { date:d, claimed:false, items:pool.slice(0, 3) };
 }
 function loadSave() {
-  const def = { bestStreak:0, bestScore:0, bestTimeScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey()), audio:true, qual:'high' };
+  const def = { bestStreak:0, bestScore:0, bestTimeScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey(), ['paper'], ['salotto'], ['salotto']), audio:true, qual:'high' };
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem('paper_toss_salotto_standalone_v1');
     if (!raw) return def;
@@ -970,7 +1011,9 @@ function loadSave() {
         if (r.binSkin && !skins.includes(r.binSkin)) skins.push(r.binSkin);
       }
     });
-    const m = (p.missions && p.missions.date === todayKey()) ? p.missions : makeMissions(todayKey());
+    const mValid = p.missions && p.missions.date === todayKey() && Array.isArray(p.missions.items) && p.missions.items.length === 3 &&
+      p.missions.items.every(x => (!x.itemId || items.includes(x.itemId)) && (!x.roomId || rooms.includes(x.roomId)));
+    const m = mValid ? p.missions : makeMissions(todayKey(), items, rooms, skins);
     const out = {
       ...def, ...p, totalBasketsMade,
       bestStreak: Math.max(0, Math.floor(Number(p.bestStreak ?? p.best ?? 0) || 0)),
@@ -2644,7 +2687,7 @@ function updateBounceRings(dt) {
 
 /* ==================== PHYSICS ENGINE ==================== */
 const TIME_MODE_SEC = 60.0, TIME_SWISH_BONUS = 2.0, TIME_MISS_PENALTY = 2.5;
-const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
+const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, newClassicRec:false, runBanks:0, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
 const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, rimAssistFx:false, bombed:false, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
@@ -3281,8 +3324,85 @@ function rollWind(d) {
 
 function resetReady() { ph.on=false; resetTableProps(); spawnProj(); st.phase='ready'; }
 
+const SHARE_URL = 'https://divano-basket.vercel.app/';
+let recShareTmr = null, recShareSnap = null;
+function hideRecShareBar() {
+  clearTimeout(recShareTmr);
+  const el = $('rec-share-bar');
+  if (el) el.classList.add('hidden');
+}
+function showRecShareBar(score, streak) {
+  recShareSnap = { mode:'classic', score, streak };
+  const el = $('rec-share-bar');
+  if (!el) return;
+  el.innerHTML = `🏆 Record ${score} pt! <span>📤 Condividi</span>`;
+  el.classList.remove('hidden');
+  clearTimeout(recShareTmr);
+  recShareTmr = setTimeout(() => el.classList.add('hidden'), 5500);
+}
+async function shareRecord({ mode = st.mode, score = st.score, streak = st.streak } = {}) {
+  const it = getItem(save.eqItem);
+  const modeLbl = mode === 'time60' ? 'Sfida 60s ⏱' : 'Classica 🛋️';
+  const streakTxt = streak > 0 ? ` (serie da ${streak}!)` : '';
+  const text = `🏀 Ho fatto ${score} punti${streakTxt} in modalità ${modeLbl} su Divano Basket 3D usando ${it.emoji} ${it.name}! Riesci a battermi? 🔥\n${SHARE_URL}`;
+  if (navigator && typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ title: 'Divano Basket 3D', text, url: SHARE_URL });
+      return;
+    } catch (err) {
+      if (err && err.name === 'AbortError') return;
+    }
+  }
+  try {
+    if (navigator && navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+    } else {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+      document.body.appendChild(ta); ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+    }
+    showToast('📋 Record copiato negli appunti!');
+  } catch {
+    showToast('📋 Impossibile copiare automaticamente il record');
+  }
+}
+
+function advanceMissions(ev) {
+  if (!save.missions || !Array.isArray(save.missions.items)) return;
+  let completedNow = 0;
+  save.missions.items.forEach(m => {
+    if (m.done) return;
+    if (ev.type === 'score') {
+      if (m.id === 'sw2' && ev.swish) m.p = Math.max(m.p, ev.swStreak);
+      else if (m.id === 'bk1' && ev.bank) m.p++;
+      else if (m.id === 'wn3' && ev.wind >= 1.8) m.p++;
+      else if (m.id === 'crv2' && ev.curved) m.p++;
+      else if (m.id === 't80' && ev.mode === 'time60' && ev.score >= 80) m.p = 1;
+      else if (m.id === 'tb5' && ev.mode === 'time60') m.p++;
+      else if (m.id === 'str4') m.p = Math.max(m.p, ev.streak);
+      else if (m.id === 'item_use' && m.itemId === ev.itemId) m.p++;
+      else if (m.id === 'room_use' && m.roomId === ev.roomId) m.p++;
+      else if (m.id === 'bk2' && ev.bank) m.p = Math.max(m.p, ev.runBanks);
+      else if (m.id === 'pts120') m.p += ev.pts;
+    } else if (ev.type === 'timeover') {
+      if (m.id === 't80' && ev.score >= 80) m.p = 1;
+    } else if (ev.type === 'giftbox') {
+      if (m.id === 'box1') m.p++;
+    }
+    if (m.p >= m.target) { m.p = m.target; m.done = true; completedNow++; }
+  });
+  if (completedNow > 0) {
+    const allDone = save.missions.items.every(x => x.done) && !save.missions.claimed;
+    showToast(allDone ? '🎁 Tutte le missioni completate! Apri il Baule (+100 🪙)!' : '🎯 Missione completata!');
+  }
+}
+
 function onScore(swish, bank) {
   st.streak++; st.swStreak = swish ? st.swStreak+1 : 0; save.totalBasketsMade++;
+  if (bank) st.runBanks++;
   if (st.streak>save.bestStreak) save.bestStreak=st.streak;
   const item = ph.item || getItem(save.eqItem), skin = getSkin(save.eqSkin);
   const mult = effectiveMult(st.streak, item), prevMult = effectiveMult(st.streak - 1, item);
@@ -3305,7 +3425,11 @@ function onScore(swish, bank) {
     }
     if (st.score > save.bestTimeScore) { save.bestTimeScore = st.score; st.newTimeRec = true; newRec = true; }
   } else {
-    if (st.score > save.bestScore) { save.bestScore = st.score; newRec = true; }
+    const prevBest = save.bestScore;
+    if (st.score > prevBest) {
+      save.bestScore = st.score; st.newClassicRec = true; newRec = true;
+      if (prevBest > 0 || st.streak >= 2) showRecShareBar(st.score, st.streak);
+    }
   }
 
   const baseCoins = bank ? 30 : swish ? 25 : 10;
@@ -3322,12 +3446,12 @@ function onScore(swish, bank) {
       sfx.roomUnlock(); showToast(`🎉 Nuova stanza: ${r.emoji} ${r.name}! Negozio → Cestini & Stanze`);
     }
   });
-  save.missions.items.forEach(m=>{
-    if (m.done) return;
-    if (m.id==='sw2'&&swish) m.p=Math.max(m.p,st.swStreak);
-    if (m.id==='bk1'&&bank) m.p++;
-    if (m.id==='wn3'&&st.wSpd>=1.8) m.p++;
-    if (m.p>=m.target) { m.p=m.target; m.done=true; showToast('🎯 Missione completata!'); }
+  advanceMissions({
+    type:'score', swish, bank, pts,
+    itemId: item.id, roomId: save.eqRoom,
+    curved: Boolean(ph.curved), wind: st.wSpd,
+    mode: st.mode, streak: st.streak, swStreak: st.swStreak,
+    runBanks: st.runBanks, score: st.score,
   });
   persist(); sfx.score(swish,bank);
   if (bank||swish) { camKick(.016,-3.9); haptic([20,35,25,35,36]); } else { camKick(.012,-2.6); haptic([18,40,26]); }
@@ -3361,9 +3485,11 @@ function endTimeMode() {
   ph.on = false; drag.on = false; aimG.visible = false;
   $('curve-bar').classList.add('hidden');
   canvas.classList.remove('dragging');
+  hideRecShareBar();
   trailClear(); clearBinPile();
   st.wSpd = 0; sfx.setWind(0);
   if (st.score > save.bestTimeScore) { save.bestTimeScore = st.score; st.newTimeRec = true; }
+  advanceMissions({ type:'timeover', score: st.score });
   persist();
   sfx.timeUp(); haptic([24, 40, 28]);
   $('to-score').textContent = st.score;
@@ -3381,9 +3507,10 @@ function switchMode(mode, force=false) {
   sfx.init(); sfx.click(false);
   $('m-sc').classList.add('hidden');
   $('m-timeover').classList.add('hidden');
+  hideRecShareBar();
   drag.on = false; aimG.visible = false; $('curve-bar').classList.add('hidden'); canvas.classList.remove('dragging');
   st.mode = mode;
-  st.tLeft = TIME_MODE_SEC; st.tOver = false; st.tBaskets = 0; st.tSwishes = 0; st.newTimeRec = false; st.lastTickSec = 11;
+  st.tLeft = TIME_MODE_SEC; st.tOver = false; st.tBaskets = 0; st.tSwishes = 0; st.newTimeRec = false; st.newClassicRec = false; st.runBanks = 0; st.lastTickSec = 11;
   st.streak = 0; st.score = 0; st.swStreak = 0; st.specialNext = false; st.pendingRestore = null;
   st.wSpd = rollWind(diffFor(0)); sfx.setWind(st.wSpd);
   clearBinPile();
@@ -3408,7 +3535,8 @@ function handleMiss() {
   }
   // Modalità Classica: se il giocatore ha una serie attiva (streak > 0), offri il video Rewarded per mantenerla
   if (st.streak > 0) {
-    st.pendingRestore = { streak: st.streak, score: st.score, swStreak: st.swStreak };
+    hideRecShareBar();
+    st.pendingRestore = { streak: st.streak, score: st.score, swStreak: st.swStreak, runBanks: st.runBanks, newClassicRec: st.newClassicRec };
     st.phase = 'sc';
     st.scTimer = 8;
     $('sc-title').textContent = SC_TITLES[save.eqRoom] || 'Mantieni la tua Serie!';
@@ -3417,6 +3545,7 @@ function handleMiss() {
     const okBtn = $('b-sc-ok');
     okBtn.disabled = false;
     okBtn.textContent = '🎬 Guarda video per mantenere la serie';
+    $('b-sc-share').classList.toggle('hidden', !st.newClassicRec || st.score <= 0);
     const noBtn = $('b-sc-no');
     noBtn.disabled = false;
     noBtn.textContent = 'Ricomincia da 0 (8)';
@@ -3428,7 +3557,8 @@ function handleMiss() {
 
 function resetMiss() {
   if (st.streak>0) floatMsg('Serie azzerata','miss');
-  st.streak=0; st.score=0; st.swStreak=0; st.specialNext=false; st.pendingRestore=null;
+  hideRecShareBar();
+  st.streak=0; st.score=0; st.swStreak=0; st.runBanks=0; st.newClassicRec=false; st.specialNext=false; st.pendingRestore=null;
   st.wSpd = rollWind(diffFor(0)); sfx.setWind(st.wSpd);
   clearBinPile();
   let tg = bin.target;
@@ -3442,6 +3572,8 @@ function restoreStreakAfterReward() {
     st.streak = snap.streak;
     st.score = snap.score;
     st.swStreak = snap.swStreak;
+    st.runBanks = snap.runBanks || 0;
+    st.newClassicRec = Boolean(snap.newClassicRec);
     st.pendingRestore = null;
   }
   sfx.score(true, false);
@@ -3579,6 +3711,7 @@ function openGiftBox() {
       okBtn.textContent = 'Ottimo!';
     }
 
+    advanceMissions({ type:'giftbox' });
     sfx.giftReveal(revealRarity);
     haptic(revealRarity === 'leggendario' ? [35, 30, 35, 30, 60] : revealRarity === 'epico' ? [26, 30, 42] : [24, 35, 36]);
     persist();
@@ -3791,6 +3924,9 @@ $('b-audio').onclick=()=>{ sfx.init(); save.audio=!save.audio; sfx.setWind(st.wS
 $('b-qual').onclick=()=>{ save.qual=save.qual==='high'?'fluid':'high'; persist(); applyQuality(false); };
 $('b-mode-classic').onclick=()=>{ if (st.phase!=='ad_watching') switchMode('classic'); };
 $('b-mode-time60').onclick=()=>{ if (st.phase!=='ad_watching') switchMode('time60'); };
+$('b-to-share').onclick=()=>{ sfx.init(); sfx.click(false); shareRecord({ mode:'time60', score:st.score, streak:st.streak }); };
+$('b-sc-share').onclick=()=>{ sfx.init(); sfx.click(false); shareRecord({ mode:'classic', score:st.score, streak:st.streak }); };
+$('rec-share-bar').onclick=()=>{ sfx.init(); sfx.click(false); const sn = recShareSnap || { mode:'classic', score:st.score, streak:st.streak }; shareRecord(sn); };
 $('b-to-replay').onclick=()=>switchMode('time60', true);
 $('b-to-classic').onclick=()=>switchMode('classic', true);
 
