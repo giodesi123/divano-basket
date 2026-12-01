@@ -22,10 +22,9 @@
       --ad-banner-h: 0px;
     }
     *,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
-    html { scroll-behavior:smooth; }
-    html,body { margin:0; padding:0; width:100%; min-height:100%; overflow-x:hidden; overflow-y:auto; background:#f3eadc; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); }
-    /* Area di gioco a tutto schermo sopra il banner; scorrendo verso il basso si accede a guida, FAQ e note legali */
-    #app { position:relative; width:100%; height:calc(100dvh - var(--ad-banner-h, 0px)); min-height:460px; overflow:hidden; background:#e8dcc8; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
+    html,body { margin:0; padding:0; width:100%; height:100%; overflow:hidden; overscroll-behavior:none; touch-action:none; position:fixed; inset:0; background:#e8dcc8; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); }
+    /* Area di gioco bloccata esattamente a 100dvh (meno eventuale banner AdMob), zero scroll verticale */
+    #app { position:relative; width:100%; height:calc(100dvh - var(--ad-banner-h, 0px)); overflow:hidden; touch-action:none; background:#e8dcc8; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
     #game-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
     #game-canvas.dragging { cursor:grabbing; }
     #finger-trail { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:8; }
@@ -104,7 +103,7 @@
     .tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; background:rgba(74,53,35,.08); padding:4px; border-radius:14px; margin-bottom:12px; }
     .tab { border:none; background:transparent; color:var(--muted); font-size:12.5px; font-weight:800; padding:9px 6px; border-radius:10px; cursor:pointer; transition:all .16s ease; }
     .tab.active { background:#fff; color:var(--ink); box-shadow:0 3px 10px rgba(32,20,10,.1); }
-    .scontent { overflow-y:auto; padding:2px 2px 4px; }
+    .scontent { overflow-y:auto; padding:2px 2px 4px; touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
 
     /* Box Regalo Misterioso in evidenza */
     .gift-banner {
@@ -254,140 +253,112 @@
     .adsim-status { font-size:12.5px; font-weight:700; color:#fde68a; }
     .adsim-unit { font-size:10.5px; color:#64748b; text-align:center; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
 
-    /* ==================== SEZIONE EDITORIALE & FOOTER (ADSENSE READY) ==================== */
-    .info-pill {
-      pointer-events:auto; height:36px; padding:0 12px; border-radius:999px;
-      border:1px solid var(--bdr); background:var(--surf); backdrop-filter:blur(10px);
-      -webkit-backdrop-filter:blur(10px); color:var(--ink); font-size:11.5px; font-weight:800;
-      text-decoration:none; display:inline-flex; align-items:center; gap:5px;
-      box-shadow:0 4px 14px rgba(32,20,10,.14); cursor:pointer;
+    /* ==================== MODALE GUIDA, FAQ & NOTE LEGALI (ADSENSE READY) ==================== */
+    .ibtn.info-btn { font-size:17px; font-weight:800; }
+    #m-info {
+      position:fixed; inset:0; z-index:110;
+      background:rgba(24,17,11,.60); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px);
+      display:flex; align-items:center; justify-content:center; padding:14px;
+      animation:fadeIn .16s ease-out;
     }
-    .info-pill:hover { background:#fff; }
-
-    #info-section {
-      position:relative; z-index:2;
-      background:linear-gradient(180deg, #ede2d0 0%, #f6efe4 120px, #f6efe4 100%);
-      border-top:1px solid rgba(74,53,35,.14);
-      padding:36px 18px 28px;
-      color:#241c15;
+    .info-sheet {
+      width:100%; max-width:640px; max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - var(--ad-banner-h, 0px) - 24px);
+      display:flex; flex-direction:column;
+      background:linear-gradient(180deg,#fffdf9 0%,#f7f0e4 100%);
+      border:1px solid var(--bdr); border-radius:22px; padding:16px 18px;
+      box-shadow:0 22px 54px rgba(20,12,5,.36); color:#241c15;
+      animation:sheetIn .2s cubic-bezier(.22,1,.36,1);
     }
-    .info-wrap { max-width:920px; margin:0 auto; }
-    .info-hero {
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
-      margin-bottom:26px; padding-bottom:18px; border-bottom:1px solid rgba(74,53,35,.14);
+    .info-tabs {
+      display:grid; grid-template-columns:repeat(3,1fr); gap:5px;
+      background:rgba(74,53,35,.09); padding:4px; border-radius:13px; margin-bottom:12px;
     }
-    .info-hero h1 { margin:0; font-size:clamp(24px, 4vw, 32px); font-weight:900; letter-spacing:-.02em; color:#241c15; }
-    .info-hero p { margin:6px 0 0; font-size:15px; color:#4f4134; max-width:600px; line-height:1.55; }
-    .back-play {
-      display:inline-flex; align-items:center; gap:6px; padding:10px 16px; border-radius:12px;
-      background:var(--acc); color:#fff; text-decoration:none; font-size:13.5px; font-weight:800;
-      box-shadow:0 4px 12px rgba(201,100,59,.28); flex-shrink:0;
+    .itab {
+      border:none; background:transparent; color:var(--muted);
+      font-size:12px; font-weight:850; padding:8px 6px; border-radius:9px;
+      cursor:pointer; transition:all .16s ease; white-space:nowrap;
     }
-    .back-play:hover { background:var(--acc2); }
-
+    .itab.active { background:#fff; color:var(--ink); box-shadow:0 2px 8px rgba(32,20,10,.1); }
+    .info-body {
+      overflow-y:auto; padding:2px 4px 4px 2px;
+      touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch;
+      user-select:text; -webkit-user-select:text;
+    }
     .info-card {
-      background:#ffffff; border:1px solid rgba(74,53,35,.13); border-radius:18px;
-      padding:22px 24px; margin-bottom:20px;
-      box-shadow:0 4px 18px rgba(36,28,21,.05);
+      background:#ffffff; border:1px solid rgba(74,53,35,.12); border-radius:15px;
+      padding:14px 16px; margin-bottom:12px;
+      box-shadow:0 2px 10px rgba(36,28,21,.04);
     }
+    .info-card:last-child { margin-bottom:4px; }
     .info-card h2 {
-      margin:0 0 12px; font-size:20px; font-weight:850; color:#241c15;
-      display:flex; align-items:center; gap:8px;
+      margin:0 0 8px; font-size:16px; font-weight:850; color:#241c15;
+      display:flex; align-items:center; gap:7px;
     }
-    .info-card p { margin:0 0 12px; font-size:15.5px; line-height:1.68; color:#33281f; }
+    .info-card p { margin:0 0 9px; font-size:13.5px; line-height:1.58; color:#33281f; }
     .info-card p:last-child { margin-bottom:0; }
 
-    .guide-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:12px; margin-top:14px; }
+    .guide-grid { display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:9px; margin-top:10px; }
     .guide-item {
-      background:#faf5ed; border:1px solid rgba(74,53,35,.11); border-radius:13px; padding:14px 15px;
+      background:#faf5ed; border:1px solid rgba(74,53,35,.11); border-radius:11px; padding:10px 11px;
     }
-    .guide-item strong { display:block; font-size:14.5px; color:#241c15; margin-bottom:4px; }
-    .guide-item span { display:block; font-size:14px; line-height:1.55; color:#473a2d; }
+    .guide-item strong { display:block; font-size:13px; color:#241c15; margin-bottom:3px; }
+    .guide-item span { display:block; font-size:12.5px; line-height:1.48; color:#473a2d; }
 
     .streak-table {
-      width:100%; border-collapse:collapse; margin:14px 0 16px; font-size:14.5px;
-      border-radius:12px; overflow:hidden; border:1px solid rgba(74,53,35,.12);
+      width:100%; border-collapse:collapse; margin:10px 0 12px; font-size:12.5px;
+      border-radius:10px; overflow:hidden; border:1px solid rgba(74,53,35,.12);
     }
     .streak-table th, .streak-table td {
-      padding:10px 12px; text-align:left; border-bottom:1px solid rgba(74,53,35,.1);
+      padding:7px 9px; text-align:left; border-bottom:1px solid rgba(74,53,35,.1);
     }
-    .streak-table th { background:#f3eadc; color:#241c15; font-weight:800; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+    .streak-table th { background:#f3eadc; color:#241c15; font-weight:800; font-size:11px; text-transform:uppercase; letter-spacing:.04em; }
     .streak-table tr:last-child td { border-bottom:none; }
     .streak-table td { background:#fff; color:#33281f; }
-    .tip-list { margin:10px 0 0; padding-left:20px; color:#33281f; font-size:15px; line-height:1.68; }
-    .tip-list li { margin-bottom:7px; }
+    .tip-list { margin:8px 0 0; padding-left:18px; color:#33281f; font-size:13px; line-height:1.55; }
+    .tip-list li { margin-bottom:5px; }
 
-    .faq-list { display:flex; flex-direction:column; gap:10px; margin-top:8px; }
+    .faq-list { display:flex; flex-direction:column; gap:8px; }
     .faq-item {
-      background:#faf5ed; border:1px solid rgba(74,53,35,.13); border-radius:13px; padding:0;
-      overflow:hidden;
+      background:#fff; border:1px solid rgba(74,53,35,.13); border-radius:12px; overflow:hidden;
     }
     .faq-item summary {
-      list-style:none; cursor:pointer; padding:14px 16px; font-size:15px; font-weight:800;
-      color:#241c15; display:flex; align-items:center; justify-content:space-between; gap:12px;
+      list-style:none; cursor:pointer; padding:12px 13px; font-size:13.5px; font-weight:800;
+      color:#241c15; display:flex; align-items:center; justify-content:space-between; gap:10px;
     }
     .faq-item summary::-webkit-details-marker { display:none; }
-    .faq-item summary::after { content:'＋'; font-size:16px; color:var(--acc); font-weight:900; flex-shrink:0; }
+    .faq-item summary::after { content:'＋'; font-size:15px; color:var(--acc); font-weight:900; flex-shrink:0; }
     .faq-item[open] summary::after { content:'−'; }
     .faq-item p {
-      margin:0; padding:0 16px 15px; font-size:14.5px; line-height:1.65; color:#3e3126;
-      border-top:1px solid rgba(74,53,35,.08); padding-top:11px;
+      margin:0; padding:9px 13px 12px; font-size:13px; line-height:1.56; color:#3e3126;
+      border-top:1px solid rgba(74,53,35,.08);
     }
 
-    .site-footer {
-      background:#241c15; color:#efe6d8;
-      padding:28px 18px calc(var(--ad-banner-h, 0px) + env(safe-area-inset-bottom) + 28px);
-      border-top:3px solid var(--acc);
-    }
-    .footer-wrap {
-      max-width:920px; margin:0 auto; display:flex; flex-direction:column; gap:14px;
-    }
-    .footer-top {
-      display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px;
-    }
-    .footer-brand strong { font-size:16px; color:#fff; display:block; }
-    .footer-brand span { font-size:13px; color:#cbbba6; }
-    .footer-nav { display:flex; flex-wrap:wrap; gap:10px 18px; }
-    .footer-nav a {
-      color:#ffe3bd; text-decoration:none; font-size:14px; font-weight:700;
-      padding:4px 0; border-bottom:1px solid transparent;
-    }
-    .footer-nav a:hover { color:#fff; border-bottom-color:#ffe3bd; }
-    .footer-copy {
-      font-size:12.5px; color:#b8a792; line-height:1.55;
-      border-top:1px solid rgba(255,255,255,.12); padding-top:12px;
-    }
-    .footer-copy a { color:#ffe3bd; }
-
-    /* Modale legale unificata (Privacy Policy, Cookie Policy, Chi siamo) dentro index.html */
-    #m-legal {
-      position:fixed; inset:0; z-index:110;
-      background:rgba(24,17,11,.62); backdrop-filter:blur(6px); -webkit-backdrop-filter:blur(6px);
-      display:flex; align-items:center; justify-content:center; padding:16px;
-    }
-    .legal-sheet {
-      width:100%; max-width:680px; max-height:calc(100dvh - 32px);
-      display:flex; flex-direction:column;
-      background:#ffffff; border:1px solid var(--bdr); border-radius:20px;
-      padding:20px 22px; box-shadow:0 20px 54px rgba(20,12,5,.36); color:#241c15;
-    }
     .legal-tabs {
-      display:flex; gap:6px; flex-wrap:wrap; margin-bottom:12px;
-      background:#f3eadc; padding:4px; border-radius:11px;
+      display:flex; gap:5px; flex-wrap:wrap; margin-bottom:10px;
+      background:#efe6d7; padding:3px; border-radius:10px;
     }
     .legal-tab {
       flex:1 1 auto; border:none; background:transparent; color:var(--muted);
-      font-size:12.5px; font-weight:800; padding:8px 10px; border-radius:8px; cursor:pointer;
+      font-size:11.5px; font-weight:800; padding:7px 8px; border-radius:7px; cursor:pointer;
     }
-    .legal-tab.active { background:#fff; color:var(--ink); box-shadow:0 2px 6px rgba(32,20,10,.08); }
-    .legal-body { overflow-y:auto; padding-right:4px; font-size:14.5px; line-height:1.65; color:#33281f; }
-    .legal-body h3 { margin:16px 0 6px; font-size:16px; font-weight:850; color:#241c15; }
-    .legal-body h3:first-child { margin-top:4px; }
-    .legal-body p { margin:0 0 10px; }
-    .legal-body ul { margin:0 0 10px; padding-left:20px; }
-    .legal-body li { margin-bottom:5px; }
+    .legal-tab.active { background:#fff; color:var(--ink); box-shadow:0 2px 5px rgba(32,20,10,.08); }
+    .legal-body { font-size:13px; line-height:1.58; color:#33281f; }
+    .legal-body h3 { margin:12px 0 5px; font-size:14.5px; font-weight:850; color:#241c15; }
+    .legal-body h3:first-child { margin-top:2px; }
+    .legal-body p { margin:0 0 8px; }
+    .legal-body ul { margin:0 0 8px; padding-left:18px; }
+    .legal-body li { margin-bottom:4px; }
     .legal-body a { color:var(--acc2); font-weight:700; }
-    .legal-body code { background:#f3eadc; padding:1px 5px; border-radius:5px; font-size:13px; }
+    .legal-body code, .info-body code { background:#f3eadc; padding:1px 5px; border-radius:5px; font-size:12px; }
+
+    .info-footer {
+      margin-top:12px; padding:12px 13px; border-radius:13px;
+      background:#241c15; color:#efe6d8; font-size:11.5px; line-height:1.5;
+    }
+    .info-footer strong { color:#fff; font-size:12.5px; }
+    .info-footer nav { display:flex; flex-wrap:wrap; gap:8px 14px; margin:6px 0; }
+    .info-footer a { color:#ffe3bd; font-weight:700; text-decoration:none; }
+    .info-footer a:hover { text-decoration:underline; }
 
     @media (max-width:767px), (max-aspect-ratio:1/1) {
       #hud{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));gap:4px;grid-template-columns:minmax(0,auto) 1fr minmax(0,auto)}
@@ -400,15 +371,13 @@
       .toast{top:calc(max(6px,env(safe-area-inset-top)) + 82px);font-size:11px;padding:4px 10px}
       .controls{bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
       body.has-ad-banner .controls { bottom:8px; }
+      .cluster{gap:6px}
       .ibtn{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(252,248,242,.8)} .ibtn.shop{background:var(--acc)}
       .qbtn{height:34px;padding:0 9px;border-radius:10px;font-size:10.5px;background:rgba(252,248,242,.8)}
-      .info-pill{height:34px;padding:0 10px;font-size:10.5px;background:rgba(252,248,242,.8)}
       .hint{bottom:29%;font-size:12px} .sheet{padding:12px;border-radius:18px} .grid{gap:7px} .card{padding:8px} .tab{font-size:11px}
-      #info-section { padding:24px 14px 22px; }
-      .info-card { padding:16px 15px; border-radius:15px; }
-      .info-card h2 { font-size:18px; }
-      .info-card p { font-size:15px; }
-      .guide-grid { grid-template-columns:1fr; }
+      .info-sheet{padding:13px 13px;border-radius:18px}
+      .itab{font-size:11.5px;padding:7px 4px}
+      .guide-grid{grid-template-columns:1fr}
     }
     @media (max-width:399px) { .pill{padding:3px 5.5px} .val{font-size:12.5px} .wind{min-width:58px} .mbtn{font-size:10px;padding:4px 8px} .timer-pill{font-size:12px;padding:4px 9px} .em{width:28px;height:28px;font-size:15px} .cname{font-size:12px} .ibtn{width:38px;height:38px} }
   </style>
@@ -445,13 +414,13 @@
 
   <div class="controls">
     <div class="cluster">
-      <button id="b-audio" class="ibtn" title="Audio">🔊</button>
+      <button id="b-audio" class="ibtn" title="Audio" aria-label="Audio">🔊</button>
       <button id="b-qual" class="qbtn" title="Qualità"><span class="qdot"></span><span id="q-lbl">Alta</span></button>
+      <button id="b-info" class="ibtn info-btn" title="Guida, FAQ e Note Legali" aria-label="Guida, FAQ e Note Legali">ⓘ</button>
     </div>
-    <a href="#info-section" class="info-pill" title="Guida, regole e informazioni">ⓘ Guida ↓</a>
     <div class="cluster">
-      <button id="b-miss" class="ibtn" title="Missioni">🎯<span id="d-miss" class="ndot hidden"></span></button>
-      <button id="b-shop" class="ibtn shop" title="Negozio">🛒<span id="d-shop" class="ndot hidden"></span></button>
+      <button id="b-miss" class="ibtn" title="Missioni" aria-label="Missioni">🎯<span id="d-miss" class="ndot hidden"></span></button>
+      <button id="b-shop" class="ibtn shop" title="Negozio" aria-label="Negozio">🛒<span id="d-shop" class="ndot hidden"></span></button>
     </div>
   </div>
 
@@ -515,215 +484,209 @@
   </div>
 </div>
 
-<!-- Sezione editoriale scrollabile sotto l'area di gioco -->
-<main id="info-section" aria-label="Guida e informazioni su Divano Basket">
-  <div class="info-wrap">
-    <div class="info-hero">
-      <div>
-        <h1>🛋️ Divano Basket — Guida al Gioco</h1>
-        <p>Tutto quello che devi sapere per padroneggiare il lancio 3D dal divano, sfruttare il vento, inanellare serie da record e sbloccare tutte le palline, i cestini e le stanze.</p>
-      </div>
-      <a href="#app" class="back-play">↑ Torna al Gioco</a>
-    </div>
-
-    <article class="info-card">
-      <h2>🏀 Cos'è Divano Basket</h2>
-      <p>
-        <strong>Divano Basket</strong> è un gioco arcade 3D gratuito giocabile direttamente dal browser su smartphone, tablet e PC senza scaricare nulla. L'obiettivo riprende una delle sfide domestiche più iconiche di sempre: fare canestro nel cestino direttamente dal divano, calcolando parabola, distanza, vento del ventilatore ed eventuali rimbalzi su muri e mobili.
-      </p>
-      <p>
-        Man mano che accumuli canestri puoi esplorare <strong>cinque ambienti 3D caratterizzati</strong> — il <em>Salotto</em> iniziale, l'<em>Ufficio</em>, il <em>Bagno</em>, la <em>Cucina</em> e il <em>Balcone</em> all'aperto — scegliere tra <strong>5 cestini 3D unici</strong> e lanciare <strong>7 palline e oggetti con fisica dedicata</strong>: <strong>Palla di carta</strong>, <strong>Calzino arrotolato</strong>, <strong>Bottiglietta di Plastica Vuota</strong>, <strong>Lattina accartocciata</strong>, <strong>Mini Palla da Tennis</strong>, <strong>Mini Palla da Basket</strong> e <strong>Aeroplanino di carta</strong>.
-      </p>
-    </article>
-
-    <article class="info-card">
-      <h2>🎮 Come si gioca e Comandi</h2>
-      <p>I controlli sono pensati per essere immediati con una sola mano su smartphone e altrettanto precisi con mouse o trackpad su computer:</p>
-      <div class="guide-grid">
-        <div class="guide-item">
-          <strong>1. Mira e lancia</strong>
-          <span>Tocca lo schermo (o tieni premuto il tasto sinistro del mouse) e trascina verso l'alto nella direzione del cestino. Più lungo è il trascinamento, maggiore è la potenza del tiro.</span>
-        </div>
-        <div class="guide-item">
-          <strong>2. Applica l'effetto curva</strong>
-          <span>Disegna un leggero arco verso destra o sinistra durante lo swipe prima di rilasciare: l'indicatore luminoso diventerà azzurro e la pallina curverà in volo, ideale per compensare il vento.</span>
-        </div>
-        <div class="guide-item">
-          <strong>3. Leggi il vento</strong>
-          <span>Controlla la direzione della freccia in alto al centro e le scie nell'aria: quando il ventilatore o la brezza del balcone soffiano, mira leggermente controvento in base all'intensità indicata.</span>
-        </div>
-        <div class="guide-item">
-          <strong>4. Sponde e salto rapido</strong>
-          <span>Sfrutta la parete di fondo, gli scaffali, il muretto o il tabellone del Mini-Canestro per segnare tiri di sponda da 30 punti base. Se capisci subito che un lancio è andato fuori misura, tocca lo schermo in volo per passare rapidamente al tiro successivo.</span>
-        </div>
-      </div>
-    </article>
-
-    <article class="info-card">
-      <h2>🔥 Regole, Sistema di Serie (Streak) e Consigli per il Record</h2>
-      <p>
-        Ogni canestro riuscito incrementa la tua <strong>Serie (Streak)</strong>, aumenta il moltiplicatore di punti e monete e sposta il cestino in una nuova posizione della stanza. Sbagliare un tiro azzera la serie, a meno che tu non scelga di salvarla tramite l'opzione di seconda chance.
-      </p>
-      <table class="streak-table" aria-label="Tabella moltiplicatori di serie">
-        <thead>
-          <tr>
-            <th>Serie consecutiva</th>
-            <th>Moltiplicatore</th>
-            <th>Cosa cambia in partita</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>0 – 2 canestri</td>
-            <td><strong>x1</strong></td>
-            <td>Vento calmo (brezza leggera sul Balcone) e cestino ampio per prendere confidenza con i lanci.</td>
-          </tr>
-          <tr>
-            <td>3 – 5 canestri</td>
-            <td><strong>x2</strong></td>
-            <td>Si attiva il vento moderato; da 5 canestri consecutivi entri in modalità <strong>In Fiamme 🔥</strong>.</td>
-          </tr>
-          <tr>
-            <td>6 – 8 canestri</td>
-            <td><strong>x3</strong></td>
-            <td>Vento più incisivo e posizioni sopraelevate su divano, pouf, scrivania, isola, muretto e scaffali.</td>
-          </tr>
-          <tr>
-            <td>9 – 11 canestri</td>
-            <td><strong>x4</strong></td>
-            <td>Raffiche sostenute e cestino a terra che oscilla leggermente a destra e sinistra.</td>
-          </tr>
-          <tr>
-            <td>12+ canestri</td>
-            <td><strong>x5 (Max)</strong></td>
-            <td>Massimo moltiplicatore su punti e monete: ogni <em>Solo Rete</em> o <em>Sponda</em> fa volare il punteggio!</td>
-          </tr>
-        </tbody>
-      </table>
-      <p><strong>Consigli rapidi per battere il tuo record:</strong></p>
-      <ul class="tip-list">
-        <li><strong>Prova la Sfida a Tempo (60s):</strong> seleziona <em>⏱ 60s</em> sotto l'HUD per una corsa contro il cronometro: ogni <em>Solo Rete</em> aggiunge <strong>+2,0s</strong>, mentre gli errori applicano una penalità di <strong>-2,5s</strong> senza fermare la partita.</li>
-        <li><strong>Punta a Solo Rete (20 pt base) e Sponda (30 pt base):</strong> valgono fino al triplo di un canestro normale (10 pt) e moltiplicati per x4 o x5 fanno esplodere il record.</li>
-        <li><strong>Scegli la pallina giusta per la situazione:</strong> il <em>Calzino</em> resta stabile nel vento forte, la <em>Mini Palla da Basket</em> è perfetta per le sponde controllate, mentre la <em>Mini Palla da Tennis</em> e la <em>Bottiglietta</em> offrono sfide ad alto rimbalzo!</li>
-        <li><strong>Apri il Box Regalo da 250 monete:</strong> nel Negozio puoi tentare la fortuna con la Cassa Misteriosa per sbloccare una pallina non ancora posseduta a prezzo vantaggioso, oppure acquistare direttamente quella che preferisci.</li>
-        <li><strong>Completa le 3 Missioni Giornaliere:</strong> apri il Baule Giornaliero da <strong>+100 monete</strong> per sbloccare più velocemente nuove palline e il <em>Mini-Canestro</em> con tabellone.</li>
-      </ul>
-    </article>
-
-    <article class="info-card">
-      <h2>❓ Domande Frequenti (FAQ)</h2>
-      <div class="faq-list">
-        <details class="faq-item" open>
-          <summary>Divano Basket funziona sia su smartphone che su PC?</summary>
-          <p>Sì! Il gioco è ottimizzato sia per smartphone Android e iPhone (in verticale e orizzontale, con controlli pensati per un solo pollice) sia per browser desktop con mouse o trackpad. Se il tuo dispositivo è datato, puoi attivare la modalità grafica <strong>Fluida</strong> dal pulsante in basso a sinistra per mantenere la massima scorrevolezza.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Come vengono salvati il mio record, le monete e le stanze sbloccate?</summary>
-          <p>Tutti i progressi (record Classica, record 60s, serie migliore, monete, oggetti acquistati, missioni giornaliere e stanze sbloccate: Ufficio a 30, Bagno a 75, Cucina a 120 e Balcone a 180 canestri) vengono salvati automaticamente nella memoria locale del tuo browser (<code>localStorage</code>), senza bisogno di creare un account.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Qual è la differenza tra modalità Classica e Sfida a Tempo (60s)?</summary>
-          <p>In <strong>Classica</strong> l'obiettivo è costruire la serie consecutiva più lunga possibile (e se sbagli con una serie attiva puoi salvarla tramite video premio o ripartire da zero). In <strong>Sfida a Tempo (60s)</strong> hai 60 secondi per totalizzare più punti possibile: gli errori sottraggono 2,5 secondi senza interrompere la partita, mentre ogni <em>Solo Rete</em> ricarica 2,0 secondi.</p>
-        </details>
-        <details class="faq-item">
-          <summary>Quali modalità, oggetti e ambienti posso sbloccare gratuitamente?</summary>
-          <p>Puoi sbloccare tutte le 7 palline/oggetti (direttamente o tramite il Box Regalo da 250 monete), i 5 cestini 3D (Salotto Moderno, Rete Ufficio, Cestino Bagno, Mini-Canestro, Bidone Vintage) e tutte le 5 stanze (Salotto, Ufficio, Bagno, Cucina, Balcone) giocando gratuitamente.</p>
-        </details>
-      </div>
-    </article>
-  </div>
-</main>
-
-<footer class="site-footer">
-  <div class="footer-wrap">
-    <div class="footer-top">
-      <div class="footer-brand">
-        <strong>🛋️ Divano Basket</strong>
-        <span>Gioco 3D gratuito online su divano-basket.vercel.app</span>
-      </div>
-      <nav class="footer-nav" aria-label="Pagine legali e informazioni">
-        <a href="#privacy-policy" data-legal="privacy">Privacy Policy</a>
-        <a href="#cookie-policy" data-legal="cookie">Cookie Policy</a>
-        <a href="#chi-siamo" data-legal="about">Chi siamo</a>
-      </nav>
-    </div>
-    <div class="footer-copy">
-      © 2026 Divano Basket — Progetto indipendente. Questo sito utilizza Google AdSense (<code>ca-pub-3823855732906130</code>) per sostenere il gioco gratuito. Consulta la nostra <a href="#privacy-policy" data-legal="privacy">Privacy Policy</a>, la <a href="#cookie-policy" data-legal="cookie">Cookie Policy</a> e le <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a>.
-    </div>
-  </div>
-</footer>
-
-<!-- Modale Legale Unificata (Privacy Policy, Cookie Policy, Chi siamo) — zero file esterni richiesti -->
-<div id="m-legal" class="hidden" role="dialog" aria-modal="true" aria-labelledby="legal-title">
-  <div class="legal-sheet">
+<!-- Modale Unificato Guida, FAQ & Note Legali (nascosto di default, indicizzabile e conforme AdSense) -->
+<div id="m-info" class="hidden" role="dialog" aria-modal="true" aria-labelledby="info-modal-title">
+  <div class="info-sheet">
     <div class="mhead">
-      <h2 id="legal-title">Privacy Policy</h2>
-      <button id="x-legal" class="xbtn" aria-label="Chiudi">✕</button>
+      <h2 id="info-modal-title">🛋️ Guida — Divano Basket</h2>
+      <button id="x-info" class="xbtn" aria-label="Chiudi guida">✕</button>
     </div>
-    <div class="legal-tabs" role="tablist">
-      <button class="legal-tab active" data-ltab="privacy" role="tab">Privacy Policy</button>
-      <button class="legal-tab" data-ltab="cookie" role="tab">Cookie Policy</button>
-      <button class="legal-tab" data-ltab="about" role="tab">Chi siamo</button>
+    <div class="info-tabs" role="tablist" aria-label="Sezioni informative">
+      <button class="itab active" data-itab="guide" role="tab" aria-selected="true">📖 Guida</button>
+      <button class="itab" data-itab="faq" role="tab" aria-selected="false">❓ FAQ</button>
+      <button class="itab" data-itab="legal" role="tab" aria-selected="false">⚖️ Note Legali</button>
     </div>
-    <div class="legal-body">
-      <div id="legal-privacy">
-        <p><em>Ultimo aggiornamento: Dicembre 2026 · Sito web: <strong>https://divano-basket.vercel.app</strong></em></p>
-        <p>La presente Informativa sulla Privacy descrive come <strong>Divano Basket</strong> tratta i dati degli utenti in conformità al <strong>Regolamento (UE) 2016/679 (GDPR)</strong> e alla normativa italiana vigente.</p>
 
-        <h3>1. Titolare del Trattamento</h3>
-        <p>Il progetto <strong>Divano Basket</strong> (<code>divano-basket.vercel.app</code>) è sviluppato e gestito da un team indipendente di sviluppo web.</p>
+    <div id="info-body" class="info-body">
+      <!-- TAB 1: GUIDA -->
+      <section id="info-tab-guide" aria-label="Guida al gioco Divano Basket">
+        <article class="info-card">
+          <h2>🏀 Cos'è Divano Basket</h2>
+          <p>
+            <strong>Divano Basket</strong> è un gioco arcade 3D gratuito giocabile direttamente dal browser su smartphone, tablet e PC senza scaricare nulla. L'obiettivo riprende una delle sfide domestiche più iconiche di sempre: fare canestro nel cestino direttamente dal divano, calcolando parabola, distanza, vento del ventilatore ed eventuali rimbalzi su muri e mobili.
+          </p>
+          <p>
+            Man mano che accumuli canestri puoi esplorare <strong>cinque ambienti 3D caratterizzati</strong> — il <em>Salotto</em> iniziale, l'<em>Ufficio</em>, il <em>Bagno</em>, la <em>Cucina</em> e il <em>Balcone</em> all'aperto — scegliere tra <strong>5 cestini 3D unici</strong> e lanciare <strong>7 palline e oggetti con fisica dedicata</strong>: <strong>Palla di carta</strong>, <strong>Calzino arrotolato</strong>, <strong>Bottiglietta di Plastica Vuota</strong>, <strong>Lattina accartocciata</strong>, <strong>Mini Palla da Tennis</strong>, <strong>Mini Palla da Basket</strong> e <strong>Aeroplanino di carta</strong>.
+          </p>
+        </article>
 
-        <h3>2. Dati raccolti e salvataggio locale</h3>
-        <p>Divano Basket non richiede registrazione, login o inserimento di dati anagrafici per giocare. Durante l'utilizzo possono essere trattati esclusivamente:</p>
-        <ul>
-          <li><strong>Salvataggio locale (<code>localStorage</code>):</strong> record punteggio, serie migliore, monete virtuali, oggetti/stanze sbloccate, stato audio e qualità grafica restano memorizzati unicamente sul tuo dispositivo.</li>
-          <li><strong>Dati tecnici di navigazione:</strong> indirizzo IP, tipo di browser, sistema operativo e log tecnici generati dall'infrastruttura di hosting (Vercel) per garantire sicurezza e funzionamento del sito.</li>
-        </ul>
+        <article class="info-card">
+          <h2>🎮 Come si gioca e Comandi</h2>
+          <p>I controlli sono pensati per essere immediati con una sola mano su smartphone e altrettanto precisi con mouse o trackpad su computer:</p>
+          <div class="guide-grid">
+            <div class="guide-item">
+              <strong>1. Mira e lancia</strong>
+              <span>Tocca lo schermo (o tieni premuto il tasto sinistro del mouse) e trascina verso l'alto nella direzione del cestino. Più lungo è il trascinamento, maggiore è la potenza del tiro.</span>
+            </div>
+            <div class="guide-item">
+              <strong>2. Applica l'effetto curva</strong>
+              <span>Disegna un leggero arco verso destra o sinistra durante lo swipe prima di rilasciare: l'indicatore luminoso diventerà azzurro e la pallina curverà in volo, ideale per compensare il vento.</span>
+            </div>
+            <div class="guide-item">
+              <strong>3. Leggi il vento</strong>
+              <span>Controlla la direzione della freccia in alto al centro e le scie nell'aria: quando il ventilatore o la brezza del balcone soffiano, mira leggermente controvento in base all'intensità indicata.</span>
+            </div>
+            <div class="guide-item">
+              <strong>4. Sponde e salto rapido</strong>
+              <span>Sfrutta la parete di fondo, gli scaffali, il muretto o il tabellone del Mini-Canestro per segnare tiri di sponda da 30 punti base. Se capisci subito che un lancio è andato fuori misura, tocca lo schermo in volo per passare rapidamente al tiro successivo.</span>
+            </div>
+          </div>
+        </article>
 
-        <h3>3. Pubblicità — Google AdSense e Cookie di terze parti</h3>
-        <p>Per offrire il gioco gratuitamente, questo sito utilizza <strong>Google AdSense</strong> (Google LLC / Google Ireland Limited) con identificativo publisher <code>ca-pub-3823855732906130</code>.</p>
-        <ul>
-          <li>Google e i fornitori di terze parti utilizzano cookie e identificatori simili per pubblicare annunci basati sulle precedenti visite dell'utente a questo o ad altri siti web.</li>
-          <li>I cookie pubblicitari permettono di mostrare annunci personalizzati o non personalizzati (in base al consenso nello Spazio Economico Europeo) e di misurarne le prestazioni.</li>
-          <li>Puoi gestire o disattivare la pubblicità personalizzata dalle <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Impostazioni annunci di Google</a> o tramite <a href="https://www.youronlinechoices.com/it/" target="_blank" rel="noopener noreferrer">YourOnlineChoices</a>.</li>
-          <li>Approfondisci leggendo le <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a> e <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener noreferrer">Come Google utilizza i dati sui siti partner</a>.</li>
-        </ul>
+        <article class="info-card">
+          <h2>🔥 Regole, Sistema di Serie (Streak) e Consigli</h2>
+          <p>
+            Ogni canestro riuscito incrementa la tua <strong>Serie (Streak)</strong>, aumenta il moltiplicatore di punti e monete e sposta il cestino in una nuova posizione della stanza. Sbagliare un tiro azzera la serie in Classica (o applica -2,5s nella Sfida 60s).
+          </p>
+          <table class="streak-table" aria-label="Tabella moltiplicatori di serie">
+            <thead>
+              <tr>
+                <th>Serie</th>
+                <th>Molt.</th>
+                <th>Cosa cambia in partita</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0 – 2</td>
+                <td><strong>x1</strong></td>
+                <td>Vento calmo (brezza leggera sul Balcone) e cestino ampio per prendere confidenza con i lanci.</td>
+              </tr>
+              <tr>
+                <td>3 – 5</td>
+                <td><strong>x2</strong></td>
+                <td>Si attiva il vento moderato; da 5 canestri consecutivi entri in modalità <strong>In Fiamme 🔥</strong>.</td>
+              </tr>
+              <tr>
+                <td>6 – 8</td>
+                <td><strong>x3</strong></td>
+                <td>Vento più incisivo e posizioni sopraelevate su divano, pouf, scrivania, isola, muretto e scaffali.</td>
+              </tr>
+              <tr>
+                <td>9 – 11</td>
+                <td><strong>x4</strong></td>
+                <td>Raffiche sostenute e cestino a terra che oscilla leggermente a destra e sinistra.</td>
+              </tr>
+              <tr>
+                <td>12+</td>
+                <td><strong>x5</strong></td>
+                <td>Massimo moltiplicatore su punti e monete: ogni <em>Solo Rete</em> o <em>Sponda</em> fa volare il punteggio!</td>
+              </tr>
+            </tbody>
+          </table>
+          <p><strong>Consigli rapidi per battere il tuo record:</strong></p>
+          <ul class="tip-list">
+            <li><strong>Prova la Sfida a Tempo (60s):</strong> seleziona <em>⏱ 60s</em> sotto l'HUD per una corsa contro il cronometro: ogni <em>Solo Rete</em> aggiunge <strong>+2,0s</strong>, mentre gli errori applicano una penalità di <strong>-2,5s</strong> senza fermare la partita.</li>
+            <li><strong>Punta a Solo Rete (20 pt base) e Sponda (30 pt base):</strong> valgono fino al triplo di un canestro normale (10 pt) e moltiplicati per x4 o x5 fanno esplodere il record.</li>
+            <li><strong>Scegli la pallina giusta:</strong> il <em>Calzino</em> resta stabile nel vento forte, la <em>Mini Palla da Basket</em> è perfetta per le sponde controllate, mentre <em>Tennis</em> e <em>Bottiglietta</em> offrono rimbalzi vivaci!</li>
+            <li><strong>Apri il Box Regalo da 250 monete:</strong> nel Negozio puoi tentare la fortuna con la Cassa Misteriosa per sbloccare una pallina non ancora posseduta, oppure acquistare direttamente quella che preferisci.</li>
+            <li><strong>Completa le 3 Missioni Giornaliere:</strong> apri il Baule Giornaliero da <strong>+100 monete</strong> per sbloccare più velocemente nuove palline e cestini 3D.</li>
+          </ul>
+        </article>
+      </section>
 
-        <h3>4. Diritti dell'utente (Artt. 15–22 GDPR)</h3>
-        <p>Hai diritto di accedere, rettificare o cancellare i dati, revocare in qualsiasi momento il consenso ai cookie pubblicitari tramite le impostazioni del browser o gli strumenti Google, cancellare i progressi locali eliminando i dati del sito dal browser e proporre reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
-      </div>
+      <!-- TAB 2: FAQ -->
+      <section id="info-tab-faq" class="hidden" aria-label="Domande frequenti su Divano Basket">
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary>Divano Basket funziona sia su smartphone che su PC?</summary>
+            <p>Sì! Il gioco è ottimizzato sia per smartphone Android e iPhone (in verticale e orizzontale, con controlli pensati per un solo pollice e blocco completo dello scorrimento) sia per browser desktop con mouse o trackpad. Se il tuo dispositivo è datato, puoi attivare la modalità grafica <strong>Fluida</strong> dal pulsante in basso a sinistra.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Come vengono salvati il mio record, le monete e le stanze sbloccate?</summary>
+            <p>Tutti i progressi (record Classica, record 60s, serie migliore, monete, oggetti acquistati, missioni giornaliere e stanze sbloccate: Ufficio a 30, Bagno a 75, Cucina a 120 e Balcone a 180 canestri) vengono salvati automaticamente nella memoria locale del tuo browser (<code>localStorage</code>), senza bisogno di creare un account.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Qual è la differenza tra modalità Classica e Sfida a Tempo (60s)?</summary>
+            <p>In <strong>Classica</strong> l'obiettivo è costruire la serie consecutiva più lunga possibile (e se sbagli con una serie attiva puoi salvarla tramite video premio o ripartire da zero). In <strong>Sfida a Tempo (60s)</strong> hai 60 secondi per totalizzare più punti possibile: gli errori sottraggono 2,5 secondi senza interrompere la partita, mentre ogni <em>Solo Rete</em> ricarica 2,0 secondi.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Quali modalità, oggetti e ambienti posso sbloccare gratuitamente?</summary>
+            <p>Puoi sbloccare tutte le 7 palline/oggetti (direttamente o tramite il Box Regalo da 250 monete), i 5 cestini 3D (Salotto Moderno, Rete Ufficio, Cestino Bagno, Mini-Canestro, Bidone Vintage) e tutte le 5 stanze (Salotto, Ufficio, Bagno, Cucina, Balcone) giocando gratuitamente.</p>
+          </details>
+        </div>
+      </section>
 
-      <div id="legal-cookie" class="hidden">
-        <p><em>Ultimo aggiornamento: Dicembre 2026 · Sito web: <strong>https://divano-basket.vercel.app</strong></em></p>
-        <p>Questa Cookie Policy spiega l'utilizzo dei cookie e dello spazio <code>localStorage</code> su <strong>Divano Basket</strong> in conformità al GDPR e alla normativa europea ePrivacy.</p>
+      <!-- TAB 3: NOTE LEGALI & FOOTER -->
+      <section id="info-tab-legal" class="hidden" aria-label="Privacy Policy, Cookie Policy e Chi siamo">
+        <div class="legal-tabs" role="tablist" aria-label="Informative legali">
+          <button class="legal-tab active" data-ltab="privacy" role="tab">Privacy Policy</button>
+          <button class="legal-tab" data-ltab="cookie" role="tab">Cookie Policy</button>
+          <button class="legal-tab" data-ltab="about" role="tab">Chi siamo</button>
+        </div>
+        <div class="info-card">
+          <div class="legal-body">
+            <div id="legal-privacy">
+              <p><em>Ultimo aggiornamento: Dicembre 2026 · Sito web: <strong>https://divano-basket.vercel.app</strong></em></p>
+              <p>La presente Informativa sulla Privacy descrive come <strong>Divano Basket</strong> tratta i dati degli utenti in conformità al <strong>Regolamento (UE) 2016/679 (GDPR)</strong> e alla normativa italiana vigente.</p>
 
-        <h3>1. Archiviazione tecnica locale (prima parte)</h3>
-        <p>Il gioco utilizza il <code>localStorage</code> del browser esclusivamente per salvare sul tuo dispositivo record, monete virtuali, oggetti/stanze sbloccate, preferenze audio e qualità grafica. Questa memorizzazione è strettamente tecnica e non trasmette dati personali a server esterni.</p>
+              <h3>1. Titolare del Trattamento</h3>
+              <p>Il progetto <strong>Divano Basket</strong> (<code>divano-basket.vercel.app</code>) è sviluppato e gestito da un team indipendente di sviluppo web.</p>
 
-        <h3>2. Cookie pubblicitari di terze parti (Google AdSense)</h3>
-        <p><strong>Google AdSense</strong> (publisher ID <code>ca-pub-3823855732906130</code>) utilizza cookie di terze parti (tra cui Google/DoubleClick) per erogare annunci, limitarne la frequenza, contrastare le frodi e personalizzare gli annunci previo consenso.</p>
-        <ul>
-          <li><a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener noreferrer">Come Google utilizza i cookie</a></li>
-          <li><a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a></li>
-          <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Impostazioni annunci di Google</a></li>
-          <li><a href="https://www.youronlinechoices.com/it/" target="_blank" rel="noopener noreferrer">YourOnlineChoices (opt-out cookie pubblicitari)</a></li>
-        </ul>
+              <h3>2. Dati raccolti e salvataggio locale</h3>
+              <p>Divano Basket non richiede registrazione, login o inserimento di dati anagrafici per giocare. Durante l'utilizzo possono essere trattati esclusivamente:</p>
+              <ul>
+                <li><strong>Salvataggio locale (<code>localStorage</code>):</strong> record punteggio, serie migliore, monete virtuali, oggetti/stanze sbloccate, stato audio e qualità grafica restano memorizzati unicamente sul tuo dispositivo.</li>
+                <li><strong>Dati tecnici di navigazione:</strong> indirizzo IP, tipo di browser, sistema operativo e log tecnici generati dall'infrastruttura di hosting (Vercel) per garantire sicurezza e funzionamento del sito.</li>
+              </ul>
 
-        <h3>3. Gestione dal browser</h3>
-        <p>Puoi bloccare o eliminare i cookie in qualsiasi momento dalle impostazioni di Chrome, Safari, Firefox o Edge. Disattivare i cookie pubblicitari non impedisce di giocare; cancellare il <code>localStorage</code> azzererà i progressi salvati sul dispositivo.</p>
-      </div>
+              <h3>3. Pubblicità — Google AdSense e Cookie di terze parti</h3>
+              <p>Per offrire il gioco gratuitamente, questo sito utilizza <strong>Google AdSense</strong> (Google LLC / Google Ireland Limited) con identificativo publisher <code>ca-pub-3823855732906130</code>.</p>
+              <ul>
+                <li>Google e i fornitori di terze parti utilizzano cookie e identificatori simili per pubblicare annunci basati sulle precedenti visite dell'utente a questo o ad altri siti web.</li>
+                <li>I cookie pubblicitari permettono di mostrare annunci personalizzati o non personalizzati (in base al consenso nello Spazio Economico Europeo) e di misurarne le prestazioni.</li>
+                <li>Puoi gestire o disattivare la pubblicità personalizzata dalle <a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Impostazioni annunci di Google</a> o tramite <a href="https://www.youronlinechoices.com/it/" target="_blank" rel="noopener noreferrer">YourOnlineChoices</a>.</li>
+                <li>Approfondisci leggendo le <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a> e <a href="https://policies.google.com/technologies/partner-sites?hl=it" target="_blank" rel="noopener noreferrer">Come Google utilizza i dati sui siti partner</a>.</li>
+              </ul>
 
-      <div id="legal-about" class="hidden">
-        <h3>Chi siamo — Il team di Divano Basket</h3>
-        <p><strong>Divano Basket</strong> (<code>divano-basket.vercel.app</code>) nasce come progetto di un piccolo <strong>team di sviluppo indipendente</strong> appassionato di giochi arcade immediati, grafica 3D leggera per il web e fisica divertente.</p>
-        <p>La nostra missione è offrire un gioco curato, fluido e accessibile subito sia da smartphone che da computer, senza installazioni obbligatorie né registrazioni invasive.</p>
-        <h3>Trasparenza e supporto al progetto</h3>
-        <ul>
-          <li><strong>Gratuito per tutti:</strong> il progetto è sostenuto tramite gli annunci Google AdSense (<code>ca-pub-3823855732906130</code>) per mantenere il sito online, veloce e aggiornato.</li>
-          <li><strong>Compatibilità multipiattaforma:</strong> ottimizzato per Android, iOS, Windows, macOS e Linux con selezione qualità grafica <em>Alta</em> / <em>Fluida</em>.</li>
-          <li><strong>Privacy al centro:</strong> nessun account richiesto e progressi salvati direttamente sul tuo dispositivo.</li>
-        </ul>
-      </div>
+              <h3>4. Diritti dell'utente (Artt. 15–22 GDPR)</h3>
+              <p>Hai diritto di accedere, rettificare o cancellare i dati, revocare in qualsiasi momento il consenso ai cookie pubblicitari tramite le impostazioni del browser o gli strumenti Google, cancellare i progressi locali eliminando i dati del sito dal browser e proporre reclamo al <a href="https://www.garanteprivacy.it/" target="_blank" rel="noopener noreferrer">Garante per la protezione dei dati personali</a>.</p>
+            </div>
+
+            <div id="legal-cookie" class="hidden">
+              <p><em>Ultimo aggiornamento: Dicembre 2026 · Sito web: <strong>https://divano-basket.vercel.app</strong></em></p>
+              <p>Questa Cookie Policy spiega l'utilizzo dei cookie e dello spazio <code>localStorage</code> su <strong>Divano Basket</strong> in conformità al GDPR e alla normativa europea ePrivacy.</p>
+
+              <h3>1. Archiviazione tecnica locale (prima parte)</h3>
+              <p>Il gioco utilizza il <code>localStorage</code> del browser esclusivamente per salvare sul tuo dispositivo record, monete virtuali, oggetti/stanze sbloccate, preferenze audio e qualità grafica. Questa memorizzazione è strettamente tecnica e non trasmette dati personali a server esterni.</p>
+
+              <h3>2. Cookie pubblicitari di terze parti (Google AdSense)</h3>
+              <p><strong>Google AdSense</strong> (publisher ID <code>ca-pub-3823855732906130</code>) utilizza cookie di terze parti (tra cui Google/DoubleClick) per erogare annunci, limitarne la frequenza, contrastare le frodi e personalizzare gli annunci previo consenso.</p>
+              <ul>
+                <li><a href="https://policies.google.com/technologies/cookies?hl=it" target="_blank" rel="noopener noreferrer">Come Google utilizza i cookie</a></li>
+                <li><a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a></li>
+                <li><a href="https://adssettings.google.com/" target="_blank" rel="noopener noreferrer">Impostazioni annunci di Google</a></li>
+                <li><a href="https://www.youronlinechoices.com/it/" target="_blank" rel="noopener noreferrer">YourOnlineChoices (opt-out cookie pubblicitari)</a></li>
+              </ul>
+
+              <h3>3. Gestione dal browser</h3>
+              <p>Puoi bloccare o eliminare i cookie in qualsiasi momento dalle impostazioni di Chrome, Safari, Firefox o Edge. Disattivare i cookie pubblicitari non impedisce di giocare; cancellare il <code>localStorage</code> azzererà i progressi salvati sul dispositivo.</p>
+            </div>
+
+            <div id="legal-about" class="hidden">
+              <h3>Chi siamo — Il team di Divano Basket</h3>
+              <p><strong>Divano Basket</strong> (<code>divano-basket.vercel.app</code>) nasce come progetto di un piccolo <strong>team di sviluppo indipendente</strong> appassionato di giochi arcade immediati, grafica 3D leggera per il web e fisica divertente.</p>
+              <p>La nostra missione è offrire un gioco curato, fluido e accessibile subito sia da smartphone che da computer, senza installazioni obbligatorie né registrazioni invasive.</p>
+              <h3>Trasparenza e supporto al progetto</h3>
+              <ul>
+                <li><strong>Gratuito per tutti:</strong> il progetto è sostenuto tramite gli annunci Google AdSense (<code>ca-pub-3823855732906130</code>) per mantenere il sito online, veloce e aggiornato.</li>
+                <li><strong>Compatibilità multipiattaforma:</strong> ottimizzato per Android, iOS, Windows, macOS e Linux con selezione qualità grafica <em>Alta</em> / <em>Fluida</em>.</li>
+                <li><strong>Privacy al centro:</strong> nessun account richiesto e progressi salvati direttamente sul tuo dispositivo.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="info-footer">
+          <strong>🛋️ Divano Basket</strong> · divano-basket.vercel.app
+          <nav aria-label="Pagine legali">
+            <a href="#privacy-policy" data-legal="privacy">Privacy Policy</a>
+            <a href="#cookie-policy" data-legal="cookie">Cookie Policy</a>
+            <a href="#chi-siamo" data-legal="about">Chi siamo</a>
+          </nav>
+          <div>© 2026 Divano Basket — Progetto indipendente. Annunci Google AdSense (<code>ca-pub-3823855732906130</code>). <a href="https://policies.google.com/privacy?hl=it" target="_blank" rel="noopener noreferrer">Norme sulla privacy di Google</a>.</div>
+        </footer>
+      </section>
     </div>
   </div>
 </div>
@@ -3343,34 +3306,56 @@ function drawFingerTrail() {
 // One-Handed Thumb Swipe, Curve Spin & Fast Skip (200ms debounce)
 const SKIP_DEBOUNCE = 200;
 const drag = { on:false, id:null, sx:0, sy:0, tr:[], vel:new THREE.Vector3(), spin:0, ok:false };
-const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-timeover').classList.contains('hidden')||!$('m-legal').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
+const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-timeover').classList.contains('hidden')||!$('m-info').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
 
-const LEGAL_TITLES = { privacy:'Privacy Policy', cookie:'Cookie Policy', about:'Chi siamo' };
-function openLegal(tab='privacy') {
-  const key = LEGAL_TITLES[tab] ? tab : 'privacy';
-  $('legal-title').textContent = LEGAL_TITLES[key];
+const INFO_TITLES = { guide:'🛋️ Guida — Divano Basket', faq:'❓ Domande Frequenti', legal:'⚖️ Note Legali & Info' };
+function setLegalSub(sub='privacy') {
+  const key = ['privacy','cookie','about'].includes(sub) ? sub : 'privacy';
   ['privacy','cookie','about'].forEach(k => $('legal-'+k).classList.toggle('hidden', k !== key));
   document.querySelectorAll('.legal-tab').forEach(b => b.classList.toggle('active', b.dataset.ltab === key));
-  $('m-legal').classList.remove('hidden');
 }
-function closeLegal() {
-  $('m-legal').classList.add('hidden');
-  if (['#privacy-policy','#cookie-policy','#chi-siamo'].includes(location.hash)) {
+function openInfo(tab='guide', legalSub=null) {
+  const key = INFO_TITLES[tab] ? tab : 'guide';
+  $('info-modal-title').textContent = INFO_TITLES[key];
+  ['guide','faq','legal'].forEach(k => $('info-tab-'+k).classList.toggle('hidden', k !== key));
+  document.querySelectorAll('.itab').forEach(b => {
+    const act = b.dataset.itab === key;
+    b.classList.toggle('active', act);
+    b.setAttribute('aria-selected', String(act));
+  });
+  if (key === 'legal' && legalSub) setLegalSub(legalSub);
+  $('info-body').scrollTop = 0;
+  $('m-info').classList.remove('hidden');
+}
+function closeInfo() {
+  $('m-info').classList.add('hidden');
+  if (['#guida','#faq','#privacy-policy','#cookie-policy','#chi-siamo'].includes(location.hash)) {
     history.replaceState(null, '', location.pathname + location.search);
   }
 }
-document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLegal(a.dataset.legal); }));
-document.querySelectorAll('.legal-tab').forEach(b => b.addEventListener('click', () => openLegal(b.dataset.ltab)));
-$('x-legal').addEventListener('click', closeLegal);
-$('m-legal').addEventListener('click', e => { if (e.target === $('m-legal')) closeLegal(); });
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('m-legal').classList.contains('hidden')) closeLegal(); });
-function syncLegalHash() {
-  if (location.hash === '#privacy-policy') openLegal('privacy');
-  else if (location.hash === '#cookie-policy') openLegal('cookie');
-  else if (location.hash === '#chi-siamo') openLegal('about');
+$('b-info').onclick = () => { sfx.init(); sfx.click(false); openInfo('guide'); };
+$('x-info').addEventListener('click', closeInfo);
+$('m-info').addEventListener('click', e => { if (e.target === $('m-info')) closeInfo(); });
+document.querySelectorAll('.itab').forEach(b => b.addEventListener('click', () => { sfx.init(); sfx.click(false); openInfo(b.dataset.itab); }));
+document.querySelectorAll('.legal-tab').forEach(b => b.addEventListener('click', () => { sfx.init(); sfx.click(false); setLegalSub(b.dataset.ltab); }));
+document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openInfo('legal', a.dataset.legal); }));
+addEventListener('keydown', e => { if (e.key === 'Escape' && !$('m-info').classList.contains('hidden')) closeInfo(); });
+function syncInfoHash() {
+  if (location.hash === '#guida') openInfo('guide');
+  else if (location.hash === '#faq') openInfo('faq');
+  else if (location.hash === '#privacy-policy') openInfo('legal', 'privacy');
+  else if (location.hash === '#cookie-policy') openInfo('legal', 'cookie');
+  else if (location.hash === '#chi-siamo') openInfo('legal', 'about');
 }
-addEventListener('hashchange', syncLegalHash);
-syncLegalHash();
+addEventListener('hashchange', syncInfoHash);
+syncInfoHash();
+
+// Blocco totale dello scroll touch su iOS Safari / Android Chrome durante il gioco (consente lo scroll solo dentro i modali aperti)
+document.addEventListener('touchmove', e => {
+  if (!modalOpen()) { e.preventDefault(); return; }
+  const tgt = e.target && e.target.closest ? e.target.closest('.scontent, .info-body') : null;
+  if (!tgt) e.preventDefault();
+}, { passive: false });
 
 function skipShot() {
   if (st.phase!=='flying' || ph.scored) return;
