@@ -16,18 +16,20 @@
     :root {
       --ink:#241c15; --muted:#6c5b4b; --surf:rgba(252,248,242,.88); --solid:#fcf8f2;
       --bdr:rgba(74,53,35,.15); --acc:#c9643b; --acc2:#a54b27; --sage:#387555; --gold:#d4931d; --wind:#2b7b94;
+      --ad-banner-h: 0px;
     }
     *,*::before,*::after { box-sizing:border-box; -webkit-tap-highlight-color:transparent; -webkit-touch-callout:none; user-select:none; -webkit-user-select:none; }
-    html,body,#app { margin:0; padding:0; width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:#e8dcc8; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); touch-action:none; }
-    #app { position:fixed; inset:0; }
+    html,body { margin:0; padding:0; width:100%; height:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:#1a1d24; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; color:var(--ink); touch-action:none; }
+    /* Contenitore di gioco ridimensionato dinamicamente per non sovrapporsi mai al banner AdMob in basso */
+    #app { position:fixed; top:0; left:0; right:0; bottom:var(--ad-banner-h, 0px); overflow:hidden; background:#e8dcc8; }
     #game-canvas { display:block; width:100%; height:100%; touch-action:none; cursor:grab; }
     #game-canvas.dragging { cursor:grabbing; }
-    #finger-trail { position:fixed; inset:0; width:100%; height:100%; pointer-events:none; z-index:8; }
-    #skip-flash { position:fixed; inset:0; background:rgba(255,250,240,.55); opacity:0; pointer-events:none; z-index:9; }
+    #finger-trail { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; z-index:8; }
+    #skip-flash { position:absolute; inset:0; background:rgba(255,250,240,.55); opacity:0; pointer-events:none; z-index:9; }
     #skip-flash.go { animation:sflash .16s ease-out; }
     @keyframes sflash { 0%{opacity:.8} 100%{opacity:0} }
     .hidden { display:none !important; }
-    #hud { position:fixed; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:grid; grid-template-columns:1fr auto 1fr; align-items:start; gap:6px; pointer-events:none; z-index:20; }
+    #hud { position:absolute; top:max(12px,env(safe-area-inset-top)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:grid; grid-template-columns:1fr auto 1fr; align-items:start; gap:6px; pointer-events:none; z-index:20; }
     .hud-g { display:flex; align-items:center; gap:6px; min-width:0; }
     .hud-r { justify-content:flex-end; }
     .pill { background:var(--surf); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--bdr); border-radius:14px; padding:6px 10px; box-shadow:0 4px 14px rgba(32,20,10,.14); display:flex; flex-direction:column; line-height:1.1; transition:transform .18s; }
@@ -44,13 +46,14 @@
     .w-arr { font-size:17px; font-weight:900; color:var(--wind); }
     .wind.off .w-arr,.wind.off .val { color:var(--muted); font-size:14px; }
     .coins { flex-direction:row; align-items:center; gap:6px; padding:9px 12px; }
-    .sub-hud { position:fixed; top:calc(max(12px,env(safe-area-inset-top)) + 56px); left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:none; z-index:19; }
+    .sub-hud { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 56px); left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:none; z-index:19; }
     .chip { background:rgba(34,25,18,.8); color:#ffe7a8; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
     .chip.curve { background:rgba(43,123,148,.92); color:#fff; }
-    .toast { position:fixed; top:calc(max(12px,env(safe-area-inset-top)) + 86px); left:50%; transform:translateX(-50%); background:rgba(30,22,16,.84); color:#fdf8f0; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; pointer-events:none; z-index:18; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
-    .hint { position:fixed; left:50%; bottom:20%; transform:translateX(-50%); color:#fffbf5; text-shadow:0 2px 10px rgba(24,14,6,.65); font-size:12.5px; font-weight:700; pointer-events:none; z-index:15; text-align:center; transition:opacity .25s; }
+    .toast { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 86px); left:50%; transform:translateX(-50%); background:rgba(30,22,16,.84); color:#fdf8f0; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; pointer-events:none; z-index:18; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
+    .hint { position:absolute; left:50%; bottom:20%; transform:translateX(-50%); color:#fffbf5; text-shadow:0 2px 10px rgba(24,14,6,.65); font-size:12.5px; font-weight:700; pointer-events:none; z-index:15; text-align:center; transition:opacity .25s; }
     .hint.fade { opacity:0; }
-    .controls { position:fixed; bottom:max(14px,env(safe-area-inset-bottom)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:flex; justify-content:space-between; align-items:center; pointer-events:none; z-index:25; }
+    .controls { position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:flex; justify-content:space-between; align-items:center; pointer-events:none; z-index:25; }
+    body.has-ad-banner .controls { bottom:10px; }
     .cluster { display:flex; align-items:center; gap:8px; }
     .ibtn { pointer-events:auto; position:relative; width:46px; height:46px; border-radius:15px; border:1px solid var(--bdr); background:var(--surf); backdrop-filter:blur(10px); color:var(--ink); font-size:19px; box-shadow:0 4px 14px rgba(32,20,10,.14); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
     .ibtn.shop { background:var(--acc); color:#fff; border-color:rgba(255,255,255,.22); }
@@ -58,15 +61,15 @@
     .qdot { width:7px; height:7px; border-radius:50%; background:var(--sage); }
     .qbtn.fluid .qdot { background:var(--gold); }
     .ndot { position:absolute; top:6px; right:6px; width:9px; height:9px; border-radius:50%; background:#ffd166; border:2px solid var(--acc); }
-    #float { position:fixed; inset:0; pointer-events:none; overflow:hidden; z-index:30; }
+    #float { position:absolute; inset:0; pointer-events:none; overflow:hidden; z-index:30; }
     .fmsg { position:absolute; left:50%; top:42%; transform:translate(-50%,-50%); font-weight:900; font-size:23px; white-space:nowrap; color:#fff; text-shadow:0 3px 14px rgba(20,12,5,.6); animation:frise 1.25s ease-out forwards; }
     .fmsg.swish { font-size:25px; color:#ffe37b; }
     .fmsg.bank { font-size:25px; color:#9bf6ff; }
     .fmsg.mult { font-size:18px; color:#ffd39b; }
     .fmsg.miss { font-size:18px; color:#ffebe0; }
     @keyframes frise { 0%{opacity:0;transform:translate(-50%,-20%) scale(.75)} 20%{opacity:1;transform:translate(-50%,-60%) scale(1.06)} 100%{opacity:0;transform:translate(-50%,-145%) scale(.96)} }
-    .backdrop { position:fixed; inset:0; background:rgba(24,17,11,.5); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:14px; z-index:50; }
-    .sheet { width:100%; max-width:460px; max-height:calc(100dvh - max(24px,env(safe-area-inset-top)) - max(24px,env(safe-area-inset-bottom))); display:flex; flex-direction:column; background:var(--solid); border:1px solid var(--bdr); border-radius:22px; padding:16px; box-shadow:0 18px 48px rgba(24,15,8,.3); }
+    .backdrop { position:absolute; inset:0; background:rgba(24,17,11,.5); backdrop-filter:blur(6px); display:flex; align-items:center; justify-content:center; padding:14px; z-index:50; }
+    .sheet { width:100%; max-width:460px; max-height:calc(100% - max(24px,env(safe-area-inset-top)) - 16px); display:flex; flex-direction:column; background:var(--solid); border:1px solid var(--bdr); border-radius:22px; padding:16px; box-shadow:0 18px 48px rgba(24,15,8,.3); }
     .sheet.sm { max-width:380px; text-align:center; }
     .mhead { display:flex; align-items:center; justify-content:space-between; margin-bottom:12px; }
     .mhead h2 { margin:0; font-size:19px; font-weight:800; }
@@ -106,7 +109,68 @@
     .mrow.done .mfill { background:var(--sage); }
     .chest { display:flex; align-items:center; justify-content:space-between; gap:10px; background:#fff7e6; border:1.5px solid rgba(212,147,29,.35); border-radius:14px; padding:10px 12px; text-align:left; }
     .linkbtn { border:none; background:none; color:var(--muted); font-size:12.5px; font-weight:700; padding:8px; cursor:pointer; margin-top:4px; }
-    @media (max-width:767px), (max-aspect-ratio:1/1) { #hud{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));gap:4px;grid-template-columns:minmax(0,auto) 1fr minmax(0,auto)} .hud-g{gap:4px} .pill{padding:3.5px 6px;border-radius:10px;background:rgba(252,248,242,.78)} .lbl{font-size:7.5px;margin-bottom:1px} .val{font-size:13px} .wind{justify-self:center;min-width:62px;padding:3.5px 7px} .wind .lbl{display:none} .wind.off .val{font-size:12px} .coins{padding:6px 8px;gap:4px} .sub-hud{top:calc(max(6px,env(safe-area-inset-top)) + 42px)} .toast{top:calc(max(6px,env(safe-area-inset-top)) + 68px);font-size:11px;padding:4px 10px} .controls{bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))} .ibtn{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(252,248,242,.8)} .ibtn.shop{background:var(--acc)} .qbtn{height:34px;padding:0 9px;border-radius:10px;font-size:10.5px;background:rgba(252,248,242,.8)} .hint{bottom:29%;font-size:12px} .sheet{padding:12px;border-radius:18px} .grid{gap:7px} .card{padding:8px} .tab{font-size:11px} }
+
+    /* ==================== GOOGLE ADMOB BANNER & TEST REWARDED OVERLAY ==================== */
+    #admob-banner-slot {
+      position:fixed; left:0; right:0; bottom:0;
+      height:var(--ad-banner-h, 0px);
+      background:#1a1d24;
+      border-top:1px solid rgba(255,255,255,.12);
+      display:flex; align-items:center; justify-content:center;
+      z-index:70; overflow:hidden;
+      color:#f1f5f9;
+    }
+    body.admob-web-sim.has-ad-banner #app { bottom:calc(var(--ad-banner-h, 0px) + env(safe-area-inset-bottom)); }
+    body.admob-web-sim.has-ad-banner #admob-banner-slot { height:calc(var(--ad-banner-h, 0px) + env(safe-area-inset-bottom)); padding-bottom:env(safe-area-inset-bottom); }
+    .admob-test-banner {
+      display:flex; align-items:center; justify-content:center; gap:10px;
+      width:100%; max-width:468px; height:50px; padding:0 12px;
+      background:linear-gradient(90deg,#242936,#1e2430);
+      border:1px solid rgba(255,255,255,.12); border-radius:8px;
+      font-size:11.5px;
+    }
+    .admob-badge {
+      background:#fbbc04; color:#1f1f1f; font-size:9.5px; font-weight:900;
+      padding:2px 6px; border-radius:4px; letter-spacing:.05em; flex-shrink:0;
+    }
+    .admob-meta { display:flex; flex-direction:column; min-width:0; text-align:left; line-height:1.2; }
+    .admob-meta strong { font-size:12px; color:#fff; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+    .admob-meta span { font-size:10px; color:#94a3b8; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+
+    /* Simulatore Full-Screen Rewarded Video (solo in browser; in app nativa gira l'SDK AdMob) */
+    #admob-reward-sim {
+      position:fixed; inset:0; z-index:120;
+      background:radial-gradient(circle at 50% 30%, #243044, #0d1117 75%);
+      color:#fff; display:flex; flex-direction:column; justify-content:space-between;
+      padding:max(16px,env(safe-area-inset-top)) 16px max(18px,env(safe-area-inset-bottom));
+    }
+    .adsim-top { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+    .adsim-close {
+      border:1px solid rgba(255,255,255,.25); background:rgba(255,255,255,.1); color:#fff;
+      border-radius:999px; padding:7px 14px; font-size:12px; font-weight:800; cursor:pointer;
+    }
+    .adsim-close.ready { background:#22c55e; border-color:#22c55e; color:#052e16; }
+    .adsim-center { text-align:center; max-width:360px; margin:auto; }
+    .adsim-icon { font-size:52px; margin-bottom:10px; }
+    .adsim-center h3 { margin:0 0 8px; font-size:20px; }
+    .adsim-center p { margin:0 0 18px; font-size:13px; color:#cbd5e1; line-height:1.45; }
+    .adsim-bar { width:100%; height:8px; background:rgba(255,255,255,.15); border-radius:999px; overflow:hidden; margin-bottom:10px; }
+    .adsim-fill { height:100%; width:0%; background:linear-gradient(90deg,#fbbc04,#34a853); transition:width .12s linear; }
+    .adsim-status { font-size:12.5px; font-weight:700; color:#fde68a; }
+    .adsim-unit { font-size:10.5px; color:#64748b; text-align:center; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; }
+
+    @media (max-width:767px), (max-aspect-ratio:1/1) {
+      #hud{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));gap:4px;grid-template-columns:minmax(0,auto) 1fr minmax(0,auto)}
+      .hud-g{gap:4px} .pill{padding:3.5px 6px;border-radius:10px;background:rgba(252,248,242,.78)} .lbl{font-size:7.5px;margin-bottom:1px} .val{font-size:13px}
+      .wind{justify-self:center;min-width:62px;padding:3.5px 7px} .wind .lbl{display:none} .wind.off .val{font-size:12px}
+      .coins{padding:6px 8px;gap:4px} .sub-hud{top:calc(max(6px,env(safe-area-inset-top)) + 42px)}
+      .toast{top:calc(max(6px,env(safe-area-inset-top)) + 68px);font-size:11px;padding:4px 10px}
+      .controls{bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
+      body.has-ad-banner .controls { bottom:8px; }
+      .ibtn{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(252,248,242,.8)} .ibtn.shop{background:var(--acc)}
+      .qbtn{height:34px;padding:0 9px;border-radius:10px;font-size:10.5px;background:rgba(252,248,242,.8)}
+      .hint{bottom:29%;font-size:12px} .sheet{padding:12px;border-radius:18px} .grid{gap:7px} .card{padding:8px} .tab{font-size:11px}
+    }
     @media (max-width:399px) { .pill{padding:3px 5.5px} .val{font-size:12.5px} .wind{min-width:58px} .em{width:28px;height:28px;font-size:15px} .cname{font-size:12px} .ibtn{width:38px;height:38px} }
   </style>
 </head>
@@ -165,19 +229,88 @@
     </div>
   </div>
 
+  <!-- Pop-up Rewarded Ad quando si sbaglia con serie attiva (streak > 0) -->
   <div id="m-sc" class="backdrop hidden">
     <div class="sheet sm">
-      <div class="lbl" style="color:var(--acc);margin-bottom:6px">🛋️ SECONDA CHANCE</div>
-      <h2 id="sc-title" style="margin:0 0 6px">Allungati sul Divano!</h2>
+      <div class="lbl" style="color:var(--acc);margin-bottom:6px">🎬 ANNUNCIO CON PREMIO</div>
+      <h2 id="sc-title" style="margin:0 0 6px">Mantieni la tua Serie!</h2>
       <p id="sc-txt" class="cdesc" style="font-size:13.5px;margin:0 0 14px"></p>
-      <button id="b-sc-ok" class="abtn buy" style="padding:11px;font-size:14px">Salva Serie (1/1)</button>
+      <button id="b-sc-ok" class="abtn buy" style="padding:11px;font-size:13.5px">🎬 Guarda video per mantenere la serie</button>
       <button id="b-sc-no" class="linkbtn">Ricomincia da 0</button>
     </div>
   </div>
 </div>
 
+<!-- Spazio ancorato in basso per il Banner Google AdMob (non si sovrappone mai a #app) -->
+<div id="admob-banner-slot" class="hidden" aria-label="Banner pubblicitario Google AdMob"></div>
+
+<!-- Simulatore Rewarded Video per test nel browser (nascosto in app nativa Android/iOS) -->
+<div id="admob-reward-sim" class="hidden" role="dialog" aria-modal="true" aria-label="Google AdMob Test Rewarded Ad">
+  <div class="adsim-top">
+    <span class="admob-badge">TEST AD · REWARDED</span>
+    <button id="adsim-close" class="adsim-close">✕ Chiudi (senza premio)</button>
+  </div>
+  <div class="adsim-center">
+    <div class="adsim-icon">🎬</div>
+    <h3>Google AdMob — Video Premio (Test)</h3>
+    <p>In app Android/iOS questo schermo viene sostituito automaticamente dall'SDK nativo Google AdMob. Chiudi prima della fine per testare l'azzeramento serie, oppure attendi la fine per attivare <code>onUserEarnedReward</code>.</p>
+    <div class="adsim-bar"><div id="adsim-fill" class="adsim-fill"></div></div>
+    <div id="adsim-status" class="adsim-status">Premio tra 5s...</div>
+  </div>
+  <div id="adsim-unit" class="adsim-unit"></div>
+</div>
+
 <script type="module">
 import * as THREE from 'three';
+
+/* ==================== GOOGLE ADMOB CONFIGURATION & CONTROLLER ==================== */
+// Usa gli ID di test ufficiali di Google AdMob per testare in sicurezza senza rischio di ban.
+// Prima di pubblicare su Play Store / App Store:
+//   1) Imposta `useTestIds: false`
+//   2) Sostituisci [INSERISCI_APP_ID], [INSERISCI_ID_BANNER] e [INSERISCI_ID_REWARDED]
+//   3) Aggiorna anche AndroidManifest.xml (Android) e Info.plist (iOS) con il tuo vero App ID.
+const ADMOB_CONFIG = {
+  useTestIds: true,
+  test: {
+    android: {
+      appId: 'ca-app-pub-3940256099942544~3347511713',
+      bannerId: 'ca-app-pub-3940256099942544/9214589741',   // Google Test Adaptive Banner (Android)
+      rewardedId: 'ca-app-pub-3940256099942544/5224354917', // Google Test Rewarded Video (Android)
+    },
+    ios: {
+      appId: 'ca-app-pub-3940256099942544~1458002511',
+      bannerId: 'ca-app-pub-3940256099942544/2934735716',   // Google Test Banner (iOS)
+      rewardedId: 'ca-app-pub-3940256099942544/1712485313', // Google Test Rewarded Video (iOS)
+    },
+  },
+  production: {
+    android: {
+      appId: '[INSERISCI_APP_ID]',
+      bannerId: '[INSERISCI_ID_BANNER]',
+      rewardedId: '[INSERISCI_ID_REWARDED]',
+    },
+    ios: {
+      appId: '[INSERISCI_APP_ID]',
+      bannerId: '[INSERISCI_ID_BANNER]',
+      rewardedId: '[INSERISCI_ID_REWARDED]',
+    },
+  },
+};
+
+function detectAdMobPlatform() {
+  const cap = window.Capacitor;
+  if (cap && typeof cap.getPlatform === 'function') {
+    const p = cap.getPlatform();
+    if (p === 'ios' || p === 'android') return p;
+  }
+  return /iPad|iPhone|iPod/i.test(navigator.userAgent) ? 'ios' : 'android';
+}
+
+function getActiveAdIds() {
+  const plat = detectAdMobPlatform();
+  const bucket = ADMOB_CONFIG.useTestIds ? ADMOB_CONFIG.test : ADMOB_CONFIG.production;
+  return { platform: plat, ...bucket[plat] };
+}
 
 /* ==================== DATA & STORAGE ==================== */
 const KEY = 'paper_toss_salotto_standalone_v2';
@@ -252,7 +385,7 @@ function streakMult(s) { return s>=12?5:s>=9?4:s>=6?3:s>=3?2:1; }
 
 /* ==================== PROCEDURAL WEB AUDIO ==================== */
 const sfx = {
-  ctx:null, noise:null, fanG:null, fanNG:null, fanOsc:null, fanF:null, wind:0,
+  ctx:null, noise:null, fanG:null, fanNG:null, fanOsc:null, fanF:null, wind:0, adMuted:false,
   init() {
     if (this.ctx) { if (this.ctx.state==='suspended') this.ctx.resume().catch(()=>{}); return; }
     const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
@@ -268,11 +401,22 @@ const sfx = {
     n.connect(bf); bf.connect(ng); ng.connect(this.ctx.destination); n.start();
     this.fanOsc=o; this.fanF=bf; this.fanG=g; this.fanNG=ng; this.setWind(this.wind);
   },
-  ready() { if (!save.audio) return false; if (!this.ctx) this.init(); return Boolean(this.ctx); },
+  setAdMute(muted) {
+    this.adMuted = Boolean(muted);
+    if (!this.ctx || !this.fanG) return;
+    if (this.adMuted) {
+      const t = this.ctx.currentTime;
+      this.fanG.gain.setTargetAtTime(.0001, t, .04);
+      this.fanNG.gain.setTargetAtTime(.0001, t, .04);
+    } else {
+      this.setWind(this.wind);
+    }
+  },
+  ready() { if (!save.audio || this.adMuted) return false; if (!this.ctx) this.init(); return Boolean(this.ctx); },
   setWind(w) {
     this.wind = Math.max(0, w); if (!this.ctx || !this.fanG) return;
     const t = this.ctx.currentTime, k = Math.min(1, this.wind/2.5);
-    if (!save.audio || k<=.01) { this.fanG.gain.setTargetAtTime(.0001,t,.15); this.fanNG.gain.setTargetAtTime(.0001,t,.15); return; }
+    if (!save.audio || this.adMuted || k<=.01) { this.fanG.gain.setTargetAtTime(.0001,t,.15); this.fanNG.gain.setTargetAtTime(.0001,t,.15); return; }
     this.fanOsc.frequency.setTargetAtTime(58+k*32,t,.2); this.fanF.frequency.setTargetAtTime(260+k*300,t,.2);
     this.fanG.gain.setTargetAtTime(.014+k*.032,t,.18); this.fanNG.gain.setTargetAtTime(.01+k*.04,t,.18);
   },
@@ -520,11 +664,9 @@ function buildRoom(roomId) {
     const bw=woodTex('#c89f6d','#9b7447'), bamM=new THREE.MeshStandardMaterial({map:bw.map,bumpMap:bw.bump,bumpScale:.008,roughness:.45});
     const sageM=new THREE.MeshStandardMaterial({color:0x5c8f83,roughness:.95}), terM=new THREE.MeshStandardMaterial({color:0xd47654,roughness:.95}), tpM=new THREE.MeshStandardMaterial({color:0xfdfcf9,roughness:.92});
 
-    // Bath mat
     addBox(envGroup,1.46,.022,1.18,new THREE.MeshStandardMaterial({color:0xe9e2d4,roughness:.96}),0,.011,-.46,false);
     addBox(envGroup,1.32,.005,.06,sageM,0,.023,-.94,false); addBox(envGroup,1.32,.005,.06,sageM,0,.023,.02,false);
 
-    // Foreground "Seduto sul Water" rim + bamboo caddy + interactive TP roll & soap bottle
     const wc=new THREE.Group(); wc.position.set(0,0,1.72);
     const wcb=new THREE.Mesh(new THREE.CylinderGeometry(.24,.19,.38,20),cerM); wcb.position.y=.19; wc.add(wcb);
     const wcr=new THREE.Mesh(new THREE.TorusGeometry(.24,.048,12,24),cerM); wcr.rotation.x=Math.PI/2; wcr.scale.set(1.05,1.28,1); wcr.position.set(0,.41,-.08); wc.add(wcr);
@@ -543,7 +685,6 @@ function buildRoom(roomId) {
     const phn=addBox(cd,.072,.01,.135,new THREE.MeshStandardMaterial({color:0x1e252e,roughness:.25,metalness:.5}),-.19,.495,.06); phn.rotation.y=.26;
     envGroup.add(cd);
 
-    // Vanity + sink + backlit mirror (flush at z=-2.18)
     const vn=new THREE.Group(); vn.position.set(-.56,0,-1.89);
     addBox(vn,1.24,.78,.58,bamM,0,.39,0); addBox(vn,1.28,.045,.62,cerM,0,.802,.01);
     addBox(vn,.24,.016,.028,chrM,0,.62,.31,false); addBox(vn,.24,.016,.028,chrM,0,.26,.31,false);
@@ -557,7 +698,6 @@ function buildRoom(roomId) {
     addBox(mir,.72,.042,.065,new THREE.MeshStandardMaterial({color:0xfff8e8,emissive:0xffe4b3,emissiveIntensity:.95}),0,.53,.035,false);
     envGroup.add(mir);
 
-    // Bathroom shelf (flush at z=-2.18) with towels + TP pyramid + shampoo
     const bs=new THREE.Group(); bs.position.set(.92,0,-1.91);
     [[-.46,1.88],[.46,1.88]].forEach(([x,h])=>[-.22,.22].forEach(z=>addBox(bs,.03,h,.03,chrM,x,h/2,z)));
     addBox(bs,.96,.04,.5,bamM,0,.16,0); addBox(bs,.96,.04,.5,bamM,0,.78,0); addBox(bs,.96,.04,.5,bamM,0,1.34,0);
@@ -566,7 +706,6 @@ function buildRoom(roomId) {
     const sh1=new THREE.Mesh(new THREE.CylinderGeometry(.032,.034,.16,12),new THREE.MeshStandardMaterial({color:0x3f88c5})); sh1.position.set(-.34,1.44,-.08); bs.add(sh1);
     envGroup.add(bs);
 
-    // Heated towel rail + frosted window + laundry hamper
     const rl=new THREE.Group(); rl.position.set(-1.79,.96,-.92);
     addBox(rl,.03,.92,.03,chrM,.04,0,-.26,false); addBox(rl,.03,.92,.03,chrM,.04,0,.26,false);
     for (let i=0;i<5;i++) addBox(rl,.02,.02,.52,chrM,.04,-.32+i*.16,0,false);
@@ -635,7 +774,6 @@ function buildRoom(roomId) {
     envGroup.add(wg);
     addBox(envGroup,2.94,.016,2.14,new THREE.MeshStandardMaterial({map:rugTex('ufficio'),roughness:.94}),.02,.008,-.85,false);
 
-    // Foreground office desk
     const fd=new THREE.Group(); fd.position.set(0,0,1.98);
     addBox(fd,1.72,.055,.8,walM,0,.472,0); addBox(fd,.92,.006,.42,new THREE.MeshStandardMaterial({color:0x28323e,roughness:.82}),-.1,.503,.02,false);
     [[-.72,-.28],[.72,-.28],[-.72,.28],[.72,.28]].forEach(([x,z])=>addBox(fd,.04,.45,.04,stM,x,.225,z));
@@ -651,7 +789,6 @@ function buildRoom(roomId) {
     const stk=addBox(fd,.09,.016,.09,new THREE.MeshStandardMaterial({color:0xfde047,roughness:.8}),.52,.508,-.1); stk.rotation.y=.22;
     envGroup.add(fd);
 
-    // Executive desk + glowing monitor + docs + swivel chair (shifted left!)
     const ex=new THREE.Group(); ex.position.set(-1.05,0,-2.56);
     addBox(ex,1.92,.055,.92,oakM,0,.715,0); addBox(ex,.045,.7,.84,stM,-.9,.35,0); addBox(ex,.045,.7,.84,stM,.9,.35,0);
     const mon=new THREE.Group(); mon.position.set(.18,.742,-.18); mon.rotation.y=-.16;
@@ -670,7 +807,6 @@ function buildRoom(roomId) {
     addBox(ch,.48,.08,.46,chM,0,.44,0); addBox(ch,.44,.52,.075,chM,0,.74,-.21);
     envGroup.add(ch);
 
-    // Archive shelf + pedestal + side desk + whiteboard + clock + ficus
     const sh=new THREE.Group(); sh.position.set(1.26,0,-2.75);
     [[-.78,1.56],[-.02,2.18],[.78,2.18]].forEach(([x,h])=>[-.25,.25].forEach(z=>addBox(sh,.036,h,.036,stM,x,h/2,z)));
     addBox(sh,1.56,.84,.024,stM,0,.42,-.265,false); addBox(sh,.8,.66,.024,stM,.38,1.13,-.265,false);
@@ -732,7 +868,6 @@ function buildRoom(roomId) {
     return;
   }
 
-  // Default: SALOTTO
   scene.background = new THREE.Color(0xead8c0); scene.fog = new THREE.Fog(0xead8c0, 8.2, 16.5);
   hemi.color.setHex(0xfff6e8); hemi.groundColor.setHex(0xa07e5d); hemi.intensity=.94;
   sun.color.setHex(0xffe4bc); sun.intensity=1.56; sun.position.set(-4.8,4.7,1.7);
@@ -757,7 +892,6 @@ function buildRoom(roomId) {
   const wt=woodTex('#7a4e30','#4d2d18'), walM=new THREE.MeshStandardMaterial({map:wt.map,bumpMap:wt.bump,bumpScale:.01,roughness:.44,metalness:.06});
   const oakM=new THREE.MeshStandardMaterial({color:0xb88656,roughness:.52}), metM=new THREE.MeshStandardMaterial({color:0x26282c,roughness:.36,metalness:.65});
 
-  // Coffee table + interactive mug & remote
   const ct=new THREE.Group(); ct.position.set(0,0,1.98);
   addBox(ct,1.56,.055,.78,walM,0,.472,0); addBox(ct,1.58,.024,.8,new THREE.MeshStandardMaterial({color:0x7a4e30,roughness:.36}),0,.448,0,false);
   addBox(ct,1.24,.024,.48,walM,0,.16,0,false);
@@ -776,7 +910,6 @@ function buildRoom(roomId) {
   const mag=addBox(ct,.24,.014,.3,new THREE.MeshStandardMaterial({color:0xd4764c,roughness:.65}),-.56,.507,-.14,false); mag.rotation.y=-.14;
   envGroup.add(ct);
 
-  // Sofa, bookshelf, pouf, desk, lamp, plant, wall art (all flush to z=-3.02!)
   const sf=new THREE.Group(); sf.position.set(-1.02,0,-2.56);
   const bc=boucleTex('#2c5b69','#1f4450'), sM=new THREE.MeshStandardMaterial({map:bc.map,bumpMap:bc.bump,bumpScale:.016,roughness:.9});
   addBox(sf,2.02,.17,.88,sM,0,.24,0); [-.44,.44].forEach(x=>addBox(sf,.86,.15,.78,sM,x,.39,.03));
@@ -900,7 +1033,6 @@ function setBinSkin(skin) {
 setBinSkin(save.eqSkin);
 const bin = { pos:TARGETS[0].pos.clone(), target:TARGETS[0], rs:1.18, wob:0, cel:0, anim:{on:false,t:0,from:new THREE.Vector3(),to:new THREE.Vector3()} };
 
-// Obstacles: Robot & Cat
 const robotMesh = new THREE.Mesh(new THREE.CylinderGeometry(.22,.23,.09,18), new THREE.MeshStandardMaterial({color:0x25282e,roughness:.35,metalness:.4}));
 robotMesh.position.y=.045; robotMesh.visible=false; scene.add(robotMesh);
 const robot = { on:false, cx:0, z:-.6, range:.82, ph:0, sp:1.25, pos:new THREE.Vector3(), cd:0 };
@@ -933,7 +1065,6 @@ let projMesh = null, popT = 1;
 function spawnProj() { if (projMesh) scene.remove(projMesh); projMesh=makeProjMesh(save.eqItem); projMesh.position.copy(SPAWN); scene.add(projMesh); popT=0; }
 spawnProj();
 
-// Wind-coherent 11-orb trajectory preview
 const aimG = new THREE.Group(); aimG.visible=false; scene.add(aimG);
 const aimColA = new THREE.Color(0xfff5dc), aimColB = new THREE.Color(0x6ee7ff), aimColF = new THREE.Color(0xff9b3d), aimTmp = new THREE.Color();
 const aimDots = Array.from({length:11},(_,i)=>{
@@ -944,7 +1075,6 @@ const aimDots = Array.from({length:11},(_,i)=>{
   aimG.add(g); return { g, cm, hm };
 });
 
-// 3D Ball Flight Trail (pooled, fire/special/normal)
 const bTrailGeo = new THREE.SphereGeometry(.032,7,7);
 const bTrailPool = Array.from({length:20},()=>{
   const mat=new THREE.MeshBasicMaterial({color:0xfff5e0,transparent:true,opacity:0,depthWrite:false});
@@ -975,7 +1105,7 @@ function updateBallTrail(dt) {
 }
 
 /* ==================== PHYSICS ENGINE ==================== */
-const st = { streak:0, score:0, swStreak:0, scUsed:false, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false };
+const st = { streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
 const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
@@ -1072,7 +1202,6 @@ function stepPhysics(dt) {
       }
     }
 
-    // Floor, room walls (swept anti-tunneling back wall) & furniture
     if (ph.pos.y<r) { ph.pos.y=r; if (ph.vel.y<0) { const onR=onRugAt(ph.pos.x,ph.pos.z), mt=onR?'soft':'wood', imp=-ph.vel.y; ph.vel.y=imp*item.rest*SURF[mt].b; if (ph.vel.y<.28) ph.vel.y=0; ph.vel.x*=onR?.65:.8; ph.vel.z*=onR?.65:.8; ph.flr=true; if (imp>.5&&ph.t-ph.sndT>.09){ph.sndT=ph.t;sfx.surf(item.id,imp,mt);} } }
     if (ph.pos.x<bnd.minX+r) { ph.pos.x=bnd.minX+r; ph.vel.x=Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
     if (ph.pos.x>bnd.maxX-r) { ph.pos.x=bnd.maxX-r; ph.vel.x=-Math.abs(ph.vel.x)*item.rest*.95; if (!ph.flr) ph.bank=true; }
@@ -1115,6 +1244,290 @@ function floatMsg(txt,cls='') { const d=document.createElement('div'); d.classNa
 let tmr=null;
 function showToast(txt) { clearTimeout(tmr); if (!txt){$('toast').classList.add('hidden');return;} $('toast').textContent=txt; $('toast').classList.remove('hidden'); tmr=setTimeout(()=>$('toast').classList.add('hidden'),2600); }
 function syncBinScale() { bin.rs = (1 + (save.up.xl||0)*.03) * st.diffScale; }
+
+/* ==================== GOOGLE ADMOB MANAGER (NATIVE CAPACITOR / WEBVIEW / BROWSER TEST) ==================== */
+const admob = {
+  mode: 'web-sim', // 'capacitor' | 'android-bridge' | 'ios-bridge' | 'web-sim'
+  ids: getActiveAdIds(),
+  bannerHeight: 0,
+  rewardReady: false,
+  rewardLoading: false,
+  session: null,
+  simTimer: null,
+
+  setBannerHeight(px) {
+    const h = Math.max(0, Math.round(Number(px) || 0));
+    this.bannerHeight = h;
+    document.documentElement.style.setProperty('--ad-banner-h', h > 0 ? `${h}px` : '0px');
+    document.body.classList.toggle('has-ad-banner', h > 0);
+    // Ridimensiona subito canvas Three.js, camera, finger-trail e controlli
+    requestAnimationFrame(() => applyQuality(false));
+  },
+
+  async init() {
+    this.ids = getActiveAdIds();
+    const cap = window.Capacitor;
+    const capPlugin = cap && cap.isNativePlatform && cap.isNativePlatform() && cap.Plugins && cap.Plugins.AdMob;
+
+    if (capPlugin) {
+      this.mode = 'capacitor';
+      await this.initCapacitor(capPlugin);
+    } else if (window.AndroidAdMob) {
+      this.mode = 'android-bridge';
+      this.initNativeBridge();
+    } else if (window.webkit && window.webkit.messageHandlers && window.webkit.messageHandlers.AdMob) {
+      this.mode = 'ios-bridge';
+      this.initNativeBridge();
+    } else {
+      this.mode = 'web-sim';
+      this.initWebTestSim();
+    }
+  },
+
+  async initCapacitor(plugin) {
+    try {
+      await plugin.initialize({ initializeForTesting: ADMOB_CONFIG.useTestIds });
+
+      // 1) Listener Banner: adatta sempre #app all'altezza reale del banner nativo
+      plugin.addListener('bannerAdSizeChanged', (info) => {
+        const h = info && typeof info.height === 'number' ? info.height : 0;
+        this.setBannerHeight(h);
+      });
+      plugin.addListener('bannerAdLoaded', () => {
+        if (this.bannerHeight === 0) this.setBannerHeight(60);
+      });
+      plugin.addListener('bannerAdFailedToLoad', () => {
+        this.setBannerHeight(0);
+      });
+
+      // 2) Listener Rewarded Video: gestisce onUserEarnedReward e chiusura anticipata
+      plugin.addListener('onRewardedVideoAdLoaded', () => {
+        this.rewardReady = true;
+        this.rewardLoading = false;
+      });
+      plugin.addListener('onRewardedVideoAdFailedToLoad', () => {
+        this.rewardReady = false;
+        this.rewardLoading = false;
+      });
+      plugin.addListener('onRewardedVideoAdReward', (rewardItem) => {
+        this.handleUserEarnedReward(rewardItem);
+      });
+      plugin.addListener('onRewardedVideoAdDismissed', () => {
+        // Piccola finestra (120ms) nel caso l'evento reward arrivi subito dopo dismiss su alcuni device
+        setTimeout(() => this.finalizeRewardSession(false), 120);
+        this.prepareRewarded();
+      });
+      plugin.addListener('onRewardedVideoAdFailedToShow', (err) => {
+        this.finalizeRewardSession(true, err);
+        this.prepareRewarded();
+      });
+
+      // Mostra subito il banner fisso ancorato in basso (BOTTOM_CENTER)
+      await plugin.showBanner({
+        adId: this.ids.bannerId,
+        adSize: 'ADAPTIVE_BANNER',
+        position: 'BOTTOM_CENTER',
+        margin: 0,
+        isTesting: ADMOB_CONFIG.useTestIds,
+      });
+
+      // Precarica il primo annuncio Rewarded
+      await this.prepareRewarded();
+    } catch (err) {
+      console.warn('[AdMob Capacitor] Errore init:', err);
+      this.setBannerHeight(0);
+    }
+  },
+
+  initNativeBridge() {
+    // Espone callback globali per Android WebView (MainActivity.kt) o iOS WKWebView
+    window.AdMobCallbacks = {
+      onBannerSizeChanged: (px) => this.setBannerHeight(px),
+      onRewardedAdLoaded: () => { this.rewardReady = true; this.rewardLoading = false; },
+      onUserEarnedReward: (reward) => this.handleUserEarnedReward(reward),
+      onRewardedAdDismissed: () => this.finalizeRewardSession(false),
+      onRewardedAdFailed: (err) => this.finalizeRewardSession(true, err),
+    };
+    try {
+      if (this.mode === 'android-bridge' && typeof window.AndroidAdMob.init === 'function') {
+        window.AndroidAdMob.init(this.ids.appId, this.ids.bannerId, this.ids.rewardedId, ADMOB_CONFIG.useTestIds);
+      } else if (this.mode === 'ios-bridge') {
+        window.webkit.messageHandlers.AdMob.postMessage({
+          action: 'init',
+          appId: this.ids.appId,
+          bannerId: this.ids.bannerId,
+          rewardedId: this.ids.rewardedId,
+          isTesting: ADMOB_CONFIG.useTestIds,
+        });
+      }
+    } catch (err) {
+      console.warn('[AdMob Bridge] Errore init:', err);
+    }
+  },
+
+  initWebTestSim() {
+    // Banner di test Google AdMob ancorato in basso per l'anteprima nel browser
+    document.body.classList.add('admob-web-sim');
+    const slot = $('admob-banner-slot');
+    slot.innerHTML = `
+      <div class="admob-test-banner">
+        <span class="admob-badge">TEST AD</span>
+        <div class="admob-meta">
+          <strong>Google AdMob Banner (Bottom)</strong>
+          <span>${this.ids.bannerId}</span>
+        </div>
+      </div>`;
+    slot.classList.remove('hidden');
+    // Altezza standard banner 50px + 8px padding
+    this.setBannerHeight(58);
+    this.rewardReady = true;
+  },
+
+  async prepareRewarded() {
+    if (this.rewardLoading) return;
+    if (this.mode === 'capacitor') {
+      const plugin = window.Capacitor.Plugins.AdMob;
+      this.rewardLoading = true;
+      this.rewardReady = false;
+      try {
+        await plugin.prepareRewardVideoAd({
+          adId: this.ids.rewardedId,
+          isTesting: ADMOB_CONFIG.useTestIds,
+        });
+        this.rewardReady = true;
+      } catch (err) {
+        console.warn('[AdMob] Errore precaricamento Rewarded:', err);
+        this.rewardReady = false;
+      } finally {
+        this.rewardLoading = false;
+      }
+    } else if (this.mode === 'android-bridge' && window.AndroidAdMob && typeof window.AndroidAdMob.prepareRewarded === 'function') {
+      window.AndroidAdMob.prepareRewarded(this.ids.rewardedId);
+    } else if (this.mode === 'web-sim') {
+      this.rewardReady = true;
+    }
+  },
+
+  handleUserEarnedReward(reward) {
+    if (!this.session || this.session.finished) return;
+    // Verifica che il premio sia valido (amount > 0 se presente)
+    const ok = !reward || reward.amount === undefined || Number(reward.amount) > 0;
+    if (!ok) return;
+    if (!this.session.earned) {
+      this.session.earned = true;
+      if (typeof this.session.onUserEarnedReward === 'function') {
+        this.session.onUserEarnedReward(reward || { type: 'keep_streak', amount: 1 });
+      }
+    }
+  },
+
+  finalizeRewardSession(failed, error) {
+    if (!this.session || this.session.finished) return;
+    const s = this.session;
+    s.finished = true;
+    this.session = null;
+    if (this.simTimer) { clearInterval(this.simTimer); this.simTimer = null; }
+    $('admob-reward-sim').classList.add('hidden');
+    sfx.setAdMute(false);
+
+    if (failed) {
+      if (typeof s.onFailed === 'function') s.onFailed(error || 'Ad failed');
+    } else {
+      if (typeof s.onDismissed === 'function') s.onDismissed(Boolean(s.earned));
+    }
+  },
+
+  async showRewarded({ onUserEarnedReward, onDismissed, onFailed }) {
+    if (this.session && !this.session.finished) return;
+    this.session = { earned: false, finished: false, onUserEarnedReward, onDismissed, onFailed };
+    sfx.setAdMute(true);
+
+    if (this.mode === 'capacitor') {
+      const plugin = window.Capacitor.Plugins.AdMob;
+      try {
+        if (!this.rewardReady) {
+          await this.prepareRewarded();
+        }
+        if (!this.rewardReady) {
+          this.finalizeRewardSession(true, 'Rewarded ad not ready');
+          return;
+        }
+        this.rewardReady = false;
+        // NOTA: non facciamo `await` bloccante su showRewardVideoAd per evitare hang su chiusura anticipata:
+        // la chiusura viene sempre gestita dagli eventi `onRewardedVideoAdReward` e `onRewardedVideoAdDismissed`.
+        plugin.showRewardVideoAd()
+          .then((rewardItem) => {
+            if (rewardItem && Number(rewardItem.amount) > 0) this.handleUserEarnedReward(rewardItem);
+          })
+          .catch((err) => {
+            this.finalizeRewardSession(true, err);
+          });
+      } catch (err) {
+        this.finalizeRewardSession(true, err);
+      }
+      return;
+    }
+
+    if (this.mode === 'android-bridge') {
+      try {
+        window.AndroidAdMob.showRewardedAd();
+      } catch (err) {
+        this.finalizeRewardSession(true, err);
+      }
+      return;
+    }
+
+    if (this.mode === 'ios-bridge') {
+      try {
+        window.webkit.messageHandlers.AdMob.postMessage({ action: 'showRewardedAd' });
+      } catch (err) {
+        this.finalizeRewardSession(true, err);
+      }
+      return;
+    }
+
+    // Modalità Web Test Simulator: simula un video Rewarded di 5 secondi con opzione di chiusura anticipata
+    this.openWebRewardSim();
+  },
+
+  openWebRewardSim() {
+    const overlay = $('admob-reward-sim');
+    const closeBtn = $('adsim-close');
+    const fill = $('adsim-fill');
+    const status = $('adsim-status');
+    $('adsim-unit').textContent = `Unit ID: ${this.ids.rewardedId} · App ID: ${this.ids.appId}`;
+
+    const durationMs = 5000;
+    const startedAt = performance.now();
+    fill.style.width = '0%';
+    status.textContent = 'Premio tra 5s...';
+    closeBtn.className = 'adsim-close';
+    closeBtn.textContent = '✕ Chiudi (senza premio)';
+    overlay.classList.remove('hidden');
+
+    closeBtn.onclick = () => {
+      this.finalizeRewardSession(false);
+    };
+
+    if (this.simTimer) clearInterval(this.simTimer);
+    this.simTimer = setInterval(() => {
+      const elapsed = performance.now() - startedAt;
+      const pct = Math.min(100, (elapsed / durationMs) * 100);
+      fill.style.width = `${pct.toFixed(1)}%`;
+      const rem = Math.max(0, Math.ceil((durationMs - elapsed) / 1000));
+      if (elapsed >= durationMs) {
+        clearInterval(this.simTimer);
+        this.simTimer = null;
+        status.textContent = '✓ Premio sbloccato! (onUserEarnedReward)';
+        closeBtn.className = 'adsim-close ready';
+        closeBtn.textContent = '✓ Chiudi e mantieni la serie';
+        this.handleUserEarnedReward({ type: 'keep_streak', amount: 1 });
+      } else {
+        status.textContent = `Premio tra ${rem}s...`;
+      }
+    }, 100);
+  },
+};
 
 function updHud() {
   $('h-streak').textContent=st.streak; $('h-score').textContent=st.score; $('h-rec').textContent=save.bestScore;
@@ -1210,23 +1623,48 @@ function nextTarget() {
 }
 
 function handleMiss() {
-  if (st.streak>=5 && !st.scUsed) {
-    st.phase='sc'; st.scTimer=6;
-    $('sc-title').textContent = SC_TITLES[save.eqRoom] || SC_TITLES.salotto;
-    $('sc-txt').innerHTML = `Non perdere la tua serie di <strong>${st.streak}</strong> canestri · <strong>${st.score}</strong> punti.`;
-    $('b-sc-no').textContent = 'Ricomincia da 0 (6)';
+  // Se il giocatore ha una serie attiva (streak > 0), offri il video Rewarded per mantenerla
+  if (st.streak > 0) {
+    st.pendingRestore = { streak: st.streak, score: st.score, swStreak: st.swStreak };
+    st.phase = 'sc';
+    st.scTimer = 8;
+    $('sc-title').textContent = SC_TITLES[save.eqRoom] || 'Mantieni la tua Serie!';
+    const canLabel = st.streak === 1 ? 'canestro' : 'canestri';
+    $('sc-txt').innerHTML = `Non perdere la tua serie di <strong>${st.streak}</strong> ${canLabel} · <strong>${st.score}</strong> punti.`;
+    const okBtn = $('b-sc-ok');
+    okBtn.disabled = false;
+    okBtn.textContent = '🎬 Guarda video per mantenere la serie';
+    const noBtn = $('b-sc-no');
+    noBtn.disabled = false;
+    noBtn.textContent = 'Ricomincia da 0 (8)';
     $('m-sc').classList.remove('hidden');
     return;
   }
   resetMiss();
 }
+
 function resetMiss() {
   if (st.streak>0) floatMsg('Serie azzerata','miss');
-  st.streak=0; st.score=0; st.swStreak=0; st.scUsed=false; st.specialNext=false; st.wSpd=0; sfx.setWind(0);
+  st.streak=0; st.score=0; st.swStreak=0; st.specialNext=false; st.pendingRestore=null; st.wSpd=0; sfx.setWind(0);
   robot.on=cat.on=robotMesh.visible=catMesh.visible=false;
   let tg = bin.target;
   if (st.tIdx>=3 && TARGETS.length) { st.tIdx=Math.floor(Math.random()*Math.min(3,TARGETS.length)); tg=TARGETS[st.tIdx]; bin.target=tg; bin.anim={on:true,t:0,from:bin.pos.clone(),to:tg.pos.clone()}; }
   applyDiffToTarget(tg); updHud(); resetReady();
+}
+
+function restoreStreakAfterReward() {
+  const snap = st.pendingRestore;
+  if (snap) {
+    st.streak = snap.streak;
+    st.score = snap.score;
+    st.swStreak = snap.swStreak;
+    st.pendingRestore = null;
+  }
+  sfx.score(true, false);
+  haptic([18, 30, 26]);
+  floatMsg('SERIE SALVATA! 🎬', 'swish');
+  updHud();
+  resetReady();
 }
 
 // Shop & Missions modals
@@ -1303,8 +1741,44 @@ $('x-miss').onclick=()=>$('m-miss').classList.add('hidden');
 $('b-chest').onclick=()=>{ save.missions.claimed=true; save.coins+=100; persist(); sfx.score(true,false); updHud(); renderMiss(); floatMsg('BAULE +100 🪙','swish'); };
 $('b-audio').onclick=()=>{ sfx.init(); save.audio=!save.audio; sfx.setWind(st.wSpd); persist(); updHud(); };
 $('b-qual').onclick=()=>{ save.qual=save.qual==='high'?'fluid':'high'; persist(); applyQuality(false); };
-$('b-sc-ok').onclick=()=>{ st.scUsed=true; $('m-sc').classList.add('hidden'); floatMsg('SERIE SALVATA! 🛋️','swish'); resetReady(); };
-$('b-sc-no').onclick=()=>{ $('m-sc').classList.add('hidden'); resetMiss(); };
+
+// Pulsante Rewarded Ad: avvia il video e mantiene la serie SOLO se onUserEarnedReward viene attivato
+$('b-sc-ok').onclick = () => {
+  if (st.phase !== 'sc') return;
+  sfx.init();
+  st.phase = 'ad_watching';
+  const okBtn = $('b-sc-ok');
+  const noBtn = $('b-sc-no');
+  okBtn.disabled = true;
+  noBtn.disabled = true;
+  okBtn.textContent = 'Caricamento annuncio...';
+
+  admob.showRewarded({
+    onUserEarnedReward: () => {
+      // Premio confermato dall'SDK Google AdMob: sarà applicato alla chiusura del video
+    },
+    onDismissed: (earned) => {
+      $('m-sc').classList.add('hidden');
+      if (earned) {
+        restoreStreakAfterReward();
+      } else {
+        showToast('Video chiuso prima della fine: serie azzerata');
+        resetMiss();
+      }
+    },
+    onFailed: () => {
+      $('m-sc').classList.add('hidden');
+      showToast('Annuncio non disponibile, riprova più tardi');
+      resetMiss();
+    },
+  });
+};
+
+$('b-sc-no').onclick = () => {
+  if (st.phase !== 'sc') return;
+  $('m-sc').classList.add('hidden');
+  resetMiss();
+};
 
 // Wind-coherent & curve-reactive aim trajectory preview
 function updateAimVis(vel, it, spin) {
@@ -1326,10 +1800,17 @@ function updateAimVis(vel, it, spin) {
   });
 }
 
-// 2D Finger swipe ribbon
+// 2D Finger swipe ribbon (dimensionato al contenitore #app)
 let fFadePts=[], fFadeA=0;
+function getAppSize() {
+  const appEl = $('app');
+  const w = Math.max(1, appEl.clientWidth || innerWidth);
+  const h = Math.max(1, appEl.clientHeight || Math.max(1, innerHeight - admob.bannerHeight));
+  return { w, h };
+}
 function drawFingerTrail() {
-  fCtx.clearRect(0,0,innerWidth,innerHeight);
+  const { w, h } = getAppSize();
+  fCtx.clearRect(0,0,w,h);
   let pts=null, a=0;
   if (drag.on && drag.tr.length>=2) { pts=drag.tr; a=.72; fFadePts=drag.tr.slice(); fFadeA=.65; }
   else if (fFadeA>.01 && fFadePts.length>=2) { pts=fFadePts; a=fFadeA; fFadeA=Math.max(0,fFadeA-.09); }
@@ -1346,7 +1827,7 @@ function drawFingerTrail() {
 // One-Handed Thumb Swipe, Curve Spin & Fast Skip (200ms debounce)
 const SKIP_DEBOUNCE = 200;
 const drag = { on:false, id:null, sx:0, sy:0, tr:[], vel:new THREE.Vector3(), spin:0, ok:false };
-const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden');
+const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
 
 function skipShot() {
   if (st.phase!=='flying' || ph.scored) return;
@@ -1370,7 +1851,8 @@ canvas.addEventListener('pointermove', e => {
   if (!drag.on || e.pointerId!==drag.id) return;
   drag.tr.push({x:e.clientX,y:e.clientY}); if (drag.tr.length>32) drag.tr.shift();
   const dx=e.clientX-drag.sx, dy=e.clientY-drag.sy, up=-dy, it=getItem(save.eqItem);
-  const vh=Math.max(320,innerHeight), vw=Math.max(320,innerWidth), isM=camRig.isMob, minUp=Math.max(14,vh*(isM?.024:.03));
+  const sz = getAppSize();
+  const vh=Math.max(320,sz.h), vw=Math.max(320,sz.w), isM=camRig.isMob, minUp=Math.max(14,vh*(isM?.024:.03));
   if (up<minUp) { drag.ok=false; aimG.visible=false; $('curve-bar').classList.add('hidden'); if(projMesh){projMesh.position.copy(SPAWN);updDropShadow(SPAWN);} return; }
   const maxY=vh*(isM?.30:.40), maxX=isM?Math.min(vw*.42,vh*.30):Math.min(vw*.46,vh*.38);
   const uN=THREE.MathUtils.clamp((up-minUp)/Math.max(70,maxY-minUp),.04,1), hN=THREE.MathUtils.clamp(dx/Math.max(105,maxX),-1.25,1.25), pw=uN*it.pwr;
@@ -1405,7 +1887,8 @@ function applyQuality(snap=false) {
   const hi = save.qual==='high', dpr = Math.min(devicePixelRatio||1, hi?2:1.5);
   renderer.setPixelRatio(dpr);
   const s = hi?1024:512; if (sun.shadow.mapSize.width!==s) { sun.shadow.mapSize.set(s,s); if (sun.shadow.map){sun.shadow.map.dispose();sun.shadow.map=null;} }
-  const w=Math.max(1,innerWidth), h=Math.max(1,innerHeight), asp=w/h;
+  const { w, h } = getAppSize();
+  const asp = w / h;
   const isPort = asp < 1, isMob = isPort || w < 768;
   camRig.isMob=isMob; camRig.isPort=isPort;
   SPAWN.copy(LAYOUT.spawn);
@@ -1429,6 +1912,9 @@ function applyQuality(snap=false) {
 applyQuality(true); addEventListener('resize', ()=>applyQuality(false));
 addEventListener('orientationchange', ()=>{ applyQuality(false); setTimeout(()=>applyQuality(false),140); });
 if (window.visualViewport) window.visualViewport.addEventListener('resize', ()=>applyQuality(false));
+
+// Inizializza Google AdMob (Banner Bottom + precaricamento Rewarded)
+admob.init();
 
 /* ==================== LOOP ==================== */
 const clk = new THREE.Clock(), tmpL = new THREE.Vector3();
@@ -1467,6 +1953,7 @@ syncBinScale(); updHud();
 
   updateBallTrail(dt); drawFingerTrail();
 
+  // Il timer del pop-up scorre solo in fase 'sc' (si ferma durante 'ad_watching')
   if (st.phase==='sc') {
     st.scTimer-=dt; const lb=`Ricomincia da 0 (${Math.max(0,Math.ceil(st.scTimer))})`;
     if ($('b-sc-no').textContent!==lb) $('b-sc-no').textContent=lb;
