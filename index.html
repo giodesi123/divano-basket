@@ -2179,6 +2179,7 @@ const PILE_SLOTS = [
   [-0.040, -0.044, 0.092],
   [ 0.044,  0.040, 0.102],
 ];
+let binPileSeq = 0;
 function depositInBin() {
   if (!projMesh) return;
   while (binPile.length >= MAX_BIN_PILE) {
@@ -2191,7 +2192,7 @@ function depositInBin() {
   const item = ph.item || getItem(save.eqItem);
   const r = item ? item.r : .082;
   const invRs = 1 / Math.max(.5, bin.rs);
-  const slot = PILE_SLOTS[binPile.length % PILE_SLOTS.length];
+  const slot = PILE_SLOTS[(binPileSeq++) % PILE_SLOTS.length];
   const lx = THREE.MathUtils.clamp((ph.pos.x - bin.pos.x) * invRs, -.072, .072);
   const lz = THREE.MathUtils.clamp((ph.pos.z - bin.pos.z) * invRs, -.072, .072);
   const sy = THREE.MathUtils.clamp(ph.pos.y - bin.pos.y, r + .02, BIN_D.h * .65);
@@ -2205,7 +2206,7 @@ function depositInBin() {
 }
 function clearBinPile() {
   while (binPile.length) binPileG.remove(binPile.pop().mesh);
-  st.spotHits = 0;
+  binPileSeq = 0;
 }
 function updateBinPile(dt) {
   if (!binPile.length) return;
@@ -2326,7 +2327,7 @@ function updateBallTrail(dt) {
 
 /* ==================== PHYSICS ENGINE ==================== */
 const TIME_MODE_SEC = 60.0, TIME_SWISH_BONUS = 2.0, TIME_MISS_PENALTY = 2.5;
-const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, lastTickSec:11, spotHits:0, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
+const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
 const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
@@ -2835,18 +2836,10 @@ function rollWind(d) {
   return Math.round((lo + Math.random() * Math.max(0, hi - lo)) * 10) / 10;
 }
 
-function refreshSpotDifficulty() {
-  const d = diffFor(st.streak);
-  st.wSpd = rollWind(d);
-  sfx.setWind(st.wSpd);
-  applyDiffToTarget(bin.target);
-  updHud();
-}
-
 function resetReady() { ph.on=false; resetTableProps(); spawnProj(); st.phase='ready'; }
 
 function onScore(swish, bank) {
-  st.streak++; st.spotHits++; st.swStreak = swish ? st.swStreak+1 : 0; save.totalBasketsMade++;
+  st.streak++; st.swStreak = swish ? st.swStreak+1 : 0; save.totalBasketsMade++;
   if (st.streak>save.bestStreak) save.bestStreak=st.streak;
   const mult = streakMult(st.streak);
   const pts = (bank?30:swish?20:10) * mult;
@@ -2898,7 +2891,6 @@ function onScore(swish, bank) {
 }
 
 function nextTarget() {
-  clearBinPile();
   const d = diffFor(st.streak), pool = d.tier==='easy'?Math.min(3,TARGETS.length):TARGETS.length;
   const c = []; for (let i=0;i<pool;i++) if (i!==st.tIdx) c.push(i);
   st.tIdx = c.length ? c[Math.floor(Math.random()*c.length)] : 0;
@@ -3561,9 +3553,8 @@ syncBinScale(); updHud();
   if (st.phase==='scored_wait') {
     st.pTimer-=dt;
     if (st.pTimer<=0) {
-      const spotLimit = st.mode==='time60' ? 6 : 5;
-      if (st.spotHits >= spotLimit) nextTarget();
-      else { depositInBin(); refreshSpotDifficulty(); }
+      depositInBin();
+      nextTarget();
       resetReady();
     }
   } else if (st.phase==='miss_wait') {
