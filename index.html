@@ -962,6 +962,7 @@ const ROOMS = [
 ];
 const SC_TITLES = { salotto:'Allungati sul Divano!', ufficio:'Allungati sulla Sedia!', bagno:'Sporgiti dal Water!', cucina:'Allungati dal Tavolo!', balcone:'Sporgiti dal Balcone!' };
 const todayKey = () => new Date().toISOString().slice(0,10);
+const MISSION_REWARD = 35;
 function makeMissions(d, ownedItems = ['paper'], ownedRooms = ['salotto'], ownedSkins = ['salotto']) {
   const validItems = ownedItems.length ? ownedItems : ['paper'];
   const validRooms = ownedRooms.length ? ownedRooms : ['salotto'];
@@ -991,7 +992,7 @@ function makeMissions(d, ownedItems = ['paper'], ownedRooms = ['salotto'], owned
     const j = Math.floor(Math.random() * (i + 1));
     [pool[i], pool[j]] = [pool[j], pool[i]];
   }
-  return { date:d, claimed:false, items:pool.slice(0, 3) };
+  return { date:d, claimed:false, poolV:2, items:pool.slice(0, 3) };
 }
 function loadSave() {
   const def = { bestStreak:0, bestScore:0, bestTimeScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey(), ['paper'], ['salotto'], ['salotto']), audio:true, qual:'high' };
@@ -1011,9 +1012,16 @@ function loadSave() {
         if (r.binSkin && !skins.includes(r.binSkin)) skins.push(r.binSkin);
       }
     });
-    const mValid = p.missions && p.missions.date === todayKey() && Array.isArray(p.missions.items) && p.missions.items.length === 3 &&
-      p.missions.items.every(x => (!x.itemId || items.includes(x.itemId)) && (!x.roomId || rooms.includes(x.roomId)));
-    const m = mValid ? p.missions : makeMissions(todayKey(), items, rooms, skins);
+    const pm = p.missions;
+    const isLegacyFixed = Boolean(
+      pm && !pm.poolV && Array.isArray(pm.items) && pm.items.length === 3 &&
+      pm.items[0]?.id === 'sw2' && pm.items[1]?.id === 'bk1' && pm.items[2]?.id === 'wn3'
+    );
+    const mValid = Boolean(
+      pm && !isLegacyFixed && pm.date === todayKey() && Array.isArray(pm.items) && pm.items.length === 3 &&
+      pm.items.every(x => (!x.itemId || items.includes(x.itemId)) && (!x.roomId || rooms.includes(x.roomId)))
+    );
+    const m = mValid ? pm : makeMissions(todayKey(), items, rooms, skins);
     const out = {
       ...def, ...p, totalBasketsMade,
       bestStreak: Math.max(0, Math.floor(Number(p.bestStreak ?? p.best ?? 0) || 0)),
@@ -3392,11 +3400,22 @@ function advanceMissions(ev) {
     } else if (ev.type === 'giftbox') {
       if (m.id === 'box1') m.p++;
     }
-    if (m.p >= m.target) { m.p = m.target; m.done = true; completedNow++; }
+    if (m.p >= m.target) {
+      m.p = m.target;
+      m.done = true;
+      save.coins += MISSION_REWARD;
+      completedNow++;
+    }
   });
   if (completedNow > 0) {
+    const bonus = completedNow * MISSION_REWARD;
+    persist();
+    updHud();
+    if (!$('m-miss').classList.contains('hidden')) renderMiss();
     const allDone = save.missions.items.every(x => x.done) && !save.missions.claimed;
-    showToast(allDone ? '🎁 Tutte le missioni completate! Apri il Baule (+100 🪙)!' : '🎯 Missione completata!');
+    showToast(allDone
+      ? `🎁 Missione completata! +${bonus} 🪙 · Apri il Baule (+100 🪙)!`
+      : `🎯 Missione completata! +${bonus} 🪙`);
   }
 }
 
@@ -3906,7 +3925,10 @@ function renderMiss() {
   const l=$('miss-list'); l.innerHTML='';
   save.missions.items.forEach(m=>{
     const d=document.createElement('div'); d.className='mrow'+(m.done?' done':'');
-    d.innerHTML=`<div class="row" style="justify-content:space-between"><strong style="font-size:12.5px">${m.done?'✓ ':''}${m.title}</strong><span class="cdesc">${m.p}/${m.target}</span></div><div class="mbar"><div class="mfill" style="width:${Math.round(m.p/m.target*100)}%"></div></div>`;
+    const rewBadge = m.done
+      ? `<span class="stag g">✓ +${MISSION_REWARD} 🪙</span>`
+      : `<span class="stag b">+${MISSION_REWARD} 🪙</span>`;
+    d.innerHTML=`<div class="row" style="justify-content:space-between;gap:8px"><strong style="font-size:12.5px;flex:1">${m.done?'✓ ':''}${m.title}</strong><div class="row" style="gap:6px;flex-shrink:0">${rewBadge}<span class="cdesc">${m.p}/${m.target}</span></div></div><div class="mbar"><div class="mfill" style="width:${Math.round(m.p/m.target*100)}%"></div></div>`;
     l.appendChild(d);
   });
   const ok=save.missions.items.every(m=>m.done), b=$('b-chest');
