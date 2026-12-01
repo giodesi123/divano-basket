@@ -79,6 +79,30 @@
     .hint.fade { opacity:0; }
     .controls { position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:flex; justify-content:space-between; align-items:center; pointer-events:none; z-index:25; }
     body.has-ad-banner .controls { bottom:10px; }
+    .cons-bar {
+      position:absolute; right:max(12px,env(safe-area-inset-right));
+      bottom:calc(max(14px,env(safe-area-inset-bottom)) + 54px);
+      display:flex; flex-direction:column; align-items:flex-end; gap:6px;
+      pointer-events:none; z-index:24;
+    }
+    body.has-ad-banner .cons-bar { bottom:64px; }
+    .cbtn {
+      pointer-events:auto; position:relative; height:36px; padding:0 10px;
+      border-radius:12px; border:1.5px solid var(--bdr);
+      background:var(--surf); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px);
+      color:var(--ink); font-size:12px; font-weight:850;
+      display:inline-flex; align-items:center; gap:5px; cursor:pointer;
+      box-shadow:0 4px 12px rgba(32,20,10,.15);
+      transition:transform .12s, opacity .15s, border-color .15s;
+    }
+    .cbtn:active:not(:disabled) { transform:scale(.94); }
+    .cbtn:disabled { opacity:.52; cursor:not-allowed; }
+    .cbtn.armed { background:linear-gradient(135deg,#dffaf0,#b7f5dc); border-color:#26a269; color:#135334; box-shadow:0 4px 14px rgba(38,162,105,.28); }
+    .cbtn.passive { background:linear-gradient(135deg,#eef5ff,#dbeafe); border-color:#3b82f6; color:#1e40af; }
+    .cbtn .ccnt { background:rgba(46,36,28,.12); border-radius:999px; padding:1px 6px; font-size:10.5px; font-weight:900; }
+    .cbtn.armed .ccnt { background:#1f8f5c; color:#fff; }
+    .cbtn.passive .ccnt { background:#2563eb; color:#fff; }
+    .cqty { display:inline-block; background:#edf7f1; color:#1e6a44; border:1px solid rgba(56,117,85,.25); font-size:10px; font-weight:900; padding:1.5px 7px; border-radius:999px; }
     .cluster { display:flex; align-items:center; gap:8px; }
     .ibtn { pointer-events:auto; position:relative; width:46px; height:46px; border-radius:15px; border:1px solid var(--bdr); background:var(--surf); backdrop-filter:blur(10px); color:var(--ink); font-size:19px; box-shadow:0 4px 14px rgba(32,20,10,.14); display:inline-flex; align-items:center; justify-content:center; cursor:pointer; }
     .ibtn.shop { background:var(--acc); color:#fff; border-color:rgba(255,255,255,.22); }
@@ -491,6 +515,8 @@
   <button id="rec-share-bar" class="rec-share hidden" aria-label="Condividi nuovo record">🏆 Nuovo Record! <span>📤 Condividi</span></button>
   <div id="float"></div>
   <div id="hint" class="hint">↑<br/>Trascina in alto (o curva per l'effetto)</div>
+
+  <div id="cons-bar" class="cons-bar hidden" aria-label="Consumabili tattici rapidi"></div>
 
   <div class="controls">
     <div class="cluster">
@@ -960,6 +986,12 @@ const ROOMS = [
   { id:'cucina', name:'Cucina', emoji:'🍳', req:ROOM_UNLOCKS.cucina, binSkin:'vintage', desc:'Isola in legno, piano cottura, frigorifero e mensole con barattoli' },
   { id:'balcone', name:'Balcone', emoji:'🌿', req:ROOM_UNLOCKS.balcone, binSkin:'basket', desc:'Terrazza luminosa all\'aperto con ringhiera, piante e brezza vivace' },
 ];
+const CONS = [
+  { id:'calmWind', name:'Calma Vento', emoji:'🍃', price:80, rarity:'comune', tags:[['1 Lancio','w'],['Vento: 0','g']], desc:'Azzera completamente il vento per 1 lancio. Perfetto contro le raffiche in serie alta!' },
+  { id:'wideBin', name:'Cestino Allargato', emoji:'🎯', price:100, rarity:'raro', tags:[['1 Lancio','p'],['Imboccatura +14%','g']], desc:'Allarga del +14% il diametro del cestino per 1 solo lancio, ideale sui piani difficili.' },
+  { id:'extraTime', name:'Tempo Extra +10s', emoji:'⏱️', price:100, rarity:'raro', tags:[['Solo Sfida 60s','b'],['Max 1x a partita','w']], desc:'Aggiunge +10,0s al cronometro in Sfida 60s (utilizzabile 1 sola volta per partita).' },
+  { id:'shield', name:'Scudo Serie', emoji:'🛡️', price:200, rarity:'epico', tags:[['Solo Classica','p'],['Salva 1 Errore','g']], desc:'Salva automaticamente serie e punteggio al prossimo errore in Classica senza guardare video!' },
+];
 const SC_TITLES = { salotto:'Allungati sul Divano!', ufficio:'Allungati sulla Sedia!', bagno:'Sporgiti dal Water!', cucina:'Allungati dal Tavolo!', balcone:'Sporgiti dal Balcone!' };
 const todayKey = () => new Date().toISOString().slice(0,10);
 const MISSION_REWARD = 35;
@@ -995,7 +1027,8 @@ function makeMissions(d, ownedItems = ['paper'], ownedRooms = ['salotto'], owned
   return { date:d, claimed:false, poolV:2, items:pool.slice(0, 3) };
 }
 function loadSave() {
-  const def = { bestStreak:0, bestScore:0, bestTimeScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey(), ['paper'], ['salotto'], ['salotto']), audio:true, qual:'high' };
+  const defCons = { calmWind:0, shield:0, wideBin:0, extraTime:0 };
+  const def = { bestStreak:0, bestScore:0, bestTimeScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', cons:{ ...defCons }, missions:makeMissions(todayKey(), ['paper'], ['salotto'], ['salotto']), audio:true, qual:'high' };
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem('paper_toss_salotto_standalone_v1');
     if (!raw) return def;
@@ -1012,6 +1045,10 @@ function loadSave() {
         if (r.binSkin && !skins.includes(r.binSkin)) skins.push(r.binSkin);
       }
     });
+    const cons = { ...defCons };
+    if (p.cons && typeof p.cons === 'object') {
+      Object.keys(defCons).forEach(k => { cons[k] = Math.max(0, Math.floor(Number(p.cons[k] ?? 0) || 0)); });
+    }
     const pm = p.missions;
     const isLegacyFixed = Boolean(
       pm && !pm.poolV && Array.isArray(pm.items) && pm.items.length === 3 &&
@@ -1023,7 +1060,7 @@ function loadSave() {
     );
     const m = mValid ? pm : makeMissions(todayKey(), items, rooms, skins);
     const out = {
-      ...def, ...p, totalBasketsMade,
+      ...def, ...p, totalBasketsMade, cons,
       bestStreak: Math.max(0, Math.floor(Number(p.bestStreak ?? p.best ?? 0) || 0)),
       bestScore: Math.max(0, Math.floor(Number(p.bestScore ?? 0) || 0)),
       bestTimeScore: Math.max(0, Math.floor(Number(p.bestTimeScore ?? 0) || 0)),
@@ -1167,6 +1204,7 @@ const sfx = {
   skip() { this.tone(520,230,.08,.07,'triangle',0); this.tone(340,190,.065,.05,'sine',.04); },
   roomUnlock() { [523,659,784,1047].forEach((f,i)=>this.tone(f,f,.16,.1,'triangle',i*.08)); },
   timeBonus() { this.tone(740,988,.11,.1,'triangle',0); this.tone(988,1318,.16,.11,'triangle',.06); },
+  shieldSave() { [440, 554, 659, 880].forEach((f,i)=>this.tone(f, f*1.02, .22, .11, 'sine', i*.05)); },
   timePenalty() { this.tone(280,175,.14,.1,'sawtooth',0); },
   timeTick(urgent=false) { this.tone(urgent?880:660,urgent?760:600,.045,.06,'sine',0); },
   timeUp() { [659,523,440,330].forEach((f,i)=>this.tone(f,f*.96,.22,.12,'triangle',i*.09)); },
@@ -2695,7 +2733,7 @@ function updateBounceRings(dt) {
 
 /* ==================== PHYSICS ENGINE ==================== */
 const TIME_MODE_SEC = 60.0, TIME_SWISH_BONUS = 2.0, TIME_MISS_PENALTY = 2.5;
-const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, newClassicRec:false, runBanks:0, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
+const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, newClassicRec:false, runBanks:0, activeCalm:false, savedWind:null, activeWide:false, extraTimeUsedThisRun:false, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
 const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, rimAssistFx:false, bombed:false, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
@@ -2978,7 +3016,7 @@ function camKick(sh=.012, fk=0) { camRig.shake=Math.min(.032,Math.max(camRig.sha
 function floatMsg(txt,cls='') { const d=document.createElement('div'); d.className='fmsg '+cls; d.textContent=txt; $('float').appendChild(d); setTimeout(()=>d.remove(),1300); }
 let tmr=null;
 function showToast(txt) { clearTimeout(tmr); if (!txt){$('toast').classList.add('hidden');return;} $('toast').textContent=txt; $('toast').classList.remove('hidden'); tmr=setTimeout(()=>$('toast').classList.add('hidden'),2600); }
-function syncBinScale() { bin.rs = st.diffScale; }
+function syncBinScale() { bin.rs = st.diffScale * (st.activeWide ? 1.14 : 1); }
 
 /* ==================== GOOGLE ADMOB MANAGER (NATIVE CAPACITOR / WEBVIEW / BROWSER TEST) ==================== */
 const admob = {
@@ -3308,6 +3346,120 @@ function updHud() {
   const canShop = (hasLocked && save.coins>=GIFT_BOX_PRICE) || SKINS.some(s=>!save.skins.includes(s.id)&&save.coins>=s.price);
   $('d-shop').classList.toggle('hidden', !canShop);
   updTimerUI();
+  renderConsBar();
+}
+
+function consumeThrowBuffs(restoreWind = false) {
+  let changed = false;
+  if (st.activeCalm) {
+    st.activeCalm = false;
+    if (restoreWind && st.savedWind !== null) {
+      st.wSpd = st.savedWind;
+      sfx.setWind(st.wSpd);
+    }
+    st.savedWind = null;
+    changed = true;
+  }
+  if (st.activeWide) {
+    st.activeWide = false;
+    syncBinScale();
+    changed = true;
+  }
+  return changed;
+}
+
+function renderConsBar() {
+  const bar = $('cons-bar');
+  if (!bar) return;
+  const locked = st.phase !== 'ready' || bin.anim.on || modalOpen();
+  const btns = [];
+
+  if (save.cons.calmWind > 0 || st.activeCalm) {
+    const armed = st.activeCalm;
+    btns.push({
+      id:'calmWind', emoji:'🍃', label: armed ? 'Vento 0' : '', count: armed ? 'ATTIVO' : `x${save.cons.calmWind}`,
+      cls: armed ? 'armed' : '', disabled: locked || armed, title:'Calma Vento (1 lancio)'
+    });
+  }
+  if (save.cons.wideBin > 0 || st.activeWide) {
+    const armed = st.activeWide;
+    btns.push({
+      id:'wideBin', emoji:'🎯', label: armed ? '+14%' : '', count: armed ? 'ATTIVO' : `x${save.cons.wideBin}`,
+      cls: armed ? 'armed' : '', disabled: locked || armed, title:'Cestino Allargato +14% (1 lancio)'
+    });
+  }
+  if (st.mode === 'time60' && !st.tOver && !st.extraTimeUsedThisRun && save.cons.extraTime > 0) {
+    btns.push({
+      id:'extraTime', emoji:'⏱️', label:'+10s', count: `x${save.cons.extraTime}`,
+      cls:'', disabled: locked, title:'Tempo Extra +10s (1 volta per partita)'
+    });
+  }
+  if (st.mode === 'classic' && save.cons.shield > 0) {
+    btns.push({
+      id:'shield', emoji:'🛡️', label:'', count: `x${save.cons.shield}`,
+      cls:'passive', disabled: locked, title:'Scudo Serie attivo (salva automaticamente il prossimo errore)'
+    });
+  }
+
+  bar.classList.toggle('hidden', btns.length === 0);
+  bar.innerHTML = '';
+  btns.forEach(b => {
+    const el = document.createElement('button');
+    el.className = 'cbtn' + (b.cls ? ' ' + b.cls : '');
+    el.disabled = b.disabled;
+    el.title = b.title;
+    el.setAttribute('aria-label', b.title);
+    el.innerHTML = `<span>${b.emoji}</span>${b.label ? `<span>${b.label}</span>` : ''}<span class="ccnt">${b.count}</span>`;
+    el.onclick = () => activateConsumable(b.id);
+    bar.appendChild(el);
+  });
+}
+
+function activateConsumable(id) {
+  if (st.phase !== 'ready' || bin.anim.on || modalOpen()) return;
+  sfx.init();
+  if (id === 'shield') {
+    sfx.click(false);
+    showToast(`🛡️ Scudo Serie attivo (x${save.cons.shield}): salverà la tua serie al prossimo errore!`);
+    return;
+  }
+  if (id === 'calmWind') {
+    if (st.activeCalm || save.cons.calmWind <= 0) return;
+    if (st.wSpd <= .05) { sfx.click(false); showToast('🍃 Il vento è già calmo!'); return; }
+    save.cons.calmWind--;
+    st.activeCalm = true;
+    st.savedWind = st.wSpd;
+    st.wSpd = 0;
+    sfx.setWind(0);
+    sfx.timeBonus(); haptic(16);
+    floatMsg('VENTO CALMO! 🍃', 'tbon');
+    persist(); updHud();
+    return;
+  }
+  if (id === 'wideBin') {
+    if (st.activeWide || save.cons.wideBin <= 0) return;
+    save.cons.wideBin--;
+    st.activeWide = true;
+    syncBinScale();
+    bin.wob = .32;
+    _ringP.set(bin.pos.x, bin.pos.y + BIN_D.h + .012, bin.pos.z);
+    spawnBounceRing(_ringP, 0, 1, 0, 0x7ef7b8, 1.65, .42);
+    sfx.timeBonus(); haptic(18);
+    floatMsg('CESTINO +14%! 🎯', 'swish');
+    persist(); updHud();
+    return;
+  }
+  if (id === 'extraTime') {
+    if (st.mode !== 'time60' || st.tOver || st.extraTimeUsedThisRun || save.cons.extraTime <= 0) return;
+    save.cons.extraTime--;
+    st.extraTimeUsedThisRun = true;
+    st.tLeft += 10.0;
+    if (st.tLeft > 10) st.lastTickSec = 11;
+    flashTimer('bon');
+    sfx.timeBonus(); haptic([18, 25, 24]);
+    floatMsg('+10s ⏱', 'tbon');
+    persist(); updHud();
+  }
 }
 
 function applyDiffToTarget(tg) {
@@ -3330,7 +3482,14 @@ function rollWind(d) {
   return Math.round((lo + Math.random() * Math.max(0, hi - lo)) * 10) / 10;
 }
 
-function resetReady() { ph.on=false; resetTableProps(); spawnProj(); st.phase='ready'; }
+function resetReady() {
+  ph.on=false;
+  consumeThrowBuffs(false);
+  resetTableProps();
+  spawnProj();
+  st.phase='ready';
+  renderConsBar();
+}
 
 const SHARE_URL = 'https://divano-basket.vercel.app/';
 let recShareTmr = null, recShareSnap = null;
@@ -3505,6 +3664,7 @@ function endTimeMode() {
   $('curve-bar').classList.add('hidden');
   canvas.classList.remove('dragging');
   hideRecShareBar();
+  consumeThrowBuffs(false);
   trailClear(); clearBinPile();
   st.wSpd = 0; sfx.setWind(0);
   if (st.score > save.bestTimeScore) { save.bestTimeScore = st.score; st.newTimeRec = true; }
@@ -3529,8 +3689,9 @@ function switchMode(mode, force=false) {
   hideRecShareBar();
   drag.on = false; aimG.visible = false; $('curve-bar').classList.add('hidden'); canvas.classList.remove('dragging');
   st.mode = mode;
-  st.tLeft = TIME_MODE_SEC; st.tOver = false; st.tBaskets = 0; st.tSwishes = 0; st.newTimeRec = false; st.newClassicRec = false; st.runBanks = 0; st.lastTickSec = 11;
+  st.tLeft = TIME_MODE_SEC; st.tOver = false; st.tBaskets = 0; st.tSwishes = 0; st.newTimeRec = false; st.newClassicRec = false; st.runBanks = 0; st.extraTimeUsedThisRun = false; st.lastTickSec = 11;
   st.streak = 0; st.score = 0; st.swStreak = 0; st.specialNext = false; st.pendingRestore = null;
+  consumeThrowBuffs(false);
   st.wSpd = rollWind(diffFor(0)); sfx.setWind(st.wSpd);
   clearBinPile();
   st.tIdx = 0; bin.target = TARGETS[0]; bin.pos.copy(TARGETS[0].pos); bin.anim.on = false;
@@ -3542,6 +3703,7 @@ function switchMode(mode, force=false) {
 function handleMiss() {
   if (st.mode === 'time60') {
     if (st.tOver) return;
+    consumeThrowBuffs(true);
     st.tLeft = Math.max(0, st.tLeft - TIME_MISS_PENALTY);
     flashTimer('pen');
     sfx.timePenalty(); haptic(16);
@@ -3552,9 +3714,25 @@ function handleMiss() {
     resetReady();
     return;
   }
+  // Modalità Classica: se il giocatore ha uno Scudo Serie, salva automaticamente serie e punteggio
+  if (st.streak > 0 && save.cons.shield > 0) {
+    save.cons.shield--;
+    consumeThrowBuffs(true);
+    sfx.shieldSave();
+    camKick(.015, -2.4);
+    haptic([20, 28, 36]);
+    _ringP.set(SPAWN.x, SPAWN.y, SPAWN.z);
+    spawnBounceRing(_ringP, 0, 1, 0, 0x60a5fa, 1.8, .44);
+    floatMsg('🛡️ SCUDO SERIE ATTIVATO!', 'swish');
+    persist();
+    updHud();
+    resetReady();
+    return;
+  }
   // Modalità Classica: se il giocatore ha una serie attiva (streak > 0), offri il video Rewarded per mantenerla
   if (st.streak > 0) {
     hideRecShareBar();
+    consumeThrowBuffs(true);
     st.pendingRestore = { streak: st.streak, score: st.score, swStreak: st.swStreak, runBanks: st.runBanks, newClassicRec: st.newClassicRec };
     st.phase = 'sc';
     st.scTimer = 8;
@@ -3569,6 +3747,7 @@ function handleMiss() {
     noBtn.disabled = false;
     noBtn.textContent = 'Ricomincia da 0 (8)';
     $('m-sc').classList.remove('hidden');
+    updHud();
     return;
   }
   resetMiss();
@@ -3577,6 +3756,7 @@ function handleMiss() {
 function resetMiss() {
   if (st.streak>0) floatMsg('Serie azzerata','miss');
   hideRecShareBar();
+  consumeThrowBuffs(false);
   st.streak=0; st.score=0; st.swStreak=0; st.runBanks=0; st.newClassicRec=false; st.specialNext=false; st.pendingRestore=null;
   st.wSpd = rollWind(diffFor(0)); sfx.setWind(st.wSpd);
   clearBinPile();
@@ -3828,6 +4008,48 @@ function renderShop() {
     }
     body.appendChild(gb);
 
+    // Sezione Consumabili Tattici (acquistabili in qualsiasi momento con badge quantità posseduta)
+    const clbl = document.createElement('div');
+    clbl.className = 'seclbl';
+    const totCons = Object.values(save.cons).reduce((a, b) => a + b, 0);
+    clbl.innerHTML = `<span>⚡ Consumabili Tattici · Uso Rapido</span><span>Posseduti: ${totCons}</span>`;
+    body.appendChild(clbl);
+
+    const cg = document.createElement('div'); cg.className = 'grid';
+    CONS.forEach(c => {
+      const qty = save.cons[c.id] || 0;
+      const d = document.createElement('div');
+      d.className = `card r-${c.rarity}` + (lastPopId === 'cons:' + c.id ? ' pop-in' : '');
+      const tagsHtml = `<div class="tags">${c.tags.map(([t, cls]) => `<span class="stag ${cls}">${t}</span>`).join('')}</div>`;
+      d.innerHTML = `
+        <div>
+          <div class="ctop">
+            <span class="em">${c.emoji}</span>
+            <div class="cmeta">
+              <span class="cname">${c.name}</span>
+              <span class="cqty">Posseduti: ${qty}</span>
+            </div>
+          </div>
+        </div>
+        ${tagsHtml}
+        <div class="cdesc">${c.desc}</div>`;
+      const b = document.createElement('button');
+      b.className = 'abtn buy';
+      b.textContent = `Compra · ${c.price} 🪙`;
+      b.disabled = save.coins < c.price;
+      b.onclick = () => {
+        sfx.init(); sfx.click(true); haptic(16);
+        save.coins -= c.price;
+        save.cons[c.id] = (save.cons[c.id] || 0) + 1;
+        lastPopId = 'cons:' + c.id;
+        persist(); updHud(); renderShop();
+        showToast(`${c.emoji} ${c.name} acquistato (x${save.cons[c.id]})! Attivalo dalla barra in partita`);
+      };
+      d.appendChild(b);
+      cg.appendChild(d);
+    });
+    body.appendChild(cg);
+
     const lbl = document.createElement('div');
     lbl.className = 'seclbl';
     lbl.innerHTML = `<span>Collezione Palline · Svelate &amp; Misteriose</span><span>${save.items.length}/${ITEMS.length}</span>`;
@@ -3907,7 +4129,7 @@ function renderShop() {
         if (r.binSkin && !save.skins.includes(r.binSkin)) save.skins.push(r.binSkin);
         if (['salotto','ufficio','bagno'].includes(save.eqSkin)) { save.eqSkin = r.binSkin; setBinSkin(r.binSkin); }
         buildRoom(r.id); SPAWN.copy(LAYOUT.spawn); fan.position.set(-LAYOUT.fanX, 0, LAYOUT.fanZ); fan.visible = !LAYOUT.outdoor;
-        clearBinPile();
+        clearBinPile(); consumeThrowBuffs(false);
         st.tIdx = 0; bin.target = TARGETS[0]; bin.pos.copy(TARGETS[0].pos); bin.anim.on = false;
         st.wSpd = rollWind(diffFor(st.streak)); sfx.setWind(st.wSpd);
         applyDiffToTarget(TARGETS[0]); applyQuality(true); trailClear(); resetReady();
@@ -3934,13 +4156,13 @@ function renderMiss() {
   const ok=save.missions.items.every(m=>m.done), b=$('b-chest');
   b.textContent=save.missions.claimed?'Riscattato':ok?'Apri +100 🪙':'+100 🪙'; b.disabled=!ok||save.missions.claimed;
 }
-$('b-shop').onclick=()=>{ sfx.init(); sfx.click(); renderShop(); $('s-body').scrollTop=0; $('m-shop').classList.remove('hidden'); };
-$('x-shop').onclick=()=>{ sfx.click(false); $('m-shop').classList.add('hidden'); };
-$('b-gift-ok').onclick=()=>{ sfx.click(false); $('m-gift').classList.add('hidden'); };
+$('b-shop').onclick=()=>{ sfx.init(); sfx.click(); renderShop(); $('s-body').scrollTop=0; $('m-shop').classList.remove('hidden'); renderConsBar(); };
+$('x-shop').onclick=()=>{ sfx.click(false); $('m-shop').classList.add('hidden'); renderConsBar(); };
+$('b-gift-ok').onclick=()=>{ sfx.click(false); $('m-gift').classList.add('hidden'); renderConsBar(); };
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ sfx.init(); sfx.click(false); st.tab=b.dataset.t; renderShop(); $('s-body').scrollTop=0; });
-$('b-miss').onclick=()=>{ sfx.init(); sfx.click(); renderMiss(); $('m-miss').classList.remove('hidden'); };
-$('x-miss').onclick=()=>$('m-miss').classList.add('hidden');
-$('m-miss').addEventListener('click', e => { if (e.target === $('m-miss')) $('m-miss').classList.add('hidden'); });
+$('b-miss').onclick=()=>{ sfx.init(); sfx.click(); renderMiss(); $('m-miss').classList.remove('hidden'); renderConsBar(); };
+$('x-miss').onclick=()=>{ $('m-miss').classList.add('hidden'); renderConsBar(); };
+$('m-miss').addEventListener('click', e => { if (e.target === $('m-miss')) { $('m-miss').classList.add('hidden'); renderConsBar(); } });
 $('b-chest').onclick=()=>{ save.missions.claimed=true; save.coins+=100; persist(); sfx.score(true,false); updHud(); renderMiss(); floatMsg('BAULE +100 🪙','swish'); };
 $('b-audio').onclick=()=>{ sfx.init(); save.audio=!save.audio; sfx.setWind(st.wSpd); persist(); updHud(); };
 $('b-qual').onclick=()=>{ save.qual=save.qual==='high'?'fluid':'high'; persist(); applyQuality(false); };
@@ -4148,7 +4370,7 @@ function endDrag(e) {
   Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, rimAssistFx:false, bombed:false, stuck:0 });
   ph.pos.copy(projMesh?projMesh.position:SPAWN); ph.anchor.copy(ph.pos); ph.vel.copy(v); ph.av.set(-6,sp*10,-sp*6);
   st.launchAt = performance.now(); trailStart();
-  sfx.throwSnd(it.id, Math.abs(sp)); haptic(12); camKick(.004,.9); st.phase='flying';
+  sfx.throwSnd(it.id, Math.abs(sp)); haptic(12); camKick(.004,.9); st.phase='flying'; renderConsBar();
   if (!st.skipHinted && save.totalBasketsMade<6) { st.skipHinted=true; setTimeout(()=>{ if (st.phase==='ready') showToast('👆 Tocca durante il volo per saltare un tiro sbagliato'); },1800); }
 }
 canvas.addEventListener('pointerup', endDrag);
@@ -4200,7 +4422,7 @@ syncBinScale(); updHud();
     bin.anim.t+=dt; const p=Math.min(1,bin.anim.t/.42), e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;
     bin.pos.lerpVectors(bin.anim.from,bin.anim.to,e);
     binGroup.position.set(bin.pos.x,bin.pos.y+Math.sin(p*Math.PI)*.45,bin.pos.z);
-    if (p>=1) { bin.anim.on=false; bin.pos.copy(bin.anim.to); }
+    if (p>=1) { bin.anim.on=false; bin.pos.copy(bin.anim.to); renderConsBar(); }
   } else binGroup.position.copy(bin.pos);
   binGroup.scale.set(bin.rs,1,bin.rs);
   updateBinPile(dt);
