@@ -50,10 +50,20 @@
     .w-arr { font-size:17px; font-weight:900; color:var(--wind); }
     .wind.off .w-arr,.wind.off .val { color:var(--muted); font-size:14px; }
     .coins { flex-direction:row; align-items:center; gap:6px; padding:9px 12px; }
-    .sub-hud { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 56px); left:50%; transform:translateX(-50%); display:flex; gap:6px; pointer-events:none; z-index:19; }
+    .sub-hud { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 56px); left:50%; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:5px; pointer-events:none; z-index:21; max-width:calc(100vw - 20px); }
+    .sub-row { display:flex; align-items:center; justify-content:center; gap:7px; flex-wrap:nowrap; }
+    .mode-sw { pointer-events:auto; display:inline-flex; align-items:center; gap:2px; padding:3px; border-radius:999px; background:rgba(252,248,242,.86); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--bdr); box-shadow:0 4px 12px rgba(32,20,10,.14); }
+    .mbtn { border:none; background:transparent; color:var(--muted); font-size:11px; font-weight:850; padding:5px 10px; border-radius:999px; cursor:pointer; transition:all .16s ease; white-space:nowrap; line-height:1.1; }
+    .mbtn.act { background:#2b2119; color:#fff; box-shadow:0 2px 6px rgba(30,20,10,.22); }
+    .mbtn.t60.act { background:linear-gradient(135deg,#c9542b,#e07a32); color:#fff; }
+    .timer-pill { display:inline-flex; align-items:center; gap:5px; padding:5px 12px; border-radius:999px; background:rgba(28,22,18,.88); color:#fff8eb; border:1.5px solid rgba(255,215,140,.35); font-size:13.5px; font-weight:900; font-variant-numeric:tabular-nums; box-shadow:0 4px 14px rgba(24,15,8,.24); white-space:nowrap; transition:transform .14s ease, background .2s, border-color .2s; }
+    .timer-pill.urgent { background:linear-gradient(135deg,#c92a2a,#e8590c); border-color:#ffd8a8; color:#fff; box-shadow:0 0 18px rgba(232,62,38,.65); animation:timerPulse .55s ease-in-out infinite alternate; }
+    .timer-pill.bon { transform:scale(1.12); border-color:#69db7c; }
+    .timer-pill.pen { transform:scale(.93); border-color:#ff6b6b; }
+    @keyframes timerPulse { from{transform:scale(1)} to{transform:scale(1.07)} }
     .chip { background:rgba(34,25,18,.8); color:#ffe7a8; padding:4px 10px; border-radius:999px; font-size:11px; font-weight:700; white-space:nowrap; }
     .chip.curve { background:rgba(43,123,148,.92); color:#fff; }
-    .toast { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 86px); left:50%; transform:translateX(-50%); background:rgba(30,22,16,.84); color:#fdf8f0; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; pointer-events:none; z-index:18; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
+    .toast { position:absolute; top:calc(max(12px,env(safe-area-inset-top)) + 98px); left:50%; transform:translateX(-50%); background:rgba(30,22,16,.84); color:#fdf8f0; padding:5px 12px; border-radius:999px; font-size:12px; font-weight:700; pointer-events:none; z-index:18; white-space:nowrap; max-width:92vw; overflow:hidden; text-overflow:ellipsis; }
     .hint { position:absolute; left:50%; bottom:20%; transform:translateX(-50%); color:#fffbf5; text-shadow:0 2px 10px rgba(24,14,6,.65); font-size:12.5px; font-weight:700; pointer-events:none; z-index:15; text-align:center; transition:opacity .25s; }
     .hint.fade { opacity:0; }
     .controls { position:absolute; bottom:max(14px,env(safe-area-inset-bottom)); left:max(12px,env(safe-area-inset-left)); right:max(12px,env(safe-area-inset-right)); display:flex; justify-content:space-between; align-items:center; pointer-events:none; z-index:25; }
@@ -71,6 +81,15 @@
     .fmsg.bank { font-size:25px; color:#9bf6ff; }
     .fmsg.mult { font-size:18px; color:#ffd39b; }
     .fmsg.miss { font-size:18px; color:#ffebe0; }
+    .fmsg.tbon { font-size:22px; color:#7ef7b8; }
+    .fmsg.tpen { font-size:20px; color:#ff9494; }
+    .to-badge { display:inline-block; background:linear-gradient(135deg,#fff3d1,#fde29c); color:#8a5200; border:1px solid rgba(212,147,29,.45); font-size:11px; font-weight:900; padding:3px 10px; border-radius:999px; margin-bottom:8px; }
+    .to-stats { display:grid; grid-template-columns:repeat(2,1fr); gap:8px; margin:12px 0 14px; }
+    .to-box { background:#fff; border:1.5px solid var(--bdr); border-radius:14px; padding:10px 8px; display:flex; flex-direction:column; align-items:center; gap:2px; }
+    .to-box.hi { background:linear-gradient(180deg,#fff7ea,#fff); border-color:rgba(201,100,59,.35); }
+    .to-box strong { font-size:21px; font-weight:900; color:var(--ink); font-variant-numeric:tabular-nums; }
+    .to-box.hi strong { color:var(--acc); }
+    .to-box span { font-size:10px; font-weight:800; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); }
     @keyframes frise { 0%{opacity:0;transform:translate(-50%,-20%) scale(.75)} 20%{opacity:1;transform:translate(-50%,-60%) scale(1.06)} 100%{opacity:0;transform:translate(-50%,-145%) scale(.96)} }
     .backdrop { position:absolute; inset:0; background:rgba(24,17,11,.54); backdrop-filter:blur(7px); -webkit-backdrop-filter:blur(7px); display:flex; align-items:center; justify-content:center; padding:14px; z-index:50; animation:fadeIn .16s ease-out; }
     @keyframes fadeIn { from{opacity:0} to{opacity:1} }
@@ -374,8 +393,11 @@
       #hud{top:max(6px,env(safe-area-inset-top));left:max(6px,env(safe-area-inset-left));right:max(6px,env(safe-area-inset-right));gap:4px;grid-template-columns:minmax(0,auto) 1fr minmax(0,auto)}
       .hud-g{gap:4px} .pill{padding:3.5px 6px;border-radius:10px;background:rgba(252,248,242,.78)} .lbl{font-size:7.5px;margin-bottom:1px} .val{font-size:13px}
       .wind{justify-self:center;min-width:62px;padding:3.5px 7px} .wind .lbl{display:none} .wind.off .val{font-size:12px}
-      .coins{padding:6px 8px;gap:4px} .sub-hud{top:calc(max(6px,env(safe-area-inset-top)) + 42px)}
-      .toast{top:calc(max(6px,env(safe-area-inset-top)) + 68px);font-size:11px;padding:4px 10px}
+      .coins{padding:6px 8px;gap:4px}
+      .sub-hud{top:calc(max(6px,env(safe-area-inset-top)) + 44px);gap:4px}
+      .mbtn{font-size:10.5px;padding:4.5px 9px}
+      .timer-pill{font-size:12.5px;padding:4px 10px}
+      .toast{top:calc(max(6px,env(safe-area-inset-top)) + 82px);font-size:11px;padding:4px 10px}
       .controls{bottom:max(8px,env(safe-area-inset-bottom));left:max(8px,env(safe-area-inset-left));right:max(8px,env(safe-area-inset-right))}
       body.has-ad-banner .controls { bottom:8px; }
       .ibtn{width:40px;height:40px;border-radius:12px;font-size:17px;background:rgba(252,248,242,.8)} .ibtn.shop{background:var(--acc)}
@@ -388,7 +410,7 @@
       .info-card p { font-size:15px; }
       .guide-grid { grid-template-columns:1fr; }
     }
-    @media (max-width:399px) { .pill{padding:3px 5.5px} .val{font-size:12.5px} .wind{min-width:58px} .em{width:28px;height:28px;font-size:15px} .cname{font-size:12px} .ibtn{width:38px;height:38px} }
+    @media (max-width:399px) { .pill{padding:3px 5.5px} .val{font-size:12.5px} .wind{min-width:58px} .mbtn{font-size:10px;padding:4px 8px} .timer-pill{font-size:12px;padding:4px 9px} .em{width:28px;height:28px;font-size:15px} .cname{font-size:12px} .ibtn{width:38px;height:38px} }
   </style>
 </head>
 <body>
@@ -401,13 +423,20 @@
     <div class="hud-g">
       <div class="pill" id="p-streak"><span class="lbl">SERIE</span><div class="row"><span id="h-streak" class="val">0</span><span id="h-mult" class="mult hidden">x2</span></div></div>
       <div class="pill score" id="p-score"><span class="lbl">PUNTI</span><span id="h-score" class="val">0</span></div>
-      <div class="pill"><span class="lbl">RECORD</span><span id="h-rec" class="val">0</span></div>
+      <div class="pill"><span id="h-rec-lbl" class="lbl">RECORD</span><span id="h-rec" class="val">0</span></div>
     </div>
     <div id="h-wbox" class="pill wind off"><span class="lbl">VENTO</span><div class="row"><span id="h-warr" class="w-arr">•</span><span id="h-wval" class="val">Calmo</span></div></div>
     <div class="hud-g hud-r"><div class="pill coins"><span>🪙</span><span id="h-coins" class="val">0</span></div></div>
   </header>
 
   <div class="sub-hud">
+    <div class="sub-row">
+      <div id="mode-switch" class="mode-sw" role="tablist" aria-label="Modalità di gioco">
+        <button id="b-mode-classic" class="mbtn act" data-mode="classic" role="tab" aria-selected="true">Classica</button>
+        <button id="b-mode-time60" class="mbtn t60" data-mode="time60" role="tab" aria-selected="false">⏱ 60s</button>
+      </div>
+      <div id="timer-pill" class="timer-pill hidden" aria-live="polite"><span>⏱</span><span id="h-time">60.0s</span></div>
+    </div>
     <div id="curve-bar" class="chip curve hidden"></div>
   </div>
   <div id="toast" class="toast hidden"></div>
@@ -457,7 +486,7 @@
     </div>
   </div>
 
-  <!-- Pop-up Rewarded Ad quando si sbaglia con serie attiva (streak > 0) -->
+  <!-- Pop-up Rewarded Ad quando si sbaglia con serie attiva (streak > 0, solo Classica) -->
   <div id="m-sc" class="backdrop hidden">
     <div class="sheet sm">
       <div class="lbl" style="color:var(--acc);margin-bottom:6px">🎬 ANNUNCIO CON PREMIO</div>
@@ -465,6 +494,23 @@
       <p id="sc-txt" class="cdesc" style="font-size:13.5px;margin:0 0 14px"></p>
       <button id="b-sc-ok" class="abtn buy" style="padding:11px;font-size:13.5px">🎬 Guarda video per mantenere la serie</button>
       <button id="b-sc-no" class="linkbtn">Ricomincia da 0</button>
+    </div>
+  </div>
+
+  <!-- Riepilogo fine Sfida a Tempo (60s) -->
+  <div id="m-timeover" class="backdrop hidden">
+    <div class="sheet sm">
+      <div class="lbl" style="color:var(--acc);margin-bottom:4px">⏱ SFIDA A TEMPO 60s</div>
+      <h2 style="margin:0 0 6px">Tempo Scaduto!</h2>
+      <div id="to-newrec" class="to-badge hidden">🏆 NUOVO RECORD 60s!</div>
+      <div class="to-stats">
+        <div class="to-box hi"><strong id="to-score">0</strong><span>Punteggio</span></div>
+        <div class="to-box"><strong id="to-rec">0</strong><span>Record 60s</span></div>
+        <div class="to-box"><strong id="to-baskets">0</strong><span>Canestri</span></div>
+        <div class="to-box"><strong id="to-swish">0</strong><span>Solo Rete (+2s)</span></div>
+      </div>
+      <button id="b-to-replay" class="abtn buy" style="padding:11px;font-size:13.5px">🔄 Rigioca 60s</button>
+      <button id="b-to-classic" class="linkbtn">🛋️ Torna alla Classica</button>
     </div>
   </div>
 </div>
@@ -535,7 +581,7 @@
           <tr>
             <td>3 – 5 canestri</td>
             <td><strong>x2</strong></td>
-            <td>Si attiva il vento moderato; da 4 canestri possono apparire robot aspirapolvere o gatto; da 5 entri in modalità <strong>In Fiamme 🔥</strong>.</td>
+            <td>Si attiva il vento moderato; da 5 canestri consecutivi entri in modalità <strong>In Fiamme 🔥</strong>.</td>
           </tr>
           <tr>
             <td>6 – 8 canestri</td>
@@ -556,6 +602,7 @@
       </table>
       <p><strong>Consigli rapidi per battere il tuo record:</strong></p>
       <ul class="tip-list">
+        <li><strong>Prova la Sfida a Tempo (60s):</strong> seleziona <em>⏱ 60s</em> sotto l'HUD per una corsa contro il cronometro: ogni <em>Solo Rete</em> aggiunge <strong>+2,0s</strong>, mentre gli errori applicano una penalità di <strong>-2,5s</strong> senza fermare la partita.</li>
         <li><strong>Punta a Solo Rete (20 pt base) e Sponda (30 pt base):</strong> valgono fino al triplo di un canestro normale (10 pt) e moltiplicati per x4 o x5 fanno esplodere il record.</li>
         <li><strong>Scegli la pallina giusta per la situazione:</strong> il <em>Calzino</em> resta stabile nel vento forte, la <em>Mini Palla da Basket</em> è perfetta per le sponde controllate, mentre la <em>Mini Palla da Tennis</em> e la <em>Bottiglietta</em> offrono sfide ad alto rimbalzo!</li>
         <li><strong>Apri il Box Regalo da 250 monete:</strong> nel Negozio puoi tentare la fortuna con la Cassa Misteriosa per sbloccare una pallina non ancora posseduta a prezzo vantaggioso, oppure acquistare direttamente quella che preferisci.</li>
@@ -572,11 +619,11 @@
         </details>
         <details class="faq-item">
           <summary>Come vengono salvati il mio record, le monete e le stanze sbloccate?</summary>
-          <p>Tutti i progressi (record punteggio, serie migliore, monete, oggetti acquistati, missioni giornaliere e stanze sbloccate come l'Ufficio a 30 canestri e il Bagno a 75 canestri) vengono salvati automaticamente nella memoria locale del tuo browser (<code>localStorage</code>), senza bisogno di creare un account.</p>
+          <p>Tutti i progressi (record Classica, record 60s, serie migliore, monete, oggetti acquistati, missioni giornaliere e stanze sbloccate come l'Ufficio a 30 canestri e il Bagno a 75 canestri) vengono salvati automaticamente nella memoria locale del tuo browser (<code>localStorage</code>), senza bisogno di creare un account.</p>
         </details>
         <details class="faq-item">
-          <summary>Cosa succede se sbaglio un tiro durante una serie attiva?</summary>
-          <p>Quando sbagli un lancio con una serie attiva (1 o più canestri consecutivi), compare una finestra che ti permette di salvare la serie e il punteggio guardando un breve video premio, oppure di ricominciare subito da zero. Il recupero avviene solo al termine completo della visione.</p>
+          <summary>Qual è la differenza tra modalità Classica e Sfida a Tempo (60s)?</summary>
+          <p>In <strong>Classica</strong> l'obiettivo è costruire la serie consecutiva più lunga possibile (e se sbagli con una serie attiva puoi salvarla tramite video premio o ripartire da zero). In <strong>Sfida a Tempo (60s)</strong> hai 60 secondi per totalizzare più punti possibile: gli errori sottraggono 2,5 secondi senza interrompere la partita, mentre ogni <em>Solo Rete</em> ricarica 2,0 secondi.</p>
         </details>
         <details class="faq-item">
           <summary>Quali modalità, oggetti e ambienti posso sbloccare gratuitamente?</summary>
@@ -788,7 +835,7 @@ function makeMissions(d) {
   ]};
 }
 function loadSave() {
-  const def = { bestStreak:0, bestScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey()), audio:true, qual:'high' };
+  const def = { bestStreak:0, bestScore:0, bestTimeScore:0, lifetimePoints:0, coins:0, totalBasketsMade:0, items:['paper'], eqItem:'paper', skins:['salotto'], eqSkin:'salotto', rooms:['salotto'], eqRoom:'salotto', missions:makeMissions(todayKey()), audio:true, qual:'high' };
   try {
     const raw = localStorage.getItem(KEY) || localStorage.getItem('paper_toss_salotto_standalone_v1');
     if (!raw) return def;
@@ -805,6 +852,7 @@ function loadSave() {
       ...def, ...p, totalBasketsMade,
       bestStreak: Math.max(0, Math.floor(Number(p.bestStreak ?? p.best ?? 0) || 0)),
       bestScore: Math.max(0, Math.floor(Number(p.bestScore ?? 0) || 0)),
+      bestTimeScore: Math.max(0, Math.floor(Number(p.bestTimeScore ?? 0) || 0)),
       lifetimePoints: Math.max(0, Math.floor(Number(p.lifetimePoints ?? 0) || 0)),
       items, eqItem: items.includes(p.eqItem)?p.eqItem:'paper',
       skins, eqSkin: skins.includes(p.eqSkin)?p.eqSkin:'salotto',
@@ -912,8 +960,10 @@ const sfx = {
   giftReveal() { this.burst(.18,3600,1200,.14); [523,659,784,1047,1318].forEach((f,i)=>this.tone(f,f,.26,.13,'triangle',i*.06)); },
   skip() { this.tone(520,230,.08,.07,'triangle',0); this.tone(340,190,.065,.05,'sine',.04); },
   roomUnlock() { [523,659,784,1047].forEach((f,i)=>this.tone(f,f,.16,.1,'triangle',i*.08)); },
-  meow() { this.tone(540,780,.18,.13,'sawtooth',0); this.tone(780,450,.22,.1,'sawtooth',.18); },
-  robot() { this.tone(180,95,.1,.16,'triangle',0); this.tone(580,420,.07,.06,'square',.05); },
+  timeBonus() { this.tone(740,988,.11,.1,'triangle',0); this.tone(988,1318,.16,.11,'triangle',.06); },
+  timePenalty() { this.tone(280,175,.14,.1,'sawtooth',0); },
+  timeTick(urgent=false) { this.tone(urgent?880:660,urgent?760:600,.045,.06,'sine',0); },
+  timeUp() { [659,523,440,330].forEach((f,i)=>this.tone(f,f*.96,.22,.12,'triangle',i*.09)); },
   click(buy=false) { if (buy) { this.tone(660,660,.1,.11,'triangle',0); this.tone(990,990,.16,.12,'triangle',.06); } else this.tone(540,640,.06,.07,'sine',0); }
 };
 
@@ -1309,8 +1359,8 @@ function buildRoom(roomId) {
     ];
     TARGETS = [
       { id:'bm', s:'floor', pos:new THREE.Vector3(0,0,-.62) },
-      { id:'bl', s:'floor', pos:new THREE.Vector3(-.62,0,-.34), noRobot:true },
-      { id:'br', s:'floor', pos:new THREE.Vector3(.56,0,-.84), noRobot:true },
+      { id:'bl', s:'floor', pos:new THREE.Vector3(-.62,0,-.34) },
+      { id:'br', s:'floor', pos:new THREE.Vector3(.56,0,-.84) },
       { id:'bh', s:'pouf', pos:new THREE.Vector3(1.18,.495,-.58) },
       { id:'bv', s:'desk', pos:new THREE.Vector3(-.18,.825,-1.84) },
       { id:'bsl', s:'shelf', pos:new THREE.Vector3(.92,.8,-1.9) },
@@ -1538,10 +1588,10 @@ function buildRoom(roomId) {
     { id:'rc', s:'floor', pos:new THREE.Vector3(0,0,-1.25) },
     { id:'rl', s:'floor', pos:new THREE.Vector3(-.76,0,-.68) },
     { id:'rr', s:'floor', pos:new THREE.Vector3(.56,0,-1.62) },
-    { id:'sf', s:'sofa', pos:new THREE.Vector3(-.76,.46,-2.46), cat:new THREE.Vector3(-.56,0,.06) },
+    { id:'sf', s:'sofa', pos:new THREE.Vector3(-.76,.46,-2.46) },
     { id:'pf', s:'pouf', pos:new THREE.Vector3(1.22,.42,-.78) },
-    { id:'sl', s:'shelf', pos:new THREE.Vector3(.95,.84,-2.72), cat:new THREE.Vector3(-.33,0,.05) },
-    { id:'sh', s:'shelf', pos:new THREE.Vector3(1.52,1.46,-2.72), cat:new THREE.Vector3(.35,0,.05) },
+    { id:'sl', s:'shelf', pos:new THREE.Vector3(.95,.84,-2.72) },
+    { id:'sh', s:'shelf', pos:new THREE.Vector3(1.52,1.46,-2.72) },
     { id:'dk', s:'desk', pos:new THREE.Vector3(-1.58,.62,-1.04) },
   ];
   LAYOUT = {
@@ -1751,15 +1801,61 @@ function setBinSkin(skin) {
 setBinSkin(save.eqSkin);
 const bin = { pos:TARGETS[0].pos.clone(), target:TARGETS[0], rs:1.18, wob:0, cel:0, anim:{on:false,t:0,from:new THREE.Vector3(),to:new THREE.Vector3()} };
 
-const robotMesh = new THREE.Mesh(new THREE.CylinderGeometry(.22,.23,.09,18), new THREE.MeshStandardMaterial({color:0x25282e,roughness:.35,metalness:.4}));
-robotMesh.position.y=.045; robotMesh.visible=false; scene.add(robotMesh);
-const robot = { on:false, cx:0, z:-.6, range:.82, ph:0, sp:1.25, pos:new THREE.Vector3(), cd:0 };
-const catMesh = new THREE.Group();
-const cM = new THREE.MeshStandardMaterial({color:0xe08d42,roughness:.9});
-const cBody = new THREE.Mesh(new THREE.SphereGeometry(.14,12,10), cM); cBody.scale.set(1.1,.85,.85); cBody.position.y=.12; catMesh.add(cBody);
-const cHead = new THREE.Mesh(new THREE.SphereGeometry(.095,12,10), cM); cHead.position.set(0,.26,.07); catMesh.add(cHead);
-catMesh.visible=false; scene.add(catMesh);
-const cat = { on:false, base:new THREE.Vector3(), pos:new THREE.Vector3(), react:0, cd:0 };
+const MAX_BIN_PILE = 5;
+const binPileG = new THREE.Group(); binGroup.add(binPileG);
+const binPile = [];
+const PILE_SLOTS = [
+  [ 0.000,  0.000, 0.024],
+  [-0.052,  0.042, 0.028],
+  [ 0.054, -0.038, 0.028],
+  [-0.040, -0.044, 0.092],
+  [ 0.044,  0.040, 0.102],
+];
+function depositInBin() {
+  if (!projMesh) return;
+  while (binPile.length >= MAX_BIN_PILE) {
+    const old = binPile.shift();
+    binPileG.remove(old.mesh);
+  }
+  const clone = projMesh.clone();
+  clone.traverse(o => { if (o.isMesh) { o.castShadow = false; o.receiveShadow = true; } });
+  const bs = clone.scale.clone();
+  const item = ph.item || getItem(save.eqItem);
+  const r = item ? item.r : .082;
+  const invRs = 1 / Math.max(.5, bin.rs);
+  const slot = PILE_SLOTS[binPile.length % PILE_SLOTS.length];
+  const lx = THREE.MathUtils.clamp((ph.pos.x - bin.pos.x) * invRs, -.072, .072);
+  const lz = THREE.MathUtils.clamp((ph.pos.z - bin.pos.z) * invRs, -.072, .072);
+  const sy = THREE.MathUtils.clamp(ph.pos.y - bin.pos.y, r + .02, BIN_D.h * .65);
+  const tx = THREE.MathUtils.lerp(slot[0], lx, .32);
+  const tz = THREE.MathUtils.lerp(slot[1], lz, .32);
+  const ty = Math.min(BIN_D.h * .58, slot[2] + r * .88);
+  clone.position.set(lx, sy, lz);
+  clone.scale.set(bs.x * invRs, bs.y, bs.z * invRs);
+  binPileG.add(clone);
+  binPile.push({ mesh: clone, bs, sx: lx, sy, sz: lz, tx, ty, tz, t: 0 });
+}
+function clearBinPile() {
+  while (binPile.length) binPileG.remove(binPile.pop().mesh);
+  st.spotHits = 0;
+}
+function updateBinPile(dt) {
+  if (!binPile.length) return;
+  const invRs = 1 / Math.max(.5, bin.rs);
+  for (const p of binPile) {
+    p.mesh.scale.set(p.bs.x * invRs, p.bs.y, p.bs.z * invRs);
+    if (p.t < 1) {
+      p.t = Math.min(1, p.t + dt * 4.5);
+      const e = 1 - Math.pow(1 - p.t, 3);
+      const hop = Math.sin(p.t * Math.PI) * .018 * (1 - p.t);
+      p.mesh.position.set(
+        THREE.MathUtils.lerp(p.sx, p.tx, e),
+        THREE.MathUtils.lerp(p.sy, p.ty, e) + hop,
+        THREE.MathUtils.lerp(p.sz, p.tz, e)
+      );
+    }
+  }
+}
 
 function makeProjMesh(id) {
   if (id==='plane') {
@@ -1861,8 +1957,9 @@ function updateBallTrail(dt) {
 }
 
 /* ==================== PHYSICS ENGINE ==================== */
-const st = { streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
-const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
+const TIME_MODE_SEC = 60.0, TIME_SWISH_BONUS = 2.0, TIME_MISS_PENALTY = 2.5;
+const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, lastTickSec:11, spotHits:0, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
+const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
 function onRugAt(x,z) { const rg=LAYOUT.rug; return Boolean(rg)&&x>=rg.x0&&x<=rg.x1&&z>=rg.z0&&z<=rg.z1; }
@@ -1923,15 +2020,6 @@ function stepPhysics(dt) {
     ph.prevZ = ph.pos.z;
     ph.pos.addScaledVector(ph.vel,sdt);
 
-    if (!ph.scored && robot.on && robot.cd<=0 && ph.pos.y-r<.27) {
-      const dx=ph.pos.x-robot.pos.x, dz=ph.pos.z-robot.pos.z, d=Math.hypot(dx,dz);
-      if (d<.24+r) { const nx=dx/(d||1), nz=dz/(d||1); ph.pos.x=robot.pos.x+nx*(.245+r); ph.pos.z=robot.pos.z+nz*(.245+r); ph.vel.x*=-.8; ph.vel.z*=-.8; ph.vel.y=1.35; ph.obs=true; robot.cd=.25; robot.sp*=-1; sfx.robot(); camKick(.012,0); haptic([15,25,15]); floatMsg('BEEP! 🤖','miss'); }
-    }
-    if (!ph.scored && cat.on && cat.cd<=0) {
-      const dx=ph.pos.x-cat.pos.x, dy=ph.pos.y-cat.pos.y, dz=ph.pos.z-cat.pos.z, d=Math.hypot(dx,dy,dz);
-      if (d<.21+r) { const nx=dx/(d||1), ny=dy/(d||1), nz=dz/(d||1); ph.pos.addScaledVector(new THREE.Vector3(nx,ny,nz),.22+r-d); ph.vel.set(ph.vel.x*.45+nx*1.9,Math.max(.8,ph.vel.y*.5+1.1),ph.vel.z*.55+nz*.9); ph.obs=true; cat.cd=.35; cat.react=.6; sfx.meow(); camKick(.012,0); haptic([15,25,15]); floatMsg('MIAO! 🐱','miss'); }
-    }
-
     if (!bin.anim.on) {
       const rt=BIN_D.rt*bin.rs, rb=BIN_D.rb*bin.rs, bx=bin.pos.x, by=bin.pos.y, bz=bin.pos.z, ly=ph.pos.y-by;
       if (save.eqSkin==='basket') resolveBox({minX:bx-.30*bin.rs,maxX:bx+.30*bin.rs,minY:by+BIN_D.h-.02,maxY:by+BIN_D.h+.41,minZ:bz-rt-.05,maxZ:bz-rt-.008,mat:'backboard',bank:true},r,item);
@@ -1968,7 +2056,7 @@ function stepPhysics(dt) {
       }
       if (!ph.scored && ph.topIn && ly>=.02 && ly<=BIN_D.h*.62 && hd<rt-r*.4) {
         ph.scored=true; bin.cel=.45;
-        onScore(!ph.rim&&!ph.flr&&!ph.obs&&!(ph.bank&&!ph.flr), ph.bank&&!ph.flr);
+        onScore(!ph.rim&&!ph.flr&&!(ph.bank&&!ph.flr), ph.bank&&!ph.flr);
       }
     }
 
@@ -2315,9 +2403,35 @@ const admob = {
   },
 };
 
+let tFlashTmr = null;
+function flashTimer(cls) {
+  const tp = $('timer-pill');
+  tp.classList.remove('bon', 'pen');
+  void tp.offsetWidth;
+  tp.classList.add(cls);
+  clearTimeout(tFlashTmr);
+  tFlashTmr = setTimeout(() => tp.classList.remove('bon', 'pen'), 260);
+}
+function updTimerUI() {
+  const isT = st.mode === 'time60';
+  const tp = $('timer-pill');
+  tp.classList.toggle('hidden', !isT);
+  if (!isT) return;
+  const t = Math.max(0, st.tLeft);
+  $('h-time').textContent = t.toFixed(1) + 's';
+  tp.classList.toggle('urgent', t <= 10.0 && !st.tOver);
+}
+
 function updHud() {
-  $('h-streak').textContent=st.streak; $('h-score').textContent=st.score; $('h-rec').textContent=save.bestScore;
+  const isT = st.mode === 'time60';
+  $('h-streak').textContent=st.streak; $('h-score').textContent=st.score;
+  $('h-rec-lbl').textContent = isT ? 'REC 60s' : 'RECORD';
+  $('h-rec').textContent = isT ? save.bestTimeScore : save.bestScore;
   $('h-coins').textContent=save.coins; $('s-coins').textContent=save.coins;
+  $('b-mode-classic').classList.toggle('act', !isT);
+  $('b-mode-classic').setAttribute('aria-selected', String(!isT));
+  $('b-mode-time60').classList.toggle('act', isT);
+  $('b-mode-time60').setAttribute('aria-selected', String(isT));
   const fire = st.streak >= 5;
   $('p-streak').classList.toggle('fire', fire); $('p-score').classList.toggle('fire', fire);
   const m = streakMult(st.streak);
@@ -2330,6 +2444,7 @@ function updHud() {
   const hasLocked = ITEMS.some(i=>!save.items.includes(i.id)) || SKINS.some(s=>!save.skins.includes(s.id));
   const canShop = (hasLocked && save.coins>=GIFT_BOX_PRICE) || ITEMS.some(i=>!save.items.includes(i.id)&&save.coins>=i.price) || SKINS.some(s=>!save.skins.includes(s.id)&&save.coins>=s.price);
   $('d-shop').classList.toggle('hidden', !canShop);
+  updTimerUI();
 }
 
 function applyDiffToTarget(tg) {
@@ -2343,31 +2458,40 @@ function applyDiffToTarget(tg) {
   }
 }
 
-function configObstacles(tg) {
-  robot.on=cat.on=robotMesh.visible=catMesh.visible=false;
-  if (st.streak<4) return;
-  if (tg.s==='floor' && !tg.noRobot && Math.random()<.75) {
-    const half = Math.max(.55, Math.min(LAYOUT.bounds.maxX,-LAYOUT.bounds.minX)-.55);
-    robot.on=robotMesh.visible=true;
-    robot.cx=THREE.MathUtils.clamp(tg.pos.x,-half*.5,half*.5);
-    robot.z=Math.min(.65,tg.pos.z+.52);
-    robot.range=Math.min(.85,Math.max(.32,half-Math.abs(robot.cx)));
-    showToast('🤖 Robot aspirapolvere!');
-  } else if ((tg.s==='sofa'||tg.s==='shelf')&&tg.cat&&Math.random()<.8) {
-    cat.on=catMesh.visible=true; cat.base.copy(tg.pos).add(tg.cat); catMesh.position.copy(cat.base); showToast('🐱 Attenzione al gatto!');
-  }
+function refreshSpotDifficulty() {
+  const d = diffFor(st.streak);
+  if (d.wMax<=0) st.wSpd=0;
+  else { st.wDir=Math.random()<.5?-1:1; st.wSpd=Math.round((d.wMin+Math.random()*(d.wMax-d.wMin))*10)/10; }
+  sfx.setWind(st.wSpd);
+  applyDiffToTarget(bin.target);
+  updHud();
 }
 
 function resetReady() { ph.on=false; resetTableProps(); spawnProj(); st.phase='ready'; }
 
 function onScore(swish, bank) {
-  st.streak++; st.swStreak = swish ? st.swStreak+1 : 0; save.totalBasketsMade++;
+  st.streak++; st.spotHits++; st.swStreak = swish ? st.swStreak+1 : 0; save.totalBasketsMade++;
   if (st.streak>save.bestStreak) save.bestStreak=st.streak;
   const mult = streakMult(st.streak);
   const pts = (bank?30:swish?20:10) * mult;
   st.score += pts; save.lifetimePoints += pts;
-  const newRec = st.score > save.bestScore;
-  if (newRec) save.bestScore = st.score;
+
+  let newRec = false;
+  if (st.mode === 'time60') {
+    st.tBaskets++;
+    if (swish) {
+      st.tSwishes++;
+      st.tLeft += TIME_SWISH_BONUS;
+      if (st.tLeft > 10) st.lastTickSec = 11;
+      flashTimer('bon');
+      sfx.timeBonus();
+      setTimeout(()=>floatMsg('+2s ⚡','tbon'), 140);
+    }
+    if (st.score > save.bestTimeScore) { save.bestTimeScore = st.score; st.newTimeRec = true; newRec = true; }
+  } else {
+    if (st.score > save.bestScore) { save.bestScore = st.score; newRec = true; }
+  }
+
   const baseCoins = bank?30:swish?25:10;
   const combo = st.streak>=2 ? Math.min(20, (st.streak-1)*2) : 0;
   const earned = baseCoins * mult + combo;
@@ -2393,22 +2517,73 @@ function onScore(swish, bank) {
   floatMsg(bank?`SPONDA! ${line}`:swish?`SOLO RETE! ${line}`:line, bank?'bank':swish?'swish':'');
   if (mult > streakMult(st.streak-1)) setTimeout(()=>floatMsg(`MOLTIPLICATORE x${mult}!`,'mult'),180);
   else if (st.streak===5) setTimeout(()=>floatMsg('IN FIAMME! 🔥','mult'),180);
-  else if (newRec && save.bestScore>pts) setTimeout(()=>floatMsg('NUOVO RECORD! 🏆','mult'),200);
-  updHud(); st.phase='scored_wait'; st.pTimer=.52;
+  else if (newRec && ((st.mode==='time60'?save.bestTimeScore:save.bestScore)>pts)) setTimeout(()=>floatMsg('NUOVO RECORD! 🏆','mult'),220);
+  updHud(); st.phase='scored_wait'; st.pTimer = st.mode==='time60' ? .36 : .50;
 }
 
 function nextTarget() {
+  clearBinPile();
   const d = diffFor(st.streak), pool = d.tier==='easy'?Math.min(3,TARGETS.length):TARGETS.length;
   const c = []; for (let i=0;i<pool;i++) if (i!==st.tIdx) c.push(i);
   st.tIdx = c.length ? c[Math.floor(Math.random()*c.length)] : 0;
   const tg = TARGETS[st.tIdx];
   bin.target=tg; bin.anim={on:true,t:0,from:bin.pos.clone(),to:tg.pos.clone()};
   if (d.wMax<=0) st.wSpd=0; else { st.wDir=Math.random()<.5?-1:1; st.wSpd=Math.round((d.wMin+Math.random()*(d.wMax-d.wMin))*10)/10; }
-  sfx.setWind(st.wSpd); applyDiffToTarget(tg); configObstacles(tg); updHud();
+  sfx.setWind(st.wSpd); applyDiffToTarget(tg); updHud();
+}
+
+function endTimeMode() {
+  if (st.tOver) return;
+  st.tLeft = 0; st.tOver = true; st.phase = 'timeover';
+  ph.on = false; drag.on = false; aimG.visible = false;
+  $('curve-bar').classList.add('hidden');
+  canvas.classList.remove('dragging');
+  trailClear(); clearBinPile();
+  st.wSpd = 0; sfx.setWind(0);
+  if (st.score > save.bestTimeScore) { save.bestTimeScore = st.score; st.newTimeRec = true; }
+  persist();
+  sfx.timeUp(); haptic([24, 40, 28]);
+  $('to-score').textContent = st.score;
+  $('to-rec').textContent = save.bestTimeScore;
+  $('to-baskets').textContent = st.tBaskets;
+  $('to-swish').textContent = st.tSwishes;
+  $('to-newrec').classList.toggle('hidden', !st.newTimeRec || st.score <= 0);
+  $('m-timeover').classList.remove('hidden');
+  updHud();
+}
+
+function switchMode(mode, force=false) {
+  if (mode !== 'classic' && mode !== 'time60') return;
+  if (st.mode === mode && !force) return;
+  sfx.init(); sfx.click(false);
+  $('m-sc').classList.add('hidden');
+  $('m-timeover').classList.add('hidden');
+  drag.on = false; aimG.visible = false; $('curve-bar').classList.add('hidden'); canvas.classList.remove('dragging');
+  st.mode = mode;
+  st.tLeft = TIME_MODE_SEC; st.tOver = false; st.tBaskets = 0; st.tSwishes = 0; st.newTimeRec = false; st.lastTickSec = 11;
+  st.streak = 0; st.score = 0; st.swStreak = 0; st.specialNext = false; st.pendingRestore = null;
+  st.wSpd = 0; sfx.setWind(0);
+  clearBinPile();
+  st.tIdx = 0; bin.target = TARGETS[0]; bin.pos.copy(TARGETS[0].pos); bin.anim.on = false;
+  applyDiffToTarget(TARGETS[0]);
+  trailClear(); resetReady(); updHud();
+  showToast(mode === 'time60' ? '⏱ Sfida 60s! Solo Rete +2s · Errore -2.5s' : '🛋️ Modalità Classica');
 }
 
 function handleMiss() {
-  // Se il giocatore ha una serie attiva (streak > 0), offri il video Rewarded per mantenerla
+  if (st.mode === 'time60') {
+    if (st.tOver) return;
+    st.tLeft = Math.max(0, st.tLeft - TIME_MISS_PENALTY);
+    flashTimer('pen');
+    sfx.timePenalty(); haptic(16);
+    floatMsg('-2.5s ⏱', 'tpen');
+    st.streak = 0; st.swStreak = 0; st.specialNext = false;
+    updHud();
+    if (st.tLeft <= 0) { endTimeMode(); return; }
+    resetReady();
+    return;
+  }
+  // Modalità Classica: se il giocatore ha una serie attiva (streak > 0), offri il video Rewarded per mantenerla
   if (st.streak > 0) {
     st.pendingRestore = { streak: st.streak, score: st.score, swStreak: st.swStreak };
     st.phase = 'sc';
@@ -2431,7 +2606,7 @@ function handleMiss() {
 function resetMiss() {
   if (st.streak>0) floatMsg('Serie azzerata','miss');
   st.streak=0; st.score=0; st.swStreak=0; st.specialNext=false; st.pendingRestore=null; st.wSpd=0; sfx.setWind(0);
-  robot.on=cat.on=robotMesh.visible=catMesh.visible=false;
+  clearBinPile();
   let tg = bin.target;
   if (st.tIdx>=3 && TARGETS.length) { st.tIdx=Math.floor(Math.random()*Math.min(3,TARGETS.length)); tg=TARGETS[st.tIdx]; bin.target=tg; bin.anim={on:true,t:0,from:bin.pos.clone(),to:tg.pos.clone()}; }
   applyDiffToTarget(tg); updHud(); resetReady();
@@ -2673,8 +2848,9 @@ function renderShop() {
         sfx.init(); sfx.click(false); save.eqRoom = r.id;
         if (['salotto','ufficio','bagno'].includes(save.eqSkin)) { save.eqSkin = r.binSkin; if (!save.skins.includes(r.binSkin)) save.skins.push(r.binSkin); setBinSkin(r.binSkin); }
         buildRoom(r.id); SPAWN.copy(LAYOUT.spawn); fan.position.set(-LAYOUT.fanX, 0, LAYOUT.fanZ);
+        clearBinPile();
         st.tIdx = 0; bin.target = TARGETS[0]; bin.pos.copy(TARGETS[0].pos); bin.anim.on = false;
-        applyDiffToTarget(TARGETS[0]); configObstacles(TARGETS[0]); applyQuality(true); trailClear(); resetReady();
+        applyDiffToTarget(TARGETS[0]); applyQuality(true); trailClear(); resetReady();
         persist(); updHud(); renderShop();
       };
       d.appendChild(b); g0.appendChild(d);
@@ -2705,6 +2881,10 @@ $('m-miss').addEventListener('click', e => { if (e.target === $('m-miss')) $('m-
 $('b-chest').onclick=()=>{ save.missions.claimed=true; save.coins+=100; persist(); sfx.score(true,false); updHud(); renderMiss(); floatMsg('BAULE +100 🪙','swish'); };
 $('b-audio').onclick=()=>{ sfx.init(); save.audio=!save.audio; sfx.setWind(st.wSpd); persist(); updHud(); };
 $('b-qual').onclick=()=>{ save.qual=save.qual==='high'?'fluid':'high'; persist(); applyQuality(false); };
+$('b-mode-classic').onclick=()=>{ if (st.phase!=='ad_watching') switchMode('classic'); };
+$('b-mode-time60').onclick=()=>{ if (st.phase!=='ad_watching') switchMode('time60'); };
+$('b-to-replay').onclick=()=>switchMode('time60', true);
+$('b-to-classic').onclick=()=>switchMode('classic', true);
 
 // Pulsante Rewarded Ad: avvia il video e mantiene la serie SOLO se onUserEarnedReward viene attivato
 $('b-sc-ok').onclick = () => {
@@ -2791,7 +2971,7 @@ function drawFingerTrail() {
 // One-Handed Thumb Swipe, Curve Spin & Fast Skip (200ms debounce)
 const SKIP_DEBOUNCE = 200;
 const drag = { on:false, id:null, sx:0, sy:0, tr:[], vel:new THREE.Vector3(), spin:0, ok:false };
-const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-legal').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
+const modalOpen = () => !$('m-shop').classList.contains('hidden')||!$('m-gift').classList.contains('hidden')||!$('m-miss').classList.contains('hidden')||!$('m-sc').classList.contains('hidden')||!$('m-timeover').classList.contains('hidden')||!$('m-legal').classList.contains('hidden')||!$('admob-reward-sim').classList.contains('hidden');
 
 const LEGAL_TITLES = { privacy:'Privacy Policy', cookie:'Cookie Policy', about:'Chi siamo' };
 function openLegal(tab='privacy') {
@@ -2868,7 +3048,7 @@ function endDrag(e) {
   drag.on=false; aimG.visible=false; $('curve-bar').classList.add('hidden'); canvas.classList.remove('dragging');
   if (!ok || modalOpen()) { st.phase='ready'; if(projMesh){projMesh.position.copy(SPAWN);updDropShadow(SPAWN);} return; }
   const it=getItem(save.eqItem);
-  Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, obs:false, bank:false, topIn:false, sndT:-1, stuck:0 });
+  Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, stuck:0 });
   ph.pos.copy(projMesh?projMesh.position:SPAWN); ph.anchor.copy(ph.pos); ph.vel.copy(v); ph.av.set(-6,sp*10,-sp*6);
   st.launchAt = performance.now(); trailStart();
   sfx.throwSnd(it.id, Math.abs(sp)); haptic(12); camKick(.004,.9); st.phase='flying';
@@ -2925,6 +3105,7 @@ syncBinScale(); updHud();
     if (p>=1) { bin.anim.on=false; bin.pos.copy(bin.anim.to); }
   } else binGroup.position.copy(bin.pos);
   binGroup.scale.set(bin.rs,1,bin.rs);
+  updateBinPile(dt);
   binRimL.position.set(binGroup.position.x+.22, binGroup.position.y+.78, binGroup.position.z+.42);
   if (bin.wob>0) { bin.wob=Math.max(0,bin.wob-dt); binGroup.rotation.z=Math.sin(bin.wob*36)*.07; } else binGroup.rotation.z=0;
 
@@ -2946,6 +3127,17 @@ syncBinScale(); updHud();
   camera.lookAt(camRig.curLook.x+sx*.4, camRig.curLook.y+by*.5+sy*.4, camRig.curLook.z);
 
   updateBallTrail(dt); drawFingerTrail();
+
+  // Conto alla rovescia Sfida a Tempo (60s): si mette in pausa automaticamente se un modale è aperto
+  if (st.mode==='time60' && !st.tOver && !modalOpen()) {
+    st.tLeft = Math.max(0, st.tLeft - dt);
+    updTimerUI();
+    if (st.tLeft <= 10.0 && st.tLeft > 0) {
+      const sec = Math.ceil(st.tLeft);
+      if (sec < st.lastTickSec) { st.lastTickSec = sec; sfx.timeTick(sec <= 5); }
+    }
+    if (st.tLeft <= 0) endTimeMode();
+  }
 
   // Il timer del pop-up scorre solo in fase 'sc' (si ferma durante 'ad_watching')
   if (st.phase==='sc') {
@@ -2972,10 +3164,6 @@ syncBinScale(); updHud();
   pa.needsUpdate=true;
 
   if (drag.on && drag.ok) updateAimVis(drag.vel, getItem(save.eqItem), drag.spin);
-  if (robot.cd>0) robot.cd-=dt;
-  if (robot.on) { robot.ph+=dt*robot.sp; robot.pos.set(robot.cx+Math.sin(robot.ph)*robot.range,0,robot.z); robotMesh.position.set(robot.pos.x,.045,robot.pos.z); }
-  if (cat.cd>0) cat.cd-=dt;
-  if (cat.on) { if (cat.react>0){cat.react=Math.max(0,cat.react-dt);catMesh.position.y=cat.base.y+Math.sin(cat.react*5)*.07;} else catMesh.position.y=cat.base.y; cat.pos.copy(catMesh.position); cat.pos.y+=.17; }
 
   if (st.phase==='ready' && projMesh) {
     popT=Math.min(1,popT+dt*5); projMesh.scale.setScalar(1-Math.pow(1-popT,3));
@@ -2989,8 +3177,18 @@ syncBinScale(); updHud();
     if (st.phase==='flying' && ph.settled) { st.phase='miss_wait'; st.pTimer=.04; }
   } else updateTableProps(dt,null,null,0);
 
-  if (st.phase==='scored_wait') { st.pTimer-=dt; if (st.pTimer<=0) { nextTarget(); resetReady(); } }
-  else if (st.phase==='miss_wait') { st.pTimer-=dt; if (st.pTimer<=0) handleMiss(); }
+  if (st.phase==='scored_wait') {
+    st.pTimer-=dt;
+    if (st.pTimer<=0) {
+      const spotLimit = st.mode==='time60' ? 6 : 5;
+      if (st.spotHits >= spotLimit) nextTarget();
+      else { depositInBin(); refreshSpotDifficulty(); }
+      resetReady();
+    }
+  } else if (st.phase==='miss_wait') {
+    st.pTimer-=dt;
+    if (st.pTimer<=0) handleMiss();
+  }
   renderer.render(scene, camera);
 })();
 </script>
