@@ -103,7 +103,29 @@
     .tabs { display:grid; grid-template-columns:repeat(2,1fr); gap:6px; background:rgba(74,53,35,.08); padding:4px; border-radius:14px; margin-bottom:12px; }
     .tab { border:none; background:transparent; color:var(--muted); font-size:12.5px; font-weight:800; padding:9px 6px; border-radius:10px; cursor:pointer; transition:all .16s ease; }
     .tab.active { background:#fff; color:var(--ink); box-shadow:0 3px 10px rgba(32,20,10,.1); }
-    .scontent { overflow-y:auto; padding:2px 2px 4px; touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+    .scontent { flex:1; min-height:0; overflow-y:auto; padding:2px 2px 14px; touch-action:pan-y; overscroll-behavior:contain; -webkit-overflow-scrolling:touch; }
+
+    /* Schermata Negozio dedicata a tutto schermo interna a #app */
+    #m-shop.shop-page {
+      position:absolute; inset:0; z-index:52;
+      display:flex; flex-direction:column;
+      background:linear-gradient(180deg,#fffdf9 0%,#f5ecdf 100%);
+      padding:max(10px,env(safe-area-inset-top)) max(12px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));
+      animation:shopSlideIn .2s cubic-bezier(.22,1,.36,1);
+    }
+    @keyframes shopSlideIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+    .shop-wrap { width:100%; max-width:640px; height:100%; margin:0 auto; display:flex; flex-direction:column; min-height:0; }
+    .shop-topbar { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:10px; flex-shrink:0; }
+    .shop-back {
+      border:1px solid var(--bdr); background:#fff; color:var(--ink);
+      border-radius:12px; padding:7px 12px; font-size:12.5px; font-weight:850;
+      cursor:pointer; display:inline-flex; align-items:center; gap:5px;
+      box-shadow:0 2px 8px rgba(36,24,12,.08); transition:transform .12s, background .15s;
+    }
+    .shop-back:active { transform:scale(.95); background:#f5eee4; }
+    .shop-title { margin:0; font-size:18px; font-weight:900; letter-spacing:-.01em; color:var(--ink); }
+    #m-shop .bal { margin-left:0; font-size:13.5px; padding:5px 12px; }
+    #m-shop .tabs { flex-shrink:0; margin-bottom:10px; }
 
     /* Box Regalo Misterioso in evidenza */
     .gift-banner {
@@ -146,7 +168,7 @@
     .gift-btn:active:not(:disabled) { transform:scale(.95); }
     .gift-btn:disabled { background:#dfd5c9; color:#8f7f6f; box-shadow:none; cursor:not-allowed; }
 
-    /* Cards negozio con rarità e badge fisici */
+    /* Cards negozio con rarità, badge fisici e stato misterioso */
     .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
     .card {
       position:relative; background:#fff; border:1.5px solid var(--bdr); border-radius:16px;
@@ -162,13 +184,23 @@
     .card.r-epico { border-top:3.5px solid #8b5cf6; background:linear-gradient(180deg,#faf7ff 0%,#fff 45%); }
     .card.r-leggendario { border-top:3.5px solid #e09f1f; background:linear-gradient(180deg,#fffbf0 0%,#fff 48%); }
     .card.eq { border-color:var(--sage); border-top-color:var(--sage); background:linear-gradient(180deg,#eefaf3 0%,#ffffff 65%); box-shadow:0 4px 14px rgba(56,117,85,.16); }
-    .card.locked { opacity:.94; }
+    .card.locked { opacity:.95; }
+    .card.mystery {
+      background:repeating-linear-gradient(135deg,#fbf7f1 0,#fbf7f1 10px,#f5eee3 10px,#f5eee3 20px);
+      border-style:dashed;
+    }
+    .card.mystery.r-epico { background:repeating-linear-gradient(135deg,#faf5ff 0,#faf5ff 10px,#f3e8ff 10px,#f3e8ff 20px); }
+    .card.mystery.r-leggendario { background:repeating-linear-gradient(135deg,#fffbeb 0,#fffbeb 10px,#fef3c7 10px,#fef3c7 20px); }
     .ctop { display:flex; align-items:center; gap:8px; }
     .em { width:38px; height:38px; border-radius:12px; background:#f5eee4; display:inline-flex; align-items:center; justify-content:center; font-size:20px; flex-shrink:0; box-shadow:inset 0 -2px 0 rgba(0,0,0,.06); }
     .card.r-raro .em { background:#e6f4fa; }
     .card.r-epico .em { background:#f1e8ff; }
     .card.r-leggendario .em { background:#fff0bf; }
     .card.eq .em { background:#d7f2e3; }
+    .card.mystery .em { background:linear-gradient(135deg,#3b2f26,#1f1914); color:#fde68a; font-size:19px; box-shadow:0 3px 10px rgba(24,16,10,.22); }
+    .card.mystery.r-raro .em { background:linear-gradient(135deg,#155e75,#0f3c52); }
+    .card.mystery.r-epico .em { background:linear-gradient(135deg,#6d28d9,#3b0764); }
+    .card.mystery.r-leggendario .em { background:linear-gradient(135deg,#b45309,#78350f); color:#fef08a; }
     .cmeta { min-width:0; display:flex; flex-direction:column; gap:2px; }
     .cname { font-size:12.8px; font-weight:850; line-height:1.15; color:var(--ink); }
     .rtag { display:inline-block; width:fit-content; font-size:9px; font-weight:800; letter-spacing:.05em; text-transform:uppercase; padding:1.5px 6px; border-radius:999px; }
@@ -183,9 +215,10 @@
     .stag.w { background:#dff3f9; color:#185f78; }
     .stag.g { background:#e3f5ea; color:#216443; }
     .stag.p { background:#f3e8ff; color:#6b21a8; }
-    .rprog { height:6px; border-radius:999px; background:rgba(60,40,20,.12); overflow:hidden; margin:2px 0; }
-    .rprog > div { height:100%; background:linear-gradient(90deg,#f4a261,#e76f51); border-radius:999px; }
-    .rmiss { font-size:11px; font-weight:700; color:var(--muted); }
+    .stag.mys { background:rgba(46,36,28,.1); color:#5c4a38; }
+    .rprog { height:7px; border-radius:999px; background:rgba(60,40,20,.12); overflow:hidden; margin:2px 0; }
+    .rprog > div { height:100%; background:linear-gradient(90deg,#f4a261,#e76f51); border-radius:999px; transition:width .3s ease; }
+    .rmiss { font-size:11.2px; font-weight:800; color:#7c3a16; }
     .abtn { width:100%; border:none; border-radius:10px; padding:8px; font-size:12px; font-weight:850; cursor:pointer; transition:transform .1s, filter .15s; }
     .abtn:active:not(:disabled) { transform:scale(.96); }
     .abtn.buy { background:linear-gradient(135deg,var(--acc),#d97845); color:#fff; box-shadow:0 3px 8px rgba(201,100,59,.24); }
@@ -456,11 +489,15 @@
     </div>
   </div>
 
-  <div id="m-shop" class="backdrop hidden">
-    <div class="sheet">
-      <div class="mhead"><div class="row"><h2>🛒 Negozio</h2><span class="bal">🪙 <strong id="s-coins">0</strong></span></div><button id="x-shop" class="xbtn" aria-label="Chiudi negozio">✕</button></div>
+  <div id="m-shop" class="shop-page hidden" role="dialog" aria-modal="true" aria-label="Negozio Divano Basket">
+    <div class="shop-wrap">
+      <div class="shop-topbar">
+        <button id="x-shop" class="shop-back" aria-label="Torna al gioco">← Gioco</button>
+        <h2 class="shop-title">🛒 Negozio</h2>
+        <span class="bal">🪙 <strong id="s-coins">0</strong></span>
+      </div>
       <div class="tabs">
-        <button class="tab active" data-t="items">🏀 Palline &amp; Oggetti</button>
+        <button class="tab active" data-t="items">🏀 Palline</button>
         <button class="tab" data-t="style">🗑️ Cestini &amp; Stanze</button>
       </div>
       <div id="s-body" class="scontent"></div>
@@ -611,7 +648,7 @@
             <li><strong>Prova la Sfida a Tempo (60s):</strong> seleziona <em>⏱ 60s</em> sotto l'HUD per una corsa contro il cronometro: ogni <em>Solo Rete</em> aggiunge <strong>+2,0s</strong>, mentre gli errori applicano una penalità di <strong>-2,5s</strong> senza fermare la partita.</li>
             <li><strong>Punta a Solo Rete (20 pt base) e Sponda (30 pt base):</strong> valgono fino al triplo di un canestro normale (10 pt) e moltiplicati per x4 o x5 fanno esplodere il record.</li>
             <li><strong>Sfrutta i poteri delle palline speciali:</strong> la <em>Palla Tigre</em> dà +25% sulle sponde, la <em>Bowling</em> ignora il 90% del vento, la <em>Calamita</em> attira il tiro dentro il bordo, la <em>Bolla</em> plana lenta, la <em>Mini Basket</em> dà +50% monete sui Solo Rete, la <em>Bomba</em> esplode vicino al bordo spingendo il tiro dentro e la <em>Cometa</em> ha attrito zero +1x moltiplicatore!</li>
-            <li><strong>Apri il Box Regalo Misterioso (250 crediti):</strong> è il modo esclusivo per sbloccare tutte le palline speciali con rarità pesate (<em>Comune</em>, <em>Raro</em>, <em>Epico</em> e <em>Leggendario</em>) senza mai doppioni!</li>
+            <li><strong>Apri il Box Regalo Misterioso (300 crediti):</strong> è il modo esclusivo per scoprire e sbloccare tutte le palline misteriose con rarità pesate (<em>Comune</em>, <em>Raro</em>, <em>Epico</em> e <em>Leggendario</em>) senza mai doppioni!</li>
             <li><strong>Completa le 3 Missioni Giornaliere:</strong> apri il Baule Giornaliero da <strong>+100 monete</strong> per aprire più velocemente nuovi Box Regalo e sbloccare i cestini 3D.</li>
           </ul>
         </article>
@@ -634,7 +671,7 @@
           </details>
           <details class="faq-item">
             <summary>Come si sbloccano le 8 palline speciali, i cestini e le stanze?</summary>
-            <p>La <strong>Palla di Carta</strong> è disponibile subito; le altre 7 palline speciali (<em>Comuni</em>, <em>Rare</em>, <em>Epiche</em> e <em>Leggendarie</em>) si sbloccano aprendo il <strong>Box Regalo Misterioso da 250 crediti</strong> nel Negozio senza doppioni e restano sempre selezionabili gratuitamente. I 5 cestini 3D e le 5 stanze (Salotto, Ufficio, Bagno, Cucina, Balcone) sono tutti sbloccabili giocando gratuitamente.</p>
+            <p>La <strong>Palla di Carta</strong> è disponibile subito; le altre 7 palline misteriose (<em>Comuni</em>, <em>Rare</em>, <em>Epiche</em> e <em>Leggendarie</em>) si sbloccano aprendo il <strong>Box Regalo Misterioso da 300 crediti</strong> nel Negozio senza doppioni e restano sempre selezionabili gratuitamente. I 5 cestini 3D (ciascuno con un perk dedicato) e le 5 stanze (Salotto, Ufficio, Bagno, Cucina, Balcone) sono tutti sbloccabili giocando gratuitamente.</p>
           </details>
         </div>
       </section>
@@ -797,7 +834,7 @@ function getActiveAdIds() {
 /* ==================== DATA & STORAGE ==================== */
 const KEY = 'paper_toss_salotto_standalone_v2';
 const ROOM_UNLOCKS = { salotto:0, ufficio:30, bagno:75, cucina:120, balcone:180 };
-const GIFT_BOX_PRICE = 250;
+const GIFT_BOX_PRICE = 300;
 const GIFT_BOX_BONUS = 150;
 const ITEMS = [
   {
@@ -809,6 +846,7 @@ const ITEMS = [
   },
   {
     id:'tiger', name:'Palla Tigre', emoji:'🐯', rarity:'comune', dropWeight:40,
+    clue:'Agilità felina e rimbalzi carichi di sorpresa...',
     tags:[['Rimbalzo: Super','b'],['Sponda: +25% pt','g'],['Stile Tigerball','']],
     trait:'Arancione a strisce nere: rimbalzo super elastico e +25% punti su ogni tiro di sponda!',
     r:.084, g:9.6, wind:.80, rest:.86, drag:.11, pwr:1.03, bankBoost:1.15, bankPtsMul:1.25,
@@ -816,6 +854,7 @@ const ITEMS = [
   },
   {
     id:'bowling', name:'Palla Bowling', emoji:'🎳', rarity:'raro', dropWeight:25,
+    clue:'Un peso massimo che sfida anche le raffiche più forti...',
     tags:[['Vento: -90%','g'],['Peso: Massimo',''],['Tiro: Potente','b']],
     trait:'Nera lucida con i 3 fori: pesantissima, quasi immune al vento (90%) e traiettoria dritta.',
     r:.088, g:11.8, wind:.10, rest:.26, drag:.05, pwr:1.12,
@@ -823,6 +862,7 @@ const ITEMS = [
   },
   {
     id:'magnet', name:'Palla Calamita', emoji:'🧲', rarity:'raro', dropWeight:25,
+    clue:'Un campo invisibile che non ama restare fuori dal bordo...',
     tags:[['Potere: Magnete','p'],['Scia: Elettrica','w'],['Attira sul Bordo','g']],
     trait:'Rossa/blu metallica: quando passa vicino al bordo attiva una forza magnetica che la attira dentro!',
     r:.084, g:9.8, wind:.65, rest:.50, drag:.11, pwr:1.01, magnet:true,
@@ -830,6 +870,7 @@ const ITEMS = [
   },
   {
     id:'bubble', name:'Palla Bolla', emoji:'🫧', rarity:'epico', dropWeight:12,
+    clue:'Leggerissima e cangiante: sospesa nell\'aria come per magia...',
     tags:[['Gravità: Ridotta','p'],['Plana Lenta','w'],['Curva Amplificata','g']],
     trait:'Iridescente e leggerissima: plana lentamente dando più tempo per curvare; sensibilissima al vento!',
     r:.086, g:5.6, wind:1.72, rest:.64, drag:.26, pwr:.70, floaty:true,
@@ -837,6 +878,7 @@ const ITEMS = [
   },
   {
     id:'basket', name:'Mini Palla da Basket', emoji:'🏀', rarity:'epico', dropWeight:12,
+    clue:'Nata per il parquet e per premiare i tiri più puliti...',
     tags:[['Solo Rete: +50% 🪙','g'],['Sponda: Pro','b'],['Rimbalzo: Top','']],
     trait:'Arancione con scanalature scure: rimbalzo controllato e +50% monete bonus su ogni Solo Rete!',
     r:.092, g:10.0, wind:.45, rest:.72, drag:.09, pwr:1.03, bankBoost:1.14, swishCoinsMul:1.5,
@@ -844,6 +886,7 @@ const ITEMS = [
   },
   {
     id:'bomb', name:'Palla Bomba', emoji:'💣', rarity:'leggendario', dropWeight:4,
+    clue:'Una scintilla pericolosa pronta a cambiare l\'esito all\'ultimo istante...',
     tags:[['Potere: BOOM!','b'],['Raggio: 0.6m','p'],['Miccia Accesa','']],
     trait:'Nera con miccia scintillante: se tocca il bordo o rimbalza entro 0.6m esplode spingendosi in canestro!',
     r:.085, g:10.4, wind:.35, rest:.48, drag:.09, pwr:1.04, bomb:true,
@@ -851,6 +894,7 @@ const ITEMS = [
   },
   {
     id:'comet', name:'Palla Cometa', emoji:'☄️', rarity:'leggendario', dropWeight:4,
+    clue:'Energia celeste incandescente per punteggi fuori scala...',
     tags:[['Attrito: Zero','p'],['Bonus: +1x Molt.','g'],['Scia Infuocata','b']],
     trait:'Nucleo dorato incandescente: resistenza dell\'aria zero, scia infuocata perenne e +1x al moltiplicatore!',
     r:.084, g:9.6, wind:.30, rest:.62, drag:0, pwr:.98, multBonus:1,
@@ -858,11 +902,39 @@ const ITEMS = [
   },
 ];
 const SKINS = [
-  { id:'salotto', name:'Salotto Moderno', emoji:'🗑️', price:0, rarity:'comune', desc:'Conico antracite con doghe verticali e bordo in ottone spazzolato' },
-  { id:'ufficio', name:'Rete Ufficio', emoji:'🕸️', price:180, rarity:'raro', desc:'Cilindrico a rete metallica traforata, anello rinforzato e base piena' },
-  { id:'bagno', name:'Cestino Bagno', emoji:'🪣', price:220, rarity:'raro', desc:'Compatto bianco lucido con pedale, maniglia cromata e fascia decorativa' },
-  { id:'basket', name:'Mini-Canestro', emoji:'🏀', price:320, rarity:'epico', desc:'Supporto da muro con tabellone trasparente, ferro rosso e retina intrecciata' },
-  { id:'vintage', name:'Bidone Vintage', emoji:'🛢️', price:450, rarity:'leggendario', desc:'Metallo zincato ondulato con manici laterali e coperchio appoggiato di lato' },
+  {
+    id:'salotto', name:'Salotto Moderno', emoji:'🗑️', price:0, rarity:'comune',
+    tags:[['Anello: Ottone',''],['Bilanciato','g']],
+    desc:'Conico antracite con doghe verticali e bordo in ottone: affidabile su ogni tiro.'
+  },
+  {
+    id:'ufficio', name:'Rete Ufficio', emoji:'🕸️', price:180, rarity:'raro',
+    clue:'Un cestino metallico che aiuta i tiri sul filo del bordo...',
+    tags:[['Guida Bordo','w'],['Tiri Sfiorati','g']],
+    desc:'Rete metallica traforata con leggera guida magnetica sul bordo che aiuta a deviare dentro i tiri sfiorati!',
+    rimAssist:true
+  },
+  {
+    id:'bagno', name:'Cestino Bagno', emoji:'🪣', price:220, rarity:'raro',
+    clue:'Una superficie lucida dai rimbalzi sorprendentemente elastici...',
+    tags:[['Rimbalzo: Elastico','b'],['Sponde Vivaci','p']],
+    desc:'Superficie bianca lucida ed elastica che fa rimbalzare con più slancio i tiri di sponda e di bordo!',
+    rimBounceMul:1.24, bankBoost:1.12
+  },
+  {
+    id:'basket', name:'Mini-Canestro', emoji:'🏀', price:320, rarity:'epico',
+    clue:'Un bersaglio da campioni nato per dominare i tiri di sponda...',
+    tags:[['Sponda: +20% pt','g'],['Tabellone Pro','b']],
+    desc:'Tabellone trasparente ad alta reattività: rimbalzo netto dal tabellone e +20% punti su ogni tiro di sponda!',
+    backboardBoost:1.24, bankPtsMul:1.20
+  },
+  {
+    id:'vintage', name:'Bidone Vintage', emoji:'🛢️', price:450, rarity:'leggendario',
+    clue:'Un robusto pezzo da collezione che premia ogni canestro...',
+    tags:[['Fondo Antirimbalzo','g'],['Crediti: +15% 🪙','b']],
+    desc:'Metallo zincato massiccio e antiscivolo: assorbe i rimbalzi caotici sul fondo e premia con +15% crediti extra!',
+    antiBounce:true, coinsMul:1.15
+  },
 ];
 const ROOMS = [
   { id:'salotto', name:'Salotto', emoji:'🛋️', req:ROOM_UNLOCKS.salotto, binSkin:'salotto', desc:'Parquet caldo, divano petrolio e muro per le sponde' },
@@ -917,6 +989,7 @@ function loadSave() {
 const save = loadSave();
 const persist = () => { try { localStorage.setItem(KEY, JSON.stringify(save)); } catch {} };
 const getItem = (id) => ITEMS.find(x => x.id === id) || ITEMS[0];
+const getSkin = (id) => SKINS.find(x => x.id === id) || SKINS[0];
 
 /* ==================== PROGRESSIVE DIFFICULTY & MULTIPLIER ==================== */
 function diffFor(streak) {
@@ -2572,7 +2645,7 @@ function updateBounceRings(dt) {
 /* ==================== PHYSICS ENGINE ==================== */
 const TIME_MODE_SEC = 60.0, TIME_SWISH_BONUS = 2.0, TIME_MISS_PENALTY = 2.5;
 const st = { mode:'classic', tLeft:TIME_MODE_SEC, tOver:false, tBaskets:0, tSwishes:0, newTimeRec:false, lastTickSec:11, streak:0, score:0, swStreak:0, wDir:1, wSpd:0, phase:'ready', pTimer:0, tab:'items', tIdx:0, el:0, launchAt:0, diffScale:1.18, swayAmp:0, swayBaseX:0, swaySpd:1, swayT:0, specialNext:false, scTimer:0, skipHinted:false, pendingRestore:null };
-const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, bombed:false, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
+const ph = { on:false, scored:false, settled:false, item:null, pos:new THREE.Vector3(), vel:new THREE.Vector3(), av:new THREE.Vector3(), spin:0, curved:false, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, rimAssistFx:false, bombed:false, stuck:0, anchor:new THREE.Vector3(), prevZ:0 };
 const SURF = { soft:{b:.22,f:.52}, 'sofa-back':{b:.86,f:.8}, wood:{b:.9,f:.82}, wall:{b:.95,f:.88}, backboard:{b:.88,f:.86} };
 
 function onRugAt(x,z) { const rg=LAYOUT.rug; return Boolean(rg)&&x>=rg.x0&&x<=rg.x1&&z>=rg.z0&&z<=rg.z1; }
@@ -2629,20 +2702,25 @@ function resolveBox(c, r, item) {
   if (vn<0) {
     const imp = -vn;
     const sp=SURF[c.mat]||SURF.wood;
-    const boost=(c.bank && item.bankBoost)?item.bankBoost:1;
-    const b=Math.min(.92, item.rest*sp.b*boost);
+    const skin = getSkin(save.eqSkin);
+    const skinBoost = c.mat==='backboard' ? (skin.backboardBoost || 1) : (c.bank && skin.bankBoost ? skin.bankBoost : 1);
+    const boost=((c.bank && item.bankBoost)?item.bankBoost:1) * skinBoost;
+    const b=Math.min(.94, item.rest*sp.b*boost);
     ph.vel.x-=(1+b)*vn*nx; ph.vel.y-=(1+b)*vn*ny; ph.vel.z-=(1+b)*vn*nz;
-    ph.vel.multiplyScalar(c.mat==='soft'?.68:.88);
+    ph.vel.multiplyScalar(c.mat==='soft'?.68:c.mat==='backboard'?.93:.88);
     if (c.bank && !ph.flr) ph.bank=true;
     if (ny>.65 && (c.mat==='soft'||Math.abs(ph.vel.y)<.35)) { if (Math.abs(ph.vel.y)<.35) ph.vel.y=0; ph.flr=true; }
-    emitHitRing(cx, cy, cz, nx, ny, nz, imp, item);
+    if (c.mat==='backboard' && imp>.35) {
+      _ringP.set(cx, cy, cz);
+      spawnBounceRing(_ringP, nx, ny, nz, 0xff8c2b, THREE.MathUtils.clamp(.9 + imp*.14, .9, 1.55), .35);
+    } else emitHitRing(cx, cy, cz, nx, ny, nz, imp, item);
     if (tryBombImpulse(item, false)) return;
     if (imp>.48 && ph.t-ph.sndT>.085) { ph.sndT=ph.t; sfx.surf(item.id,imp,c.mat); }
   }
 }
 
 function stepPhysics(dt) {
-  const item=ph.item, r=item.r, steps=Math.min(28,Math.max(8,Math.ceil(ph.vel.length()*dt/Math.max(.02,r*.35)))), sdt=dt/steps;
+  const item=ph.item, skin=getSkin(save.eqSkin), r=item.r, steps=Math.min(28,Math.max(8,Math.ceil(ph.vel.length()*dt/Math.max(.02,r*.35)))), sdt=dt/steps;
   const bnd = LAYOUT.bounds;
   for (let s=0;s<steps;s++) {
     ph.t+=sdt;
@@ -2688,6 +2766,26 @@ function stepPhysics(dt) {
         }
       }
 
+      // Perk Cestino Rete Ufficio: leggera guida fine sul bordo per tiri sfiorati
+      if (skin.rimAssist && !ph.scored && !ph.flr) {
+        const dyA = ly - BIN_D.h;
+        if (dyA > -.12 && dyA < .26 && hd > rt * .45 && hd < rt * 1.48 && ph.vel.y < 1.2) {
+          const pull = THREE.MathUtils.clamp(1 - Math.abs(hd - rt) / (rt * .65), .25, 1);
+          if (hd > .01) {
+            const f = 5.4 * pull * sdt;
+            ph.vel.x -= (dx / hd) * f;
+            ph.vel.z -= (dz / hd) * f;
+          }
+          const damp = Math.max(0, 1 - .75 * pull * sdt);
+          ph.vel.x *= damp; ph.vel.z *= damp;
+          if (!ph.rimAssistFx) {
+            ph.rimAssistFx = true;
+            _ringP.set(bx, by + BIN_D.h + .01, bz);
+            spawnBounceRing(_ringP, 0, 1, 0, 0x7dd3fc, 1.25, .32);
+          }
+        }
+      }
+
       if (ly<=BIN_D.h+r*.65 && ly>=BIN_D.h-.14 && hd<rt-BIN_D.tube*.3 && ph.vel.y<.25) ph.topIn=true;
       if (ly>BIN_D.h-.16 && ly<BIN_D.h+.18) {
         const cx=bx+(hd>1e-5?(dx/hd)*rt:rt), cz=bz+(hd>1e-5?(dz/hd)*rt:0), cy=by+BIN_D.h;
@@ -2698,10 +2796,14 @@ function stepPhysics(dt) {
           const vn=ph.vel.x*nx+ph.vel.y*ny+ph.vel.z*nz;
           if (vn<0) {
             const imp = -vn;
-            ph.vel.x-=(1+item.rest)*vn*nx; ph.vel.y-=(1+item.rest)*vn*ny; ph.vel.z-=(1+item.rest)*vn*nz;
-            ph.vel.multiplyScalar(.92);
+            const rimRest = Math.min(.94, item.rest * (skin.rimBounceMul || 1));
+            ph.vel.x-=(1+rimRest)*vn*nx; ph.vel.y-=(1+rimRest)*vn*ny; ph.vel.z-=(1+rimRest)*vn*nz;
+            ph.vel.multiplyScalar(skin.rimBounceMul ? .96 : .92);
             ph.rim=true; bin.wob=.4;
-            emitHitRing(cx, cy, cz, nx, ny, nz, imp, item);
+            if (skin.rimBounceMul && imp>.35) {
+              _ringP.set(cx, cy, cz);
+              spawnBounceRing(_ringP, nx, ny, nz, 0xbae6fd, THREE.MathUtils.clamp(.85 + imp*.14, .85, 1.5), .35);
+            } else emitHitRing(cx, cy, cz, nx, ny, nz, imp, item);
             if (!tryBombImpulse(item, true)) {
               if (imp>.35&&ph.t-ph.sndT>.07){ph.sndT=ph.t;sfx.rim(item.id,imp);camKick(Math.min(.022,.006+imp*.004),-.75);haptic(Math.min(28,12+Math.round(imp*4)));}
             }
@@ -2711,14 +2813,26 @@ function stepPhysics(dt) {
       if (ly>=0 && ly<=BIN_D.h-.015) {
         const rw=rb+(rt-rb)*THREE.MathUtils.clamp(ly/BIN_D.h,0,1);
         if (ph.topIn||ph.scored) {
-          const mx=Math.max(.02,rw-r-.01); if (hd>mx) { const nx=-dx/hd,nz=-dz/hd; ph.pos.x=bx-nx*mx; ph.pos.z=bz-nz*mx; ph.vel.x*=-.3; ph.vel.z*=-.3; }
-          if (ph.pos.y<by+.025+r) { ph.pos.y=by+.025+r; ph.vel.y=Math.abs(ph.vel.y)*item.rest*.25; ph.vel.x*=.6; ph.vel.z*=.6; }
+          const mx=Math.max(.02,rw-r-.01);
+          if (hd>mx) {
+            const nx=-dx/hd, nz=-dz/hd; ph.pos.x=bx-nx*mx; ph.pos.z=bz-nz*mx;
+            const wd = skin.antiBounce ? -.12 : -.3;
+            ph.vel.x*=wd; ph.vel.z*=wd;
+          }
+          if (ph.pos.y<by+.025+r) {
+            ph.pos.y=by+.025+r;
+            // Perk Bidone Vintage: fondo antirimbalzo assorbe i rimbalzi caotici
+            ph.vel.y=Math.abs(ph.vel.y)*item.rest*(skin.antiBounce?.05:.25);
+            const fd = skin.antiBounce ? .34 : .6;
+            ph.vel.x*=fd; ph.vel.z*=fd;
+          }
         } else if (hd<rw+r+.008 && hd>1e-5) {
           const nx=dx/hd, nz=dz/hd; ph.pos.x=bx+nx*(rw+r+.008); ph.pos.z=bz+nz*(rw+r+.008);
           const vn=ph.vel.x*nx+ph.vel.z*nz;
           if (vn<0) {
             const imp=-vn;
-            ph.vel.x-=(1+item.rest*.8)*vn*nx; ph.vel.z-=(1+item.rest*.8)*vn*nz; ph.rim=true; bin.wob=.4;
+            const sideRest = Math.min(.92, item.rest * .8 * (skin.rimBounceMul || 1));
+            ph.vel.x-=(1+sideRest)*vn*nx; ph.vel.z-=(1+sideRest)*vn*nz; ph.rim=true; bin.wob=.4;
             emitHitRing(bx+nx*rw, ph.pos.y, bz+nz*rw, nx, 0, nz, imp, item);
             if (!tryBombImpulse(item, false)) {
               if (imp>.4&&ph.t-ph.sndT>.08){ph.sndT=ph.t;sfx.rim(item.id,imp);camKick(.012,-.5);haptic(14);}
@@ -2746,7 +2860,7 @@ function stepPhysics(dt) {
         }
       }
     }
-    const bb = item.bankBoost || 1;
+    const bb = (item.bankBoost || 1) * (skin.bankBoost || 1);
     if (ph.pos.x<bnd.minX+r) {
       ph.pos.x=bnd.minX+r;
       if (ph.vel.x<0) {
@@ -3170,11 +3284,12 @@ function resetReady() { ph.on=false; resetTableProps(); spawnProj(); st.phase='r
 function onScore(swish, bank) {
   st.streak++; st.swStreak = swish ? st.swStreak+1 : 0; save.totalBasketsMade++;
   if (st.streak>save.bestStreak) save.bestStreak=st.streak;
-  const item = ph.item || getItem(save.eqItem);
+  const item = ph.item || getItem(save.eqItem), skin = getSkin(save.eqSkin);
   const mult = effectiveMult(st.streak, item), prevMult = effectiveMult(st.streak - 1, item);
   const basePts = bank ? 30 : swish ? 20 : 10;
-  const bankMul = (bank && item.bankPtsMul) ? item.bankPtsMul : 1;
-  const pts = Math.round(basePts * mult * bankMul);
+  const itemBankMul = (bank && item.bankPtsMul) ? item.bankPtsMul : 1;
+  const skinBankMul = (bank && skin.bankPtsMul) ? skin.bankPtsMul : 1;
+  const pts = Math.round(basePts * mult * itemBankMul * skinBankMul);
   st.score += pts; save.lifetimePoints += pts;
 
   let newRec = false;
@@ -3195,8 +3310,9 @@ function onScore(swish, bank) {
 
   const baseCoins = bank ? 30 : swish ? 25 : 10;
   const swishCoinMul = (swish && item.swishCoinsMul) ? item.swishCoinsMul : 1;
+  const skinCoinMul = skin.coinsMul || 1;
   const combo = st.streak>=2 ? Math.min(20, (st.streak-1)*2) : 0;
-  const earned = Math.round(baseCoins * mult * swishCoinMul) + combo;
+  const earned = Math.round((baseCoins * mult * swishCoinMul + combo) * skinCoinMul);
   save.coins += earned;
   st.specialNext = swish || bank;
   ROOMS.forEach(r=>{
@@ -3215,7 +3331,12 @@ function onScore(swish, bank) {
   });
   persist(); sfx.score(swish,bank);
   if (bank||swish) { camKick(.016,-3.9); haptic([20,35,25,35,36]); } else { camKick(.012,-2.6); haptic([18,40,26]); }
-  const pwrTag = bankMul > 1 ? ' · 🐯+25%' : swishCoinMul > 1 ? ' · 🏀+50%🪙' : '';
+  const pwrParts = [];
+  if (itemBankMul > 1) pwrParts.push('🐯+25%');
+  if (skinBankMul > 1) pwrParts.push('🏀+20%');
+  if (swishCoinMul > 1) pwrParts.push('🏀+50%🪙');
+  if (skinCoinMul > 1) pwrParts.push('🛢️+15%🪙');
+  const pwrTag = pwrParts.length ? ' · ' + pwrParts.join(' ') : '';
   const suf = mult>1 ? ` x${mult}` : '', line = `+${pts} pt · +${earned} 🪙${suf}${pwrTag}`;
   floatMsg(bank?`SPONDA! ${line}`:swish?`SOLO RETE! ${line}`:line, bank?'bank':swish?'swish':'');
   if (mult > prevMult) setTimeout(()=>floatMsg(`MOLTIPLICATORE x${mult}!`,'mult'),180);
@@ -3431,12 +3552,14 @@ function openGiftBox() {
       equipBin(won.id);
       if (sheet && (won.rarity === 'epico' || won.rarity === 'leggendario')) sheet.classList.add('gift-' + won.rarity);
       head.textContent = 'Nuovo Cestino 3D Sbloccato!';
+      const tagHtml = (won.tags || []).map(([t, c]) => `<span class="stag ${c}">${t}</span>`).join('');
       stage.innerHTML = `
         <div class="gift-reveal">
           <div class="gift-sparkles">✨ 🏆 ✨</div>
           <div class="gift-reward-ico r-${won.rarity}">${won.emoji}</div>
           <span class="rtag ${won.rarity}">${RARITY_LABEL[won.rarity] || won.rarity}</span>
           <strong style="font-size:17px;color:var(--ink)">${won.name}</strong>
+          ${tagHtml ? `<div class="tags" style="justify-content:center">${tagHtml}</div>` : ''}
           <div class="cdesc" style="max-width:270px">${won.desc}</div>
           <div style="font-size:11.5px;font-weight:800;color:var(--sage);margin-top:2px">✓ Cestino applicato alla stanza!</div>
         </div>`;
@@ -3472,22 +3595,27 @@ function renderShop() {
   document.querySelectorAll('.tab').forEach(b => b.classList.toggle('active', b.dataset.t === st.tab));
   const body = $('s-body'); body.innerHTML = '';
 
-  const mkCard = ({ key, emoji, name, desc, rarity='comune', tags=[], owned, eq, price=0, boxOnly=false, eqLabel='✓ Equipaggiato', onEq, onBuy, onLocked }) => {
+  const mkCard = ({ key, emoji, name, desc, rarity='comune', tags=[], owned, eq, price=0, boxOnly=false, mystery=false, mysteryTitle='Oggetto Misterioso', mysteryTag='✨ Potere Segreto', mysteryClue='', eqLabel='✓ Equipaggiato', onEq, onBuy, onLocked }) => {
+    const isMys = Boolean(mystery && !owned);
     const d = document.createElement('div');
-    d.className = `card r-${rarity}` + (eq ? ' eq' : '') + (owned ? '' : ' locked') + (lastPopId === key ? ' pop-in' : '');
-    const tagsHtml = tags.length ? `<div class="tags">${tags.map(([t, c]) => `<span class="stag ${c}">${t}</span>`).join('')}</div>` : '';
+    d.className = `card r-${rarity}` + (eq ? ' eq' : '') + (owned ? '' : ' locked') + (isMys ? ' mystery' : '') + (lastPopId === key ? ' pop-in' : '');
+    const dispEmoji = isMys ? '❓' : emoji;
+    const dispName = isMys ? mysteryTitle : name;
+    const dispDesc = isMys ? (mysteryClue || 'Sbloccalo per scoprire aspetto e potere segreto!') : desc;
+    const dispTags = isMys ? [[mysteryTag, 'mys']] : tags;
+    const tagsHtml = dispTags.length ? `<div class="tags">${dispTags.map(([t, c]) => `<span class="stag ${c}">${t}</span>`).join('')}</div>` : '';
     d.innerHTML = `
       <div>
         <div class="ctop">
-          <span class="em">${emoji}</span>
+          <span class="em">${dispEmoji}</span>
           <div class="cmeta">
-            <span class="cname">${name}</span>
+            <span class="cname">${dispName}</span>
             <span class="rtag ${rarity}">${RARITY_LABEL[rarity] || rarity}</span>
           </div>
         </div>
       </div>
       ${tagsHtml}
-      <div class="cdesc">${desc}</div>`;
+      <div class="cdesc">${dispDesc}</div>`;
     const b = document.createElement('button');
     if (boxOnly && !owned) {
       b.className = 'abtn boxlock';
@@ -3498,7 +3626,7 @@ function renderShop() {
       };
     } else {
       b.className = 'abtn ' + (eq ? 'done' : owned ? 'eq' : 'buy');
-      b.textContent = eq ? eqLabel : owned ? 'Seleziona' : `Sblocca · ${price} 🪙`;
+      b.textContent = eq ? eqLabel : owned ? 'Seleziona' : `🔓 Sblocca · ${price} 🪙`;
       b.disabled = eq || (!owned && save.coins < price);
       b.onclick = () => {
         sfx.init(); sfx.click(!owned); haptic(owned ? 10 : 18);
@@ -3514,9 +3642,9 @@ function renderShop() {
     const lockedItems = ITEMS.filter(i => !save.items.includes(i.id));
     const lockedSkinsCount = SKINS.filter(s => !save.skins.includes(s.id)).length;
     const subTxt = lockedItems.length > 0
-      ? 'Sblocca 1 pallina casuale (rarità pesate, zero doppioni)!'
+      ? 'Scopri e sblocca 1 pallina misteriosa (rarità pesate, zero doppioni)!'
       : lockedSkinsCount > 0
-        ? 'Tutte le 8 palline sbloccate! Trova 1 cestino 3D casuale!'
+        ? 'Tutte le 8 palline svelate! Trova 1 cestino 3D misterioso!'
         : `Collezione completa! Ottieni +${GIFT_BOX_BONUS} 🪙 bonus istantaneo.`;
 
     const gb = document.createElement('div');
@@ -3550,7 +3678,7 @@ function renderShop() {
 
     const lbl = document.createElement('div');
     lbl.className = 'seclbl';
-    lbl.innerHTML = `<span>Palline Speciali · Selezione libera</span><span>${save.items.length}/${ITEMS.length}</span>`;
+    lbl.innerHTML = `<span>Collezione Palline · Svelate &amp; Misteriose</span><span>${save.items.length}/${ITEMS.length}</span>`;
     body.appendChild(lbl);
 
     const g = document.createElement('div'); g.className = 'grid';
@@ -3564,19 +3692,23 @@ function renderShop() {
       owned: save.items.includes(i.id),
       eq: save.eqItem === i.id,
       boxOnly: true,
+      mystery: true,
+      mysteryTitle: 'Pallina Misteriosa',
+      mysteryTag: '✨ Potere Segreto',
+      mysteryClue: i.clue || 'Apri il Box Regalo per scoprire aspetto e potere segreto!',
       eqLabel: '✓ Equipaggiata',
       onEq: () => { equipBall(i.id); showToast(`${i.emoji} ${i.name} equipaggiata`); },
       onLocked: () => {
         body.scrollTo({ top: 0, behavior: 'smooth' });
         gb.classList.remove('pulse'); void gb.offsetWidth; gb.classList.add('pulse');
-        showToast(`🎁 Apri il Box Regalo (${GIFT_BOX_PRICE} 🪙) per trovare ${i.emoji} ${i.name}!`);
+        showToast(`🎁 Apri il Box Regalo (${GIFT_BOX_PRICE} 🪙) per svelare questa pallina ${RARITY_LABEL[i.rarity]}!`);
       },
     })));
     body.appendChild(g);
   } else {
     const l1 = document.createElement('div');
     l1.className = 'seclbl';
-    l1.innerHTML = `<span>Cestini 3D · Forme &amp; Strutture Uniche</span><span>${save.skins.length}/${SKINS.length}</span>`;
+    l1.innerHTML = `<span>Cestini 3D · Perk Stile Tigerball</span><span>${save.skins.length}/${SKINS.length}</span>`;
     body.appendChild(l1);
 
     const g1 = document.createElement('div'); g1.className = 'grid';
@@ -3586,32 +3718,38 @@ function renderShop() {
       name: s.name,
       desc: s.desc,
       rarity: s.rarity,
+      tags: s.tags || [],
       owned: save.skins.includes(s.id),
       eq: save.eqSkin === s.id,
       price: s.price,
+      mystery: true,
+      mysteryTitle: 'Cestino Misterioso',
+      mysteryTag: '✨ Perk Segreto',
+      mysteryClue: s.clue || 'Sbloccalo per scoprire forma 3D e perk speciale!',
       eqLabel: '✓ In uso',
       onEq: () => { equipBin(s.id); showToast(`${s.emoji} ${s.name} attivo`); },
-      onBuy: () => { save.coins -= s.price; save.skins.push(s.id); equipBin(s.id); showToast(`🎉 ${s.emoji} ${s.name} sbloccato!`); },
+      onBuy: () => { save.coins -= s.price; save.skins.push(s.id); equipBin(s.id); showToast(`🎉 Svelato: ${s.emoji} ${s.name}!`); },
     })));
     body.appendChild(g1);
 
     const l0 = document.createElement('div');
     l0.className = 'seclbl';
-    l0.innerHTML = `<span>Stanze 3D</span><span>${save.totalBasketsMade} canestri</span>`;
+    l0.innerHTML = `<span>Stanze 3D · Progresso Canestri</span><span>${save.rooms.length}/${ROOMS.length} · 🏀 ${save.totalBasketsMade}</span>`;
     body.appendChild(l0);
 
     const g0 = document.createElement('div'); g0.className = 'grid';
     ROOMS.forEach(r => {
       const owned = save.rooms.includes(r.id), eq = save.eqRoom === r.id, miss = Math.max(0, r.req - save.totalBasketsMade);
       const pct = r.req > 0 ? Math.min(100, Math.round(save.totalBasketsMade / r.req * 100)) : 100;
+      const missTxt = miss === 1 ? 'Manca 1 canestro' : `Mancano ${miss} canestri`;
       const d = document.createElement('div'); d.className = 'card r-comune' + (eq ? ' eq' : '') + (owned ? '' : ' locked');
       d.innerHTML = `
-        <div class="ctop"><span class="em">${r.emoji}</span><div class="cmeta"><span class="cname">${r.name}</span><span class="rtag ${owned?'raro':'comune'}">${owned?'Sbloccata':'Da sbloccare'}</span></div></div>
+        <div class="ctop"><span class="em">${r.emoji}</span><div class="cmeta"><span class="cname">${r.name}</span><span class="rtag ${owned?'raro':'comune'}">${owned?'Sbloccata':`${r.req} canestri`}</span></div></div>
         <div class="cdesc">${r.desc}</div>` +
-        (owned ? '' : `<div class="rprog"><div style="width:${pct}%"></div></div><div class="rmiss">🏀 ${save.totalBasketsMade}/${r.req} · Mancano ${miss}</div>`);
+        (owned ? '' : `<div class="rprog"><div style="width:${pct}%"></div></div><div class="rmiss">🏀 ${missTxt} · ${save.totalBasketsMade}/${r.req}</div>`);
       const b = document.createElement('button');
       b.className = 'abtn ' + (eq ? 'done' : owned ? 'eq' : 'lock');
-      b.textContent = eq ? '✓ Stanza attiva' : owned ? 'Entra' : `🔒 ${r.req} canestri`; b.disabled = eq || !owned;
+      b.textContent = eq ? '✓ Stanza attiva' : owned ? 'Entra' : `🔒 ${missTxt}`; b.disabled = eq || !owned;
       if (owned && !eq) b.onclick = () => {
         sfx.init(); sfx.click(false); save.eqRoom = r.id;
         if (r.binSkin && !save.skins.includes(r.binSkin)) save.skins.push(r.binSkin);
@@ -3641,11 +3779,10 @@ function renderMiss() {
   const ok=save.missions.items.every(m=>m.done), b=$('b-chest');
   b.textContent=save.missions.claimed?'Riscattato':ok?'Apri +100 🪙':'+100 🪙'; b.disabled=!ok||save.missions.claimed;
 }
-$('b-shop').onclick=()=>{ sfx.init(); sfx.click(); renderShop(); $('m-shop').classList.remove('hidden'); };
-$('x-shop').onclick=()=>$('m-shop').classList.add('hidden');
-$('m-shop').addEventListener('click', e => { if (e.target === $('m-shop')) $('m-shop').classList.add('hidden'); });
+$('b-shop').onclick=()=>{ sfx.init(); sfx.click(); renderShop(); $('s-body').scrollTop=0; $('m-shop').classList.remove('hidden'); };
+$('x-shop').onclick=()=>{ sfx.click(false); $('m-shop').classList.add('hidden'); };
 $('b-gift-ok').onclick=()=>{ sfx.click(false); $('m-gift').classList.add('hidden'); };
-document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ sfx.init(); sfx.click(false); st.tab=b.dataset.t; renderShop(); });
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{ sfx.init(); sfx.click(false); st.tab=b.dataset.t; renderShop(); $('s-body').scrollTop=0; });
 $('b-miss').onclick=()=>{ sfx.init(); sfx.click(); renderMiss(); $('m-miss').classList.remove('hidden'); };
 $('x-miss').onclick=()=>$('m-miss').classList.add('hidden');
 $('m-miss').addEventListener('click', e => { if (e.target === $('m-miss')) $('m-miss').classList.add('hidden'); });
@@ -3780,7 +3917,11 @@ $('m-info').addEventListener('click', e => { if (e.target === $('m-info')) close
 document.querySelectorAll('.itab').forEach(b => b.addEventListener('click', () => { sfx.init(); sfx.click(false); openInfo(b.dataset.itab); }));
 document.querySelectorAll('.legal-tab').forEach(b => b.addEventListener('click', () => { sfx.init(); sfx.click(false); setLegalSub(b.dataset.ltab); }));
 document.querySelectorAll('[data-legal]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openInfo('legal', a.dataset.legal); }));
-addEventListener('keydown', e => { if (e.key === 'Escape' && !$('m-info').classList.contains('hidden')) closeInfo(); });
+addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if (!$('m-info').classList.contains('hidden')) closeInfo();
+  else if (!$('m-shop').classList.contains('hidden') && $('m-gift').classList.contains('hidden')) $('m-shop').classList.add('hidden');
+});
 function syncInfoHash() {
   if (location.hash === '#guida') openInfo('guide');
   else if (location.hash === '#faq') openInfo('faq');
@@ -3846,7 +3987,7 @@ function endDrag(e) {
   drag.on=false; aimG.visible=false; $('curve-bar').classList.add('hidden'); canvas.classList.remove('dragging');
   if (!ok || modalOpen()) { st.phase='ready'; if(projMesh){projMesh.position.copy(SPAWN);updDropShadow(SPAWN);} return; }
   const it=getItem(save.eqItem);
-  Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, bombed:false, stuck:0 });
+  Object.assign(ph, { on:true, scored:false, settled:false, item:it, spin:sp, curved:Math.abs(sp)>=.28, t:0, idle:0, rim:false, flr:false, bank:false, topIn:false, sndT:-1, ringT:-1, magFx:false, rimAssistFx:false, bombed:false, stuck:0 });
   ph.pos.copy(projMesh?projMesh.position:SPAWN); ph.anchor.copy(ph.pos); ph.vel.copy(v); ph.av.set(-6,sp*10,-sp*6);
   st.launchAt = performance.now(); trailStart();
   sfx.throwSnd(it.id, Math.abs(sp)); haptic(12); camKick(.004,.9); st.phase='flying';
